@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sg+OqvrUHFteULE42TGN2xwvnXwFPjwHnA6OiPXuo+E='; style-src 'unsafe-inline'; font-src data:; img-src 'self' file: data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IRmMt/wXXz+wMYUZ7eoB8WvR1bwngjQCU6iPNJb97rY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' file: data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Azure Security Path</title>
@@ -309,7 +309,7 @@ body.inexam .fab,body.inexam #tutor{display:none}
 <section class="box"><h2>Right now</h2><div class="now" id="aNow"></div></section>
 <section class="box"><h2>Focus areas</h2><div class="skl"><span>Microsoft Entra ID</span><span>Conditional Access & PIM</span><span>Azure network security</span><span>Key Vault</span><span>Defender for Cloud</span><span>Microsoft Sentinel & KQL</span><span>Microsoft Purview</span><span>AI workload security</span></div></section>
 </div>
-<section class="box ml"><h2>About this app</h2><p class="pbio" style="max-width:68ch">A guided path from Azure fundamentals to the SC-500 labs: <b id="aRooms">118</b> hands-on rooms that unlock one by one, checkpoint exams written by Claude, spaced-repetition flashcards and an AI tutor that knows which lab step you are on. Built by Ali as a single HTML page.</p>
+<section class="box ml"><h2>About this app</h2><p class="pbio" style="max-width:68ch">A guided path from Azure fundamentals to the SC-500 labs: <b id="aRooms">118</b> hands-on rooms that unlock one by one, AI-generated checkpoint exams, spaced-repetition flashcards and an AI tutor that knows which lab step you are on. Built by Ali as a single HTML page.</p>
 <div class="feat"><div><i data-ic="door"></i><b>Lab rooms</b><span>Step-by-step tasks with a final question</span></div><div><i data-ic="medal"></i><b>Checkpoint exams</b><span>Every five days, 70% to pass</span></div><div><i data-ic="clip"></i><b>Flashcards</b><span>Cards return when you are about to forget</span></div><div><i data-ic="chat"></i><b>AI tutor</b><span>Hints and explanations in context</span></div></div>
 </section>
 </main>
@@ -326,7 +326,7 @@ body.inexam .fab,body.inexam #tutor{display:none}
 <div id="rCost"></div>
 <div id="tasks"></div>
 <div class="tk open" id="flagTask"><button class="tkh" data-tog><span class="tn" id="flagN">Task</span> <span class="tt">Answer the question below</span><span class="chev"><i data-ic="chev" data-s="18"></i></span></button>
-<div class="tkb"><p><b id="flagLbl">Prove it:</b> <span id="rVer"></span></p><p id="flagSub" style="color:var(--mut);font-size:14px;margin-top:0">Describe what you saw or did. Claude checks your answer.</p><button type="button" class="b2 howb" id="flagHow" hidden>Where do I find it?</button><p class="gw" id="flagHowT" hidden></p>
+<div class="tkb"><p><b id="flagLbl">Prove it:</b> <span id="rVer"></span></p><p id="flagSub" style="color:var(--mut);font-size:14px;margin-top:0">Describe what you saw or did. The AI tutor checks your answer.</p><button type="button" class="b2 howb" id="flagHow" hidden>Where do I find it?</button><p class="gw" id="flagHowT" hidden></p>
 <div class="ans"><input id="flagIn" placeholder="Your answer…" autocomplete="off" aria-label="Your answer to the final question"><button class="sub" id="flagB">Submit</button></div><div id="flagMsg"></div></div></div>
 <label for="note" class="nlab">My notes</label>
 <textarea id="note" rows="3" placeholder="What did you learn? Commands, gotchas…"></textarea>
@@ -1126,7 +1126,7 @@ let sample=null;let R=-1,chat=[],ctrl=null;
 function openRoom(i){
  R=i;const d=DAYS[i];chat=[];if(ctrl)ctrl.abort();S.flag=S.flag||{};
  $('rTitle').textContent='Day '+(i+1)+' · '+d.t;$('rMeta').textContent=P[d.p][0]+' · '+(d.k==='lab'?'Hands-on room':'Learning room');
- $('rIco').innerHTML=ic(PI[d.p],34);$('rH').textContent=d.t;$('rGoal').textContent=d.g;{const q=GUIDE[i]&&GUIDE[i].q;$('rVer').innerHTML=q?q.t:esc(d.v);$('flagLbl').textContent=q?'Find it in Azure:':'Prove it:';$('flagSub').textContent=q?'Type the exact value. It is checked instantly, no AI needed.':'Describe what you saw or did. Claude checks your answer.';$('flagHow').hidden=!q;$('flagHowT').hidden=true;if(q)$('flagHowT').innerHTML=q.how;$('flagIn').placeholder=q?'Exact value…':'Your answer…'}
+ $('rIco').innerHTML=ic(PI[d.p],34);$('rH').textContent=d.t;$('rGoal').textContent=d.g;{const q=GUIDE[i]&&GUIDE[i].q;$('rVer').innerHTML=q?q.t:esc(d.v);$('flagLbl').textContent=q?'Find it in Azure:':'Prove it:';$('flagSub').textContent=q?'Type the exact value. It is checked instantly, no AI needed.':'Describe what you saw or did. The AI tutor checks your answer.';$('flagHow').hidden=!q;$('flagHowT').hidden=true;if(q)$('flagHowT').innerHTML=q.how;$('flagIn').placeholder=q?'Exact value…':'Your answer…'}
  $('rTime').textContent=fmtT(est(d));$('rDiff').textContent=diff(d);$('rPts').textContent=pts(d)+' pts';$('rCourse').textContent=d.c;
  $('rCost').innerHTML=(d.f.includes('€')?'<div class="cost">€ This lab uses noticeable credit. Use one resource group and delete it the same day.</div>':'')+(d.f.includes('L')?'<div class="cost">This needs a licence trial (Entra ID P2 or Microsoft 365 E5) in your own tenant. If you can\'t get it, watch the lecture and ask the tutor to walk you through it.</div>':'');
  document.body.classList.add('inroom');$('note').value=S.notes[i]||'';$('flagIn').value=(S.flag[i]&&S.flag[i].a)||'';$('flagMsg').innerHTML='';
