@@ -37,6 +37,7 @@ header{position:sticky;top:0;z-index:5;background:var(--card);color:#fff;padding
 <nav class="tabs"><button id="tPath" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Dashboard</button><button id="tStudy"><svg viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 2 1 3 3 0 0 1 2-1h7v14h-7a2 2 0 0 0-2 1 2 2 0 0 0-2-1H3z"/></svg>Study</button><button id="tProg"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM5 5h3M16 5h3M12 13v4M8 20h8"/></svg>Progress</button><button id="tAbout"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>About</button></nav>
 <span class="stat" title="Points"><svg viewBox="0 0 24 24" width="22"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a3ea2a"/></svg><b id="xp">0</b></span>
 <span class="stat" title="Day streak"><svg viewBox="0 0 24 24" width="20"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#a3ea2a"/></svg><b id="streak">0</b></span>
+<button class="thb" id="thBtn" aria-label="Switch to light theme"><i data-ic="sun" data-s="18"></i></button>
 <button class="pchip" id="pChip" aria-label="Profile and settings"><span class="pin" id="pInit">?</span><span class="pnm" id="pName">Profile</span><i data-ic="cog" data-s="16"></i></button>
 </div></header>
 
@@ -183,13 +184,16 @@ main{max-width:1300px}
 <div class="grid" id="kpis"></div>
 <h3 style="margin-top:28px">Study days, last 20 weeks</h3>
 <div class="heat" id="heat" aria-label="Activity calendar"></div>
+<h3 style="margin-top:28px">Certificates</h3>
+<p style="color:var(--mut);margin:6px 0 0">Finish every room in a phase to unlock a certificate you can download and share on LinkedIn.</p>
+<div class="certs" id="certs"></div>
 <h3 style="margin-top:28px">By phase</h3>
 <div id="pbars"></div>
 <h3 style="margin-top:28px">Notes you wrote</h3>
 <div id="notesAll" style="color:var(--mut)"></div>
 <h3 style="margin-top:28px">Backup</h3>
 <p style="color:var(--mut);margin:6px 0 0" id="syncTxt">Progress is saved in this browser.</p>
-<div class="bk"><button id="bkCopy">Copy backup</button><button id="bkShow">Restore from backup</button></div>
+<div class="bk"><button id="bkFile"><i data-ic="dl" data-s="16"></i> Download backup file</button><button id="bkLoad"><i data-ic="ul" data-s="16"></i> Import backup file</button><button id="bkCopy">Copy as text</button><button id="bkShow">Paste text</button></div><input type="file" id="bkPick" accept=".json,application/json" hidden>
 <div id="bkBox" hidden><textarea id="bkIn" rows="4" placeholder="Paste a backup here"></textarea><div class="bk"><button id="bkGo">Restore</button></div></div>
 <p id="bkMsg" style="color:#a3ea2a;font-size:14px"></p>
 <button class="danger" id="resetBtn">Reset all progress</button>
@@ -360,6 +364,13 @@ body.inexam .fab,body.inexam #tutor{display:none}
 <p class="note" id="pfNote">Each profile keeps its own progress, notes and flashcards. Progress is saved automatically in this browser.</p>
 </div>
 <div id="setAi" hidden></div>
+</section>
+<div class="mbg" id="cfBg" hidden></div>
+<section class="sheet cfs" id="cf" role="dialog" aria-modal="true" aria-labelledby="cfH" hidden>
+<div class="shh"><h2 id="cfH">Your certificate</h2><button class="xbtn" id="cfX" aria-label="Close certificate"><i data-ic="x" data-s="18"></i></button></div>
+<canvas id="cfC" width="1600" height="1130" role="img" aria-label="Certificate preview"></canvas>
+<div class="tb cft"><button class="b1" id="cfDl"><i data-ic="dl" data-s="16"></i> Download image</button><button class="b2" id="cfLi"><i data-ic="share" data-s="16"></i> Share on LinkedIn</button><button class="b2" id="cfCp">Copy post text</button></div>
+<p class="note" id="cfNote">LinkedIn opens with your post ready. Attach the downloaded image before posting. This is a self-paced study milestone, not an official Microsoft certification.</p>
 </section>
 <div class="mbg" id="welBg" hidden></div>
 <section class="sheet" id="wel" role="dialog" aria-modal="true" aria-labelledby="welH" hidden>
@@ -635,6 +646,62 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 @media(max-width:520px){.provs{grid-template-columns:1fr 1fr}.sheet{padding:18px}}
 </style>
+<style>
+/* ===== certificates, backup, theme ===== */
+.thb{width:40px;min-height:40px;padding:0;border-radius:999px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink2);margin-left:4px}.thb:hover{border-color:var(--line2);color:var(--ink)}
+@media(max-width:700px){.thb{margin-left:auto}.thb+.pchip{margin-left:6px}}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:14px}
+.cert{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);min-height:118px;transition:border-color var(--t-fast),transform var(--t-fast)}
+.cert b{font-size:14px;line-height:1.3}.cert small{color:var(--mut);font-size:12px}
+.cert .cmed{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--chip);color:var(--mut)}
+.cert .pb{width:100%;margin-top:auto}
+.cert[aria-disabled=true]{opacity:.78;cursor:default}
+.cert.on{border-color:#a3ea2a66;background:linear-gradient(160deg,#a3ea2a14,transparent 60%),var(--card)}.cert.on .cmed{background:#a3ea2a24;color:var(--acc)}
+.cert.on:hover{transform:translateY(-2px);border-color:var(--acc)}
+.cert.big{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:12px}.cert.big b{font-size:16px}.cert.big .pb{width:160px;margin:0 0 0 auto}
+.cfs{width:min(860px,calc(100vw - 24px))}
+#cfC{width:100%;height:auto;display:block;margin-top:14px;border-radius:12px;border:1px solid var(--line2);background:#0b1020}
+.cft{margin-top:14px;flex-wrap:wrap}.cft button{display:inline-flex;align-items:center;gap:8px}
+.bk{flex-wrap:wrap}.bk button{display:inline-flex;align-items:center;gap:8px}
+/* light theme */
+html[data-theme=light]{color-scheme:light;--bg:#f4f6fb;--card:#ffffff;--card2:#f3f6fb;--chip:#edf1f8;--track:#e1e7f0;--line:#e3e8f0;--line2:#cfd7e4;--ink:#101828;--ink2:#344054;--mut:#5d6b82;--pri:#3a5fe0;--pri2:#e8eeff;--acc:#4d7c0f;--ok:#3f7a0a;--bad:#d92d3a;--warn:#b54708;--sh:0 1px 2px #1018280d,0 8px 24px -12px #10182826;--e1:0 1px 2px #1018280f;--e2:0 4px 12px -2px #1018281a;--e3:0 16px 40px -12px #10182833}
+html[data-theme=light] body{background:var(--bg)}
+html[data-theme=light] header{background:#ffffffeb;color:var(--ink)}
+@media(min-width:701px){html[data-theme=light] header{backdrop-filter:blur(10px)}}
+html[data-theme=light] .mbg{background:#10182866}
+html[data-theme=light] .scrim{background:#10182859}
+html[data-theme=light] header,html[data-theme=light] header .tabs button.on,html[data-theme=light] .tabs button.on,html[data-theme=light] .tabs button:hover,html[data-theme=light] .ob,html[data-theme=light] .mtabs button.on,html[data-theme=light] .wk span.t,html[data-theme=light] .node.cur b,html[data-theme=light] .dys button:hover,html[data-theme=light] .quick button:hover,html[data-theme=light] .banner,html[data-theme=light] .ff,html[data-theme=light] .tm input,html[data-theme=light] .srch,html[data-theme=light] .tn,html[data-theme=light] .bk button{color:var(--ink)}
+html[data-theme=light] .logo b,html[data-theme=light] .Easy,html[data-theme=light] .row.cur b,html[data-theme=light] .banner .n,html[data-theme=light] .fs small{color:#3f7a0a}
+html[data-theme=light] .Easy .lv i:nth-child(-n+2),html[data-theme=light] .mod .bar2 i,html[data-theme=light] .heat i.on,html[data-theme=light] .rprog .pb i{background:#65a30d}
+html[data-theme=light] .tabs button.on svg{stroke:#3f7a0a}
+html[data-theme=light] .mtabs button.on{border-color:#65a30d}
+html[data-theme=light] .hey{background:linear-gradient(135deg,#e8eeff,#ffffff 60%),var(--card)}
+html[data-theme=light] .banner{background:linear-gradient(135deg,#e8eeff,#ffffff 70%)}
+html[data-theme=light] .ff{background:linear-gradient(160deg,#eef2ff,#ffffff)}
+html[data-theme=light] .tm input,html[data-theme=light] .srch{background:var(--card)}
+html[data-theme=light] .bk button{background:var(--chip);border:1px solid var(--line2)}
+html[data-theme=light] .tn{background:var(--chip)}
+html[data-theme=light] .node.done .cube,html[data-theme=light] .row.done .dot,html[data-theme=light] .row.exam.done .dot{background:#ecfccb;border-color:#65a30d;color:#3f7a0a}
+html[data-theme=light] .node.done::after{background:#65a30d}
+html[data-theme=light] .fab{background:#ffffff;color:var(--ink);border-color:#65a30d}
+html[data-theme=light] .fb{border-color:#65a30d}
+html[data-theme=light] .cert.on{border-color:#65a30d88}
+html[data-theme=light] .cert.on .cmed{background:#ecfccb;color:#3f7a0a}
+html[data-theme=light] .rc:hover:not(.lock){border-color:#65a30d}
+html[data-theme=light] code{background:var(--chip)}
+html[data-theme=light] .m pre .cp{background:var(--chip);color:var(--ink)}
+html[data-theme=light] .m.noai{background:#f7fee7;border-color:#65a30d88}
+html[data-theme=light] .welic{background:#ecfccb;border-color:#65a30d88;color:#3f7a0a}
+html[data-theme=light] .prov.on{border-color:#65a30d;background:#f7fee7;box-shadow:inset 0 0 0 1px #65a30d}
+html[data-theme=light] .aiok{background:#f7fee7;border-color:#65a30d88}
+html[data-theme=light] .aiok .ic{color:#3f7a0a}
+html[data-theme=light] .priv .ic,html[data-theme=light] .fld small a,html[data-theme=light] .lnk{color:#3a5fe0}
+html[data-theme=light] .prow2.on{border-color:#65a30d88}
+html[data-theme=light] .hey .bb,html[data-theme=light] .xbtn,html[data-theme=light] .b2{color:var(--ink)}
+html[data-theme=light] .cert.big b{font-size:15px}
+@media(max-width:700px){html[data-theme=light] .tabs{background:#ffffffeb!important;backdrop-filter:blur(10px);border-top-color:var(--line)!important}html[data-theme=light] header .tabs button{color:var(--mut)}html[data-theme=light] header .tabs button.on{color:var(--ink)}}
+html[data-theme=light] .skip{color:#fff;background:#3f7a0a}
+</style>
 <script>
 {
 const IC={sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
@@ -663,7 +730,7 @@ door:'<path d="M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16M4 20.5h16"/><circle
 medal:'<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.5L6 3h4l2 5 2-5h4l-2.5 7.5"/>',
 chat:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M6 9l6 6 6-6"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M6 9l6 6 6-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',ul:'<path d="M12 21V9M7 14l5-5 5 5M5 3h14"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
 coin:'<circle cx="12" cy="12" r="8.5"/><path d="M15 8.8a4 4 0 1 0 0 6.4M7.5 11h6M7.5 13.5h5"/>'};
 const ic=(n,z=20)=>'<svg class="ic" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" aria-hidden="true">'+(IC[n]||'')+'</svg>';
 const PI=['sliders','cloud','term','id','tag','clip','key','arch','db','net','bot','mon','box','radar','spark','search','grad'];
@@ -860,7 +927,7 @@ const $=id=>document.getElementById(id);
 let openPh=null;
 
 const RANKS=['Cadet','Operator','Analyst','Defender','Engineer','Architect','Guardian'];
-function render(){
+function render(){checkCerts();
  const done=Object.keys(S.done).length,cur=firstOpen(),pe=pendingExam();
  const exN=Object.values(S.exams).filter(x=>x.passed).length;
  const xp=DAYS.reduce((t,d,i)=>t+(S.done[i]?pts(d):(S.steps[i]||[]).filter(Boolean).length*10),0)+exN*50+(S.rv||0)*2;
@@ -920,6 +987,7 @@ $('contBtn').onclick=()=>{const pe=pendingExam();if(pe>=0)return openExam(pe);co
 function renderProg(){
  const done=Object.keys(S.done).length,labs=DAYS.filter((d,i)=>d.k==='lab'&&S.done[i]).length,tl=DAYS.filter(d=>d.k==='lab').length;
  $('kpis').innerHTML=[[done+'/'+DAYS.length,'days completed'],[labs+'/'+tl,'labs done'],[streak(),'day streak'],[$('xp').textContent,'points'],[Math.round(done/DAYS.length*100)+'%','of the path'],[Object.values(S.exams).filter(x=>x.passed).length,'exams passed'],[S.wrong.length,'questions to review']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ renderCerts();
  $('pbars').innerHTML=P.map((ph,pi)=>{const ids=DAYS.map((d,i)=>i).filter(i=>DAYS[i].p===pi),dn=ids.filter(i=>S.done[i]).length,pc=Math.round(dn/ids.length*100);return `<div class="prow"><span>${esc(ph[0])}</span><span class="pb"><i style="width:${pc}%"></i></span><span>${dn}/${ids.length}</span></div>`}).join('');
  {const set=new Set(S.dates),d=new Date(),cells=[];d.setDate(d.getDate()-((d.getDay()+6)%7)-7*19);const t=today();
   for(let k=0;k<140;k++){const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');cells.push(`<i class="${set.has(key)?'on':''} ${key===t?'t':''}" title="${key}"></i>`);if(key===t)break;d.setDate(d.getDate()+1)}
@@ -927,6 +995,60 @@ function renderProg(){
  const ns=Object.entries(S.notes).filter(([,v])=>v.trim());
  $('notesAll').innerHTML=ns.length?ns.map(([i,v])=>`<p><b style="color:var(--ink)">Day ${+i+1}: ${esc(DAYS[i].t)}</b><br>${esc(v).replace(/\n/g,'<br>')}</p>`).join(''):'No notes yet. Write some inside each lab.';
 }
+// ---------- file saving ----------
+let dlNs=null;if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{dlNs=d||null}).catch(()=>{});
+async function saveFile(name,data,okMsg){if(window.claude&&typeof window.claude.use==='function'){if(!dlNs){toast('Saving files isn\'t available in this view','bad');return false}
+  try{await dlNs.save({filename:name,data});toast(okMsg);return true}catch(e){if(e&&e.code==='declined')return false;toast(e&&e.code==='rate_limited'?'A save is already waiting for your answer':'The file could not be saved here','bad');return false}}
+ const a=document.createElement('a');const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast(okMsg);return true}
+// ---------- certificates ----------
+const phIds=pi=>DAYS.map((d,i)=>i).filter(i=>DAYS[i].p===pi);
+const certInfo=k=>k==='all'?{title:'Azure Sec Path: complete',sub:'all '+P.length+' phases and '+DAYS.length+' hands-on rooms of the SC-500 learning path',rooms:DAYS.length}:{title:P[k][0],sub:'the "'+P[k][0]+'" phase ('+phIds(+k).length+' rooms) of the Azure Sec Path SC-500 learning path',rooms:phIds(+k).length};
+let certBoot=true;
+function checkCerts(){S.cert=S.cert||{};const fresh=[];P.forEach((ph,pi)=>{const ids=phIds(pi);if(ids.length&&ids.every(i=>S.done[i])){if(!S.cert[pi]){S.cert[pi]=today();fresh.push(pi)}}else delete S.cert[pi]});
+ if(Object.keys(S.done).length>=DAYS.length){if(!S.cert.all){S.cert.all=today();fresh.push('all')}}else delete S.cert.all;
+ if(fresh.length&&!certBoot)setTimeout(()=>toast('Certificate unlocked: '+certInfo(fresh[fresh.length-1]).title),400);certBoot=false}
+function renderCerts(){const items=[...P.map((ph,pi)=>pi),'all'];
+ $('certs').innerHTML=items.map(k=>{const on=S.cert&&S.cert[k],inf=certInfo(k),ids=k==='all'?DAYS.map((d,i)=>i):phIds(k),dn=ids.filter(i=>S.done[i]).length,pc=Math.round(dn/ids.length*100);
+  return `<button class="cert ${on?'on':''} ${k==='all'?'big':''}" data-c="${k}" ${on?'':'aria-disabled="true"'} aria-label="${esc(inf.title)}: ${on?'certificate earned, open it':dn+' of '+ids.length+' rooms done'}"><span class="cmed">${ic(on?'medal':'lock',20)}</span><b>${esc(inf.title)}</b><small>${on?'Earned '+fmtD(on):dn+'/'+ids.length+' rooms'}</small>${on?'':`<span class="pb"><i style="width:${pc}%"></i></span>`}</button>`}).join('')}
+$('certs').addEventListener('click',e=>{const b=e.target.closest('.cert');if(!b)return;if(!b.classList.contains('on')){toast('Finish all rooms in this phase to unlock it');return}openCert(b.dataset.c)});
+const fmtD=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+const certId=k=>{let h=2166136261;const str=(nm()||'')+'|'+k+'|'+(S.cert[k]||'');for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return 'ASP-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0')};
+let cfKey=null,cfLast=null;
+async function openCert(k){cfKey=k;cfLast=document.activeElement;$('cf').hidden=false;$('cfBg').hidden=false;try{await document.fonts.ready}catch(e){}drawCert($('cfC'),k);setTimeout(()=>$('cfX').focus(),30)}
+function closeCert(){$('cf').hidden=true;$('cfBg').hidden=true;if(cfLast&&cfLast.focus)cfLast.focus()}
+$('cfX').onclick=closeCert;$('cfBg').onclick=closeCert;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cf').hidden){e.stopImmediatePropagation();closeCert()}},true);
+function drawCert(cv,k){const x=cv.getContext('2d'),W=cv.width,H=cv.height,inf=certInfo(k),name=nm()||'Learner',date=fmtD(S.cert[k]);
+ x.clearRect(0,0,W,H);const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0e1530');bg.addColorStop(1,'#0a0f1f');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const glow=x.createRadialGradient(W*.85,H*.1,10,W*.85,H*.1,700);glow.addColorStop(0,'#4d7cff33');glow.addColorStop(1,'#4d7cff00');x.fillStyle=glow;x.fillRect(0,0,W,H);
+ const glow2=x.createRadialGradient(W*.1,H*.95,10,W*.1,H*.95,600);glow2.addColorStop(0,'#a3ea2a22');glow2.addColorStop(1,'#a3ea2a00');x.fillStyle=glow2;x.fillRect(0,0,W,H);
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+ x.lineWidth=3;x.strokeStyle='#33415e';rr(40,40,W-80,H-80,28);x.stroke();x.lineWidth=1.5;x.strokeStyle='#a3ea2a66';rr(62,62,W-124,H-124,20);x.stroke();
+ // shield logo
+ x.save();x.translate(W/2-46,118);x.scale(3.8,3.8);const sg=x.createLinearGradient(0,0,24,26);sg.addColorStop(0,'#6a8dff');sg.addColorStop(1,'#3a5fe0');x.fillStyle=sg;x.beginPath();x.moveTo(12,0.5);x.lineTo(23,4.5);x.lineTo(23,12);x.bezierCurveTo(23,19,18,23.5,12,26);x.bezierCurveTo(6,23.5,1,19,1,12);x.lineTo(1,4.5);x.closePath();x.fill();
+ x.fillStyle='#fff';x.font='800 15px "Inter Tight",Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('A',12,14.5);x.restore();
+ x.textAlign='center';x.textBaseline='alphabetic';
+ x.fillStyle='#a3ea2a';x.font='700 26px Inter,sans-serif';x.letterSpacing='6px';x.fillText('CERTIFICATE OF COMPLETION',W/2,300);x.letterSpacing='0px';
+ x.fillStyle='#c2ccdd';x.font='400 30px Inter,sans-serif';x.fillText('This certifies that',W/2,380);
+ const fit=(t,max,size,weight,fam)=>{let s2=size;do{x.font=weight+' '+s2+'px '+fam;s2-=2}while(x.measureText(t).width>max&&s2>20)};
+ x.fillStyle='#ffffff';fit(name,W-300,92,'800','"Inter Tight",Inter,sans-serif');x.fillText(name,W/2,490);
+ const g=x.createLinearGradient(W/2-220,0,W/2+220,0);g.addColorStop(0,'#4d7cff00');g.addColorStop(.5,'#4d7cff');g.addColorStop(1,'#4d7cff00');x.fillStyle=g;x.fillRect(W/2-260,525,520,3);
+ x.fillStyle='#c2ccdd';x.font='400 30px Inter,sans-serif';x.fillText('has completed',W/2,600);
+ x.fillStyle='#eef2f8';fit(inf.title,W-300,62,'700','"Inter Tight",Inter,sans-serif');x.fillText(inf.title,W/2,690);
+ // wrap sub
+ x.fillStyle='#8b97ad';x.font='400 26px Inter,sans-serif';const words=('covering '+inf.sub+', with hands-on Microsoft Azure security labs.').split(' ');let line='',y=760;for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>W-420){x.fillText(line,W/2,y);y+=40;line=w}else line=t}x.fillText(line,W/2,y);
+ // footer
+ const fy=H-200;x.textAlign='left';x.fillStyle='#8b97ad';x.font='500 20px Inter,sans-serif';x.fillText('DATE',180,fy);x.fillText('CREDENTIAL ID',W/2-110,fy);x.textAlign='right';x.fillText('ISSUED BY',W-180,fy);
+ x.textAlign='left';x.fillStyle='#eef2f8';x.font='600 30px Inter,sans-serif';x.fillText(date,180,fy+44);x.fillText(certId(k),W/2-110,fy+44);x.textAlign='right';x.fillText('Azure Sec Path',W-180,fy+44);
+ x.textAlign='center';x.fillStyle='#5f6b82';x.font='400 18px Inter,sans-serif';x.fillText('Self-paced study milestone. Not an official Microsoft certification.',W/2,H-96)}
+const certPost=k=>{const inf=certInfo(k);return k==='all'?`I just completed the full Azure Sec Path: ${DAYS.length} hands-on Microsoft Azure security labs across ${P.length} phases, preparing for the Microsoft SC-500 exam. 🛡️\n\nIdentity, Key Vault, network security, Defender for Cloud, Sentinel and more, all built and tested in my own Azure tenant.\n\n#Azure #CyberSecurity #SC500 #CloudSecurity #Microsoft`:`Milestone reached: I completed the "${inf.title}" phase of my Azure security learning path (${inf.rooms} hands-on labs), preparing for the Microsoft SC-500 exam. 🛡️\n\n#Azure #CyberSecurity #SC500 #CloudSecurity #LearningInPublic`};
+$('cfDl').onclick=()=>{const name='azure-sec-path-certificate-'+(cfKey==='all'?'complete':String(P[cfKey][0]).toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'.png';$('cfC').toBlob(b=>{if(b)saveFile(name,b,'Certificate downloaded')},'image/png')};
+$('cfCp').onclick=async()=>{try{await navigator.clipboard.writeText(certPost(cfKey));toast('Post text copied')}catch(e){toast('Copying was blocked by the browser','bad')}};
+$('cfLi').onclick=()=>{window.open('https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(certPost(cfKey)),'_blank','noopener')};
+// ---------- theme ----------
+const TK='azpath.theme';let theme='dark';try{theme=localStorage.getItem(TK)||'dark'}catch(e){}
+function applyTheme(t){theme=t;document.documentElement.dataset.theme=t;$('thBtn').innerHTML=ic(t==='light'?'moon':'sun',18);$('thBtn').setAttribute('aria-label',t==='light'?'Switch to dark theme':'Switch to light theme');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f5f7fb':'#0b1020'}
+applyTheme(theme);$('thBtn').onclick=()=>{applyTheme(theme==='light'?'dark':'light');try{localStorage.setItem(TK,theme)}catch(e){}};
 const HASH={path:'dashboard',study:'study',prog:'progress',about:'about'};
 const show=v=>{if(location.hash.slice(1)!==HASH[v])history.replaceState(null,'','#'+HASH[v]);$('vPath').style.display=v==='path'?'block':'none';$('vProg').style.display=v==='prog'?'block':'none';$('vStudy').style.display=v==='study'?'block':'none';$('vAbout').style.display=v==='about'?'block':'none';['Path','Prog','Study','About'].forEach(t=>$('t'+t).classList.toggle('on',v===t.toLowerCase()));if(v==='prog')renderProg();if(v==='study')renderDom();if(v==='about')renderAbout();const el=$({path:'vPath',prog:'vProg',study:'vStudy',about:'vAbout'}[v]);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')};
 $('tPath').onclick=()=>show('path');$('tProg').onclick=()=>show('prog');$('tStudy').onclick=()=>show('study');$('tAbout').onclick=()=>show('about');
@@ -934,6 +1056,10 @@ function renderAbout(){const done=Object.keys(S.done).length,c=firstOpen(),xp=+$
  $('aNow').innerHTML=[['Rank',$('rank').textContent+' · level '+lv],['Path',done+' of '+DAYS.length+' rooms ('+Math.round(done/DAYS.length*100)+'%)'],['Working on',c>=0?'Day '+(c+1)+': '+DAYS[c].t:'Path complete'],['Goal','Microsoft SC-500 certification']].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
 $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkMsg').textContent='Backup copied. Paste it into a note or file to keep it safe.';toast('Backup copied')}catch(e){$('bkBox').hidden=false;$('bkIn').value=JSON.stringify(S);$('bkIn').select();$('bkMsg').textContent='Copying was blocked. Select the text above and copy it yourself.'}};
 $('bkShow').onclick=()=>{$('bkBox').hidden=!$('bkBox').hidden;$('bkIn').value='';$('bkIn').focus()};
+const restore=txt=>{const r=JSON.parse(txt);const st=r&&r.app==='azure-sec-path'&&r.state?r.state:r;if(!st||typeof st!=='object'||!st.done)throw 0;const me=S.me;S=Object.assign(blank(),st);if(!S.me||!S.me.name)S.me=me;syncName();save();render();renderProg()};
+$('bkFile').onclick=async()=>{const blob=new Blob([JSON.stringify({app:'azure-sec-path',v:1,exported:new Date().toISOString(),state:S},null,1)],{type:'application/json'});if(await saveFile('azure-sec-path-'+(nm()||'progress').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+today()+'.json',blob,'Backup downloaded'))$('bkMsg').textContent='Backup file saved. Import it on any device to continue there. It contains no API keys.'};
+$('bkLoad').onclick=()=>$('bkPick').click();
+$('bkPick').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{restore(await f.text());$('bkMsg').textContent='Backup imported from '+f.name+'.';toast('Progress imported')}catch(er){$('bkMsg').textContent='That file is not a backup from this app.'}};
 $('bkGo').onclick=()=>{try{const r=JSON.parse($('bkIn').value);if(!r||typeof r!=='object'||!r.done)throw 0;const me=S.me;S=Object.assign(blank(),r);if(!S.me||!S.me.name)S.me=me;save();render();renderProg();$('bkBox').hidden=true;$('bkMsg').textContent='Backup restored.'}catch(e){$('bkMsg').textContent='That doesn\'t look like a backup from this app.'}};
 $('resetBtn').onclick=()=>{$('resetQ').hidden=false};$('resetNo').onclick=()=>{$('resetQ').hidden=true};
 $('resetYes').onclick=()=>{const me=S.me;S=blank();S.me=me;save();$('resetQ').hidden=true;render();renderProg()};
