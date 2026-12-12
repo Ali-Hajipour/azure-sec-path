@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VKE4ZXGl0l7MELjonW6Zcq2ENctMwwF/sl6+iis03YM='; style-src 'unsafe-inline'; font-src data:; img-src 'self' file: data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/IZ4EQuM2ajzIc1E3KGqVEmD2OlPbeZ4MsXhjeGBb5A='; style-src 'unsafe-inline'; font-src data:; img-src 'self' file: data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Azure Security Path</title>
@@ -306,7 +306,6 @@ body.inexam .fab,body.inexam #tutor{display:none}
 </div></div>
 </section>
 <div class="abg">
-<section class="box"><h2>Right now</h2><div class="now" id="aNow"></div></section>
 <section class="box"><h2>Focus areas</h2><div class="skl"><span>Microsoft Entra ID</span><span>Conditional Access & PIM</span><span>Azure network security</span><span>Key Vault</span><span>Defender for Cloud</span><span>Microsoft Sentinel & KQL</span><span>Microsoft Purview</span><span>AI workload security</span></div></section>
 </div>
 <section class="box ml"><h2>About this app</h2><p class="pbio" style="max-width:68ch">A guided path from Azure fundamentals to the SC-500 labs: <b id="aRooms">118</b> hands-on rooms that unlock one by one, AI-generated checkpoint exams, spaced-repetition flashcards and an AI tutor that knows which lab step you are on. Built by Ali as a single HTML page.</p>
@@ -1190,8 +1189,8 @@ applyTheme(theme);$('thBtn').onclick=()=>{applyTheme(theme==='light'?'dark':'lig
 const HASH={path:'dashboard',study:'study',prog:'progress',about:'about'};
 const show=v=>{if(location.hash.slice(1)!==HASH[v])history.replaceState(null,'','#'+HASH[v]);$('vPath').style.display=v==='path'?'block':'none';$('vProg').style.display=v==='prog'?'block':'none';$('vStudy').style.display=v==='study'?'block':'none';$('vAbout').style.display=v==='about'?'block':'none';['Path','Prog','Study','About'].forEach(t=>$('t'+t).classList.toggle('on',v===t.toLowerCase()));if(v==='prog')renderProg();if(v==='study')renderDom();if(v==='about')renderAbout();const el=$({path:'vPath',prog:'vProg',study:'vStudy',about:'vAbout'}[v]);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')};
 $('tPath').onclick=()=>show('path');$('tProg').onclick=()=>show('prog');$('tStudy').onclick=()=>show('study');$('tAbout').onclick=()=>show('about');
-function renderAbout(){const done=Object.keys(S.done).length,c=firstOpen(),xp=+$('xp').textContent,lv=Math.floor(xp/400)+1;$('aRooms').textContent=DAYS.length;
- $('aNow').innerHTML=[['Rank',$('rank').textContent+' · level '+lv],['Path',done+' of '+DAYS.length+' rooms ('+Math.round(done/DAYS.length*100)+'%)'],['Working on',c>=0?'Day '+(c+1)+': '+DAYS[c].t:'Path complete'],['Goal','Microsoft SC-500 certification']].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
+function renderAbout(){$('aRooms').textContent=DAYS.length;
+ }
 $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkMsg').textContent='Backup copied. Paste it into a note or file to keep it safe.';toast('Backup copied')}catch(e){$('bkBox').hidden=false;$('bkIn').value=JSON.stringify(S);$('bkIn').select();$('bkMsg').textContent='Copying was blocked. Select the text above and copy it yourself.'}};
 $('bkShow').onclick=()=>{$('bkBox').hidden=!$('bkBox').hidden;$('bkIn').value='';$('bkIn').focus()};
 const restore=txt=>{const r=JSON.parse(txt);const st=r&&r.app==='azure-sec-path'&&r.state?r.state:r;if(!st||typeof st!=='object'||!st.done||typeof st.done!=='object')throw 0;const me=S.me;S=cleanState(st);if(!S.me||!S.me.name)S.me=me;syncName();save();render();renderProg()};
