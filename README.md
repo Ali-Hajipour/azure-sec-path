@@ -49,6 +49,16 @@ The tutor, lab answer checking, checkpoint exams and practice exams use the **vi
 - **On claude.ai:** as a Claude artifact the AI features use the viewer's own Claude account, and progress also syncs to it.
 - **GitHub Pages:** in the repository, go to Settings → Pages, choose *Deploy from a branch*, branch `main`, folder `/ (root)`. The app is served from `index.html` at `https://<user>.github.io/azure-sec-path/`. GitHub Pages sites are public, even when the repository is private on a paid plan, so only enable this if you want the app public.
 
+## Security and privacy
+
+- **No third-party code.** The app is one HTML file with no libraries, frameworks or package dependencies, so there are no third-party components that could carry known vulnerabilities (CVEs) to track or patch.
+- **No outside requests on load.** The Inter and Inter Tight fonts are embedded in the page (SIL Open Font License 1.1, © The Inter Project Authors), so visitors' browsers never contact Google Fonts or any tracker. The only network calls are the ones you make to the AI provider you chose.
+- **Content Security Policy.** This copy of `index.html` carries a strict policy: only the page's own script (pinned by SHA-256 hash) can run, and injected scripts and inline event handlers are blocked. After editing `index.html`, run `python3 scripts/add_csp.py` to refresh the hash.
+- **Untrusted data is never treated as code.** AI answers, imported backups and synced progress are shown as plain text. Imported and synced progress is checked field by field, and anything unexpected is dropped.
+- **API keys** stay in your browser's `localStorage` and are sent only to the provider you picked, over HTTPS (plain HTTP is allowed only for a model on your own computer). They are never in backups, never synced and never in this repository. Anyone who can use your browser profile can read them, so remove your key on shared computers.
+- **Synced progress** on claude.ai is stored under each person's private user area, which no one else can read, not even the app owner.
+- No referrer is sent when you follow links out of the app.
+
 ## Author
 
 **Ali Hajipour**: [GitHub](https://github.com/Ali-Hajipour) · [LinkedIn](https://www.linkedin.com/in/alihajipour-it)
