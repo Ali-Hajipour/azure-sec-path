@@ -15,12 +15,13 @@ A guided, gamified learning path from Azure fundamentals to the Microsoft **SC-5
 ## Features
 
 - **118 lab rooms** in 17 phases (setup, AZ-900, AZ-104, then every SC-500 section). Rooms unlock one at a time, with step-by-step tasks and a final question.
-- **Step guides**: tasks in the first two phases come with a short *What this does* explanation and real screenshots from Microsoft Learn (click to enlarge). More phases are coming.
-- **Fixed-answer final questions**: each guided room ends with a question whose answer you find in your own Azure tenant (an ID, a setting, a command output). It is checked instantly in the browser, no AI needed, with a *Where do I find it?* hint.
+- **Step guides**: every task explains *what this does*, and over 100 tasks show real screenshots from Microsoft Learn (click to enlarge). Screenshots ship with the app, so they work offline and no outside site learns which lab you are on.
+- **Fixed-answer final questions**: every room ends with a question whose answer you find in your own Azure tenant (an ID, a setting, a command output). It is checked instantly in the browser, no AI needed, with a *Where do I find it?* hint.
 - **Checkpoint exams** every five rooms. You need 70% to continue, and questions you get wrong come back later.
 - **Study room** with the five skill areas, spaced-repetition flashcards and timed practice exams.
 - **AI tutor** that knows which lab and step you are on.
 - **Progress page**: activity calendar, progress by phase, your notes, and backup/restore.
+- **Badges**: 18 badges on the Progress page for labs, study streaks, checkpoint exams, final questions, notes, flashcards and practice exams, with a progress bar towards each one.
 - **Certificates**: finish every room in a phase to unlock a certificate. Download it as an image and share it on LinkedIn with a ready-made post. Certificates are self-paced study milestones, not official Microsoft certifications.
 - **Backup files**: download your progress as a `.json` file and import it on any device.
 - **Light and dark theme**, switchable from the header.
@@ -63,7 +64,7 @@ The tutor, lab answer checking, checkpoint exams and practice exams use the **vi
 
 ## Credits
 
-Step screenshots in `img/` come from Microsoft Learn documentation, © Microsoft Corporation: images from [MicrosoftDocs/azure-docs](https://github.com/MicrosoftDocs/azure-docs) and [MicrosoftDocs/azure-compute-docs](https://github.com/MicrosoftDocs/azure-compute-docs) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); images from [MicrosoftDocs/entra-docs](https://github.com/MicrosoftDocs/entra-docs) are licensed under the MIT License. They were resized and converted to WebP. This project is not affiliated with or endorsed by Microsoft.
+Step screenshots in `img/` come from Microsoft Learn documentation, © Microsoft Corporation: images from [MicrosoftDocs/azure-docs](https://github.com/MicrosoftDocs/azure-docs), [MicrosoftDocs/azure-compute-docs](https://github.com/MicrosoftDocs/azure-compute-docs), [MicrosoftDocs/azure-monitor-docs](https://github.com/MicrosoftDocs/azure-monitor-docs) and [MicrosoftDocs/sql-docs](https://github.com/MicrosoftDocs/sql-docs) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); images from [MicrosoftDocs/entra-docs](https://github.com/MicrosoftDocs/entra-docs) are licensed under the MIT License. They were resized and converted to WebP. This project is not affiliated with or endorsed by Microsoft.
 
 ## Author
 
