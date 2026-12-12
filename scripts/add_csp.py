@@ -2,7 +2,7 @@
 """Add or refresh a strict Content-Security-Policy in index.html.
 
 The app is one HTML file with one inline <script>. The policy allows only that
-exact script (by SHA-256 hash), embedded fonts, and network calls to HTTPS
+exact script (by SHA-256 hash), embedded fonts, the step screenshots in img/, and network calls to HTTPS
 AI providers or a local model on this computer. Run it after editing index.html:
 
     python3 scripts/add_csp.py
@@ -23,7 +23,7 @@ policy = "; ".join([
     f"script-src {hashes}",
     "style-src 'unsafe-inline'",
     "font-src data:",
-    "img-src data: blob:",
+    "img-src 'self' file: data: blob:",
     "connect-src https: http://localhost:* http://127.0.0.1:*",
     "base-uri 'none'",
     "form-action 'none'",

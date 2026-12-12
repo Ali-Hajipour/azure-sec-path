@@ -15,6 +15,8 @@ A guided, gamified learning path from Azure fundamentals to the Microsoft **SC-5
 ## Features
 
 - **118 lab rooms** in 17 phases (setup, AZ-900, AZ-104, then every SC-500 section). Rooms unlock one at a time, with step-by-step tasks and a final question.
+- **Step guides**: tasks in the first two phases come with a short *What this does* explanation and real screenshots from Microsoft Learn (click to enlarge). More phases are coming.
+- **Fixed-answer final questions**: each guided room ends with a question whose answer you find in your own Azure tenant (an ID, a setting, a command output). It is checked instantly in the browser, no AI needed, with a *Where do I find it?* hint.
 - **Checkpoint exams** every five rooms. You need 70% to continue, and questions you get wrong come back later.
 - **Study room** with the five skill areas, spaced-repetition flashcards and timed practice exams.
 - **AI tutor** that knows which lab and step you are on.
@@ -58,6 +60,10 @@ The tutor, lab answer checking, checkpoint exams and practice exams use the **vi
 - **API keys** stay in your browser's `localStorage` and are sent only to the provider you picked, over HTTPS (plain HTTP is allowed only for a model on your own computer). They are never in backups, never synced and never in this repository. Anyone who can use your browser profile can read them, so remove your key on shared computers.
 - **Synced progress** on claude.ai is stored under each person's private user area, which no one else can read, not even the app owner.
 - No referrer is sent when you follow links out of the app.
+
+## Credits
+
+Step screenshots in `img/` come from Microsoft Learn documentation, © Microsoft Corporation: images from [MicrosoftDocs/azure-docs](https://github.com/MicrosoftDocs/azure-docs) and [MicrosoftDocs/azure-compute-docs](https://github.com/MicrosoftDocs/azure-compute-docs) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); images from [MicrosoftDocs/entra-docs](https://github.com/MicrosoftDocs/entra-docs) are licensed under the MIT License. They were resized and converted to WebP. This project is not affiliated with or endorsed by Microsoft.
 
 ## Author
 
