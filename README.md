@@ -11,6 +11,25 @@ A guided, gamified learning path from Azure fundamentals to the Microsoft **SC-5
 - **Progress page**: activity calendar, progress by phase, your notes, and backup/restore.
 - Search across all rooms, keyboard shortcuts, phone layout and reduced-motion support.
 
+
+## Profiles and progress memory
+
+- On first visit the app asks for a name (and an optional short bio) and creates a profile.
+- Each profile keeps its own progress, notes, flashcards and exam results. Several people can share one device: switch or add profiles from the profile button in the header.
+- Progress is saved automatically in the browser (localStorage). When the app runs on claude.ai it is also synced to the viewer's own Claude account.
+- Progress → Backup lets you copy your progress and restore it on another device.
+
+## AI tutor: bring your own AI
+
+The tutor, lab answer checking, checkpoint exams and practice exams use the **visitor's own** AI, never the author's.
+
+- **On claude.ai:** the app uses the Claude account of whoever opens it.
+- **Running from this repo or a local file:** open Settings → AI tutor, pick a provider and paste your own API key:
+  Claude (Anthropic API), ChatGPT (OpenAI API), Gemini (Google AI Studio), OpenRouter, Ollama (local, no key), or any OpenAI-compatible endpoint.
+- The key is stored only in your browser (`localStorage`) and sent only to the provider you chose. It is never saved in your progress, never synced, and never committed to this repository.
+- For Claude Opus 5.5 and Sonnet 5.5 the app turns on Anthropic's server-side fallbacks, so a refused request is retried on a fallback model.
+- With Ollama, start it with `OLLAMA_ORIGINS` set so the browser page is allowed to call it.
+
 ## Running it
 
 Open `index.html` in a browser. Progress is saved in the browser's local storage.

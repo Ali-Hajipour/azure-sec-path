@@ -37,6 +37,7 @@ header{position:sticky;top:0;z-index:5;background:var(--card);color:#fff;padding
 <nav class="tabs"><button id="tPath" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Dashboard</button><button id="tStudy"><svg viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 2 1 3 3 0 0 1 2-1h7v14h-7a2 2 0 0 0-2 1 2 2 0 0 0-2-1H3z"/></svg>Study</button><button id="tProg"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM5 5h3M16 5h3M12 13v4M8 20h8"/></svg>Progress</button><button id="tAbout"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>About</button></nav>
 <span class="stat" title="Points"><svg viewBox="0 0 24 24" width="22"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a3ea2a"/></svg><b id="xp">0</b></span>
 <span class="stat" title="Day streak"><svg viewBox="0 0 24 24" width="20"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#a3ea2a"/></svg><b id="streak">0</b></span>
+<button class="pchip" id="pChip" aria-label="Profile and settings"><span class="pin" id="pInit">?</span><span class="pnm" id="pName">Profile</span><i data-ic="cog" data-s="16"></i></button>
 </div></header>
 
 <style>
@@ -162,7 +163,7 @@ main{max-width:1300px}
 <aside class="rcol">
 <section class="box ex1"><h3 id="nxL">Checkpoint exams</h3><p id="exTxt"></p><button class="ob" id="exBtn" style="width:100%;min-height:50px">Open next exam</button></section>
 <section class="box"><div class="mlh"><h2>Your Stats</h2><button class="ob" id="toProg">Go to progress</button></div>
-<div class="me"><div class="ava"><svg viewBox="0 0 48 48" width="58" height="58" aria-hidden="true"><defs><linearGradient id="avG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#0846a0"/></linearGradient></defs><path d="M24 3l18 6v13c0 11-8 19-18 23C14 41 6 33 6 22V9z" fill="url(#avG)"/><path d="M24 7.5l14 4.7V22c0 8.6-6 15-14 18.6" fill="none" stroke="#ffffff33" stroke-width="1.5"/><path d="M15.5 35L24 14l8.5 21" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 28.5h7.6" stroke="#a3ea2a" stroke-width="3.6" stroke-linecap="round"/><circle cx="31" cy="28.5" r="2.8" fill="#a3ea2a"/><path d="M36.5 4.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#a3ea2a"/></svg></div><div><b>Ali <span class="rank" id="rank">Cadet</span></b><div class="lvl">Level <span id="lvN">1</span><span class="pb"><i id="lvB"></i></span><span id="pct">0%</span></div></div></div>
+<div class="me"><div class="ava"><svg viewBox="0 0 48 48" width="58" height="58" aria-hidden="true"><defs><linearGradient id="avG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#0846a0"/></linearGradient></defs><path d="M24 3l18 6v13c0 11-8 19-18 23C14 41 6 33 6 22V9z" fill="url(#avG)"/><path d="M24 7.5l14 4.7V22c0 8.6-6 15-14 18.6" fill="none" stroke="#ffffff33" stroke-width="1.5"/><path d="M15.5 35L24 14l8.5 21" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 28.5h7.6" stroke="#a3ea2a" stroke-width="3.6" stroke-linecap="round"/><circle cx="31" cy="28.5" r="2.8" fill="#a3ea2a"/><path d="M36.5 4.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#a3ea2a"/></svg></div><div><b><span id="meName">You</span> <span class="rank" id="rank">Cadet</span></b><div class="lvl">Level <span id="lvN">1</span><span class="pb"><i id="lvB"></i></span><span id="pct">0%</span></div></div></div>
 <div class="nums"><div><i data-ic="flame"></i><b id="sStreak">0</b><span>streak</span></div><div><i data-ic="star"></i><b id="sXp">0</b><span>points</span></div><div><i data-ic="door"></i><b id="sRooms">0</b><span>rooms</span></div><div><i data-ic="medal"></i><b id="sEx">0</b><span>exams</span></div></div></section>
 <section class="box"><h2>Daily review</h2><p id="revTxt" style="color:var(--ink2)"></p><button class="ob" id="revBtn2" style="width:100%;min-height:50px">Review flashcards</button><p id="journey" style="color:var(--mut);font-size:13px;margin-bottom:0"></p><div style="display:none"><i id="heroBar"></i><span id="heroT"></span><span id="heroC"></span></div></section>
 </aside>
@@ -345,6 +346,30 @@ body.inexam .fab,body.inexam #tutor{display:none}
 <div class="msgs" id="msgs"></div>
 <form class="send" id="sendF"><textarea id="q" aria-label="Question for the tutor" placeholder="Stuck? Ask anything about Azure security…"></textarea><button class="b1" id="sendB">Ask</button></form>
 </div>
+<div class="mbg" id="setBg" hidden></div>
+<section class="sheet" id="set" role="dialog" aria-modal="true" aria-labelledby="setH" hidden>
+<div class="shh"><h2 id="setH">Settings</h2><button class="xbtn" id="setX" aria-label="Close settings"><i data-ic="x" data-s="18"></i></button></div>
+<div class="seg" id="setSeg"><button data-t="prof" class="on">Profile</button><button data-t="ai">AI tutor</button></div>
+<div id="setProf">
+<div class="fld"><label for="pfName">Your name</label><input id="pfName" maxlength="40" autocomplete="given-name"></div>
+<div class="fld"><label for="pfBio">About you <span class="opt2">optional</span></label><textarea id="pfBio" rows="2" maxlength="200" placeholder="For example: cloud admin preparing for SC-500"></textarea><small>The tutor uses this to pitch its explanations at your level.</small></div>
+<button class="b1" id="pfSave">Save profile</button>
+<h3 class="sh3">Profiles on this device</h3>
+<div id="pfList"></div>
+<div class="addp"><input id="pfNew" maxlength="40" placeholder="New profile name" aria-label="New profile name"><button class="b2" id="pfAdd">Add profile</button></div>
+<p class="note" id="pfNote">Each profile keeps its own progress, notes and flashcards. Progress is saved automatically in this browser.</p>
+</div>
+<div id="setAi" hidden></div>
+</section>
+<div class="mbg" id="welBg" hidden></div>
+<section class="sheet" id="wel" role="dialog" aria-modal="true" aria-labelledby="welH" hidden>
+<div class="welhd"><div class="welic"><i data-ic="spark" data-s="26"></i></div><h2 id="welH">Welcome to Azure Sec Path</h2><p id="welSub">Create your profile so the app can remember your progress.</p></div>
+<div class="fld"><label for="wName">Your name</label><input id="wName" maxlength="40" autocomplete="given-name" placeholder="What should we call you?"></div>
+<div class="fld"><label for="wBio">About you <span class="opt2">optional</span></label><input id="wBio" maxlength="200" placeholder="For example: student preparing for SC-500"></div>
+<p class="err" id="wErr" hidden>Please enter a name.</p>
+<button class="gb" id="wGo" style="width:100%">Create profile</button>
+<p class="note">Your progress is saved in this browser<span id="welSync"></span>. The AI tutor runs on your own AI account; you can connect it later in Settings.</p>
+</section>
 <div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="fab" id="fab" aria-label="Ask tutor"><i data-ic="chat"></i>Ask tutor</button>
@@ -572,6 +597,44 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .enter .prof,.enter .abg .box{animation:up 360ms var(--ease-out) both}.enter .abg .box:nth-child(2){animation-delay:60ms}
 @media (prefers-reduced-motion:reduce){.enter .prof,.enter .abg .box{animation:none!important}}
 </style>
+<style>
+/* ===== profiles, settings, AI ===== */
+.pchip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;min-height:40px;color:var(--ink);font-weight:600;font-size:14px;margin-left:4px}
+.pchip:hover{border-color:var(--line2);background:var(--card2)}.pchip .ic{color:var(--mut)}
+.pin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3a5fe0,#6a8dff);color:#fff;font-weight:700;font-size:13px;flex:none}
+.pnm{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.pnm,.pchip>.ic{display:none}.pchip{padding:4px;margin-left:auto}}
+.mbg{position:fixed;inset:0;z-index:30;background:#050812b3}
+.sheet{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px;box-shadow:var(--e3);animation:pop 220ms var(--ease-out) both}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%)}}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:12px}.shh h2{font-size:22px}
+.sheet .seg{margin-top:14px}
+.fld{display:grid;gap:6px;margin-top:16px}.fld label{font-weight:600;font-size:14px}.fld small{color:var(--mut);font-size:13px}.fld small a{color:#9db7ff}
+.fld input,.addp input{font:16px Inter,system-ui,sans-serif;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;color:var(--ink);min-height:46px;width:100%}
+.fld input:focus,.addp input:focus{border-color:var(--pri);outline:none}
+.opt2{color:var(--mut);font-weight:500;font-size:12px;margin-left:4px}
+.keyrow{display:flex;gap:8px}.keyrow input{flex:1}.keyrow .b2{min-height:46px;flex:none;display:grid;place-items:center}
+.sheet>.b1,#pfSave{margin-top:14px;min-height:44px;padding:0 18px}
+.sh3{font-size:16px;margin-top:24px}
+.prow2{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);background:var(--card2);border-radius:12px;margin-top:8px}.prow2 b{flex:1;font-size:15px;font-weight:600}
+.prow2.on{border-color:#a3ea2a55}.prow2 .b2{min-height:38px;padding:0 12px}.prow2 .del{width:38px;padding:0;display:grid;place-items:center}.prow2 .warn{width:auto;padding:0 10px;color:var(--bad);border-color:var(--bad)}
+.addp{display:flex;gap:8px;margin-top:10px}.addp .b2{flex:none;min-height:46px;padding:0 14px}
+.note{color:var(--mut);font-size:13px;margin:14px 0 0;line-height:1.5}
+.err{color:var(--bad);font-size:14px;margin:8px 0 0}
+.welhd{text-align:center}.welic{width:56px;height:56px;border-radius:16px;margin:0 auto 12px;display:grid;place-items:center;background:#a3ea2a1f;color:var(--acc);border:1px solid #a3ea2a55}
+.welhd h2{font-size:24px}.welhd p{color:var(--ink2);margin:8px 0 0}
+#wel .gb{margin-top:18px}
+.provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.prov{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;min-height:58px;color:var(--ink)}
+.prov b{font-size:15px}.prov small{color:var(--mut);font-size:12px}.prov:hover{border-color:var(--mut)}
+.prov.on{border-color:var(--acc);background:#a3ea2a14;box-shadow:inset 0 0 0 1px var(--acc)}
+.priv{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:#4d7cff14;border:1px solid #4d7cff40;color:var(--ink2);font-size:13px;line-height:1.5}.priv .ic{color:#9db7ff;margin-top:1px}
+.aiok{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px;border-radius:12px;background:#a3ea2a12;border:1px solid #a3ea2a44}.aiok .ic{color:var(--acc)}.aiok b{display:block}.aiok span{color:var(--ink2);font-size:14px}
+.lnk{background:none;border:0;padding:0;min-height:0;color:#9db7ff;font-weight:600;text-decoration:underline;font-size:inherit}
+.m.noai{display:flex;flex-direction:column;gap:8px;border:1px solid #a3ea2a55;background:#a3ea2a0f;white-space:normal;max-width:100%}.m.noai span{color:var(--ink2)}.m.noai .b1{align-self:flex-start;min-height:40px;padding:0 16px}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+@media(max-width:520px){.provs{grid-template-columns:1fr 1fr}.sheet{padding:18px}}
+</style>
 <script>
 {
 const IC={sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
@@ -600,7 +663,7 @@ door:'<path d="M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16M4 20.5h16"/><circle
 medal:'<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.5L6 3h4l2 5 2-5h4l-2.5 7.5"/>',
 chat:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M6 9l6 6 6-6"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M6 9l6 6 6-6"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
 coin:'<circle cx="12" cy="12" r="8.5"/><path d="M15 8.8a4 4 0 1 0 0 6.4M7.5 11h6M7.5 13.5h5"/>'};
 const ic=(n,z=20)=>'<svg class="ic" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" aria-hidden="true">'+(IC[n]||'')+'</svg>';
 const PI=['sliders','cloud','term','id','tag','clip','key','arch','db','net','bot','mon','box','radar','spark','search','grad'];
@@ -634,12 +697,12 @@ const diff=d=>{if(d.p<=2)return d.k==='lab'&&d.f.includes('€')?'Medium':'Easy'
 const pts=d=>d.s.length*10+({Easy:20,Medium:40,Hard:60})[diff(d)];
 const D=(p,k,t,c,f,g,s,v)=>DAYS.push({p,k,t,c,f,g,s:s.split('|'),v});
 // Phase 0
-D(0,'lab','Create your own tenant','', '','Get Global Admin rights so identity and Purview labs work.','Sign in to portal.azure.com with your Azure for Students account|Open Microsoft Entra ID → Manage tenants → Create → Microsoft Entra ID|Name it (e.g. alilab) and pick your country or region|Switch into the new tenant and confirm you are Global Administrator under Roles and administrators|Optional: link the student subscription via Subscriptions → Change directory (read the warning first, RBAC assignments reset)','You can open Roles and administrators in the new tenant and see yourself as Global Administrator.');
+D(0,'lab','Create your own tenant','', '','Get Global Admin rights so identity and Purview labs work.','Sign in to portal.azure.com with your Azure for Students account|Open Microsoft Entra ID → Manage tenants → Create → Microsoft Entra ID|Name it (e.g. mylab) and pick your country or region|Switch into the new tenant and confirm you are Global Administrator under Roles and administrators|Optional: link the student subscription via Subscriptions → Change directory (read the warning first, RBAC assignments reset)','You can open Roles and administrators in the new tenant and see yourself as Global Administrator.');
 D(0,'lab','Budget alerts and cost habits','','','Protect your 100 $ credit from forgotten resources.','Open Cost Management + Billing → Budgets → Add|Scope: your subscription, monthly amount 80|Add alert conditions at 25%, 60% and 90% to your email|Open Cost analysis and group by Resource group|Write a rule in your notes: one resource group per lab, delete the group when done','A budget with three alert thresholds exists.');
 D(0,'lab','Cloud Shell and the course repo','Lecture 3','','Get the command line ready and fetch the lab files.','Open Cloud Shell (>_ icon), choose Bash, create the storage it asks for|Run az account show and check the subscription name|Run git clone on the course GitHub repo from lecture 3|Run az group create -n rg-test -l westeurope then az group delete -n rg-test --yes','az account show prints your subscription and the repo folder exists in Cloud Shell.');
 // Phase 1 fundamentals
 D(1,'learn','Cloud concepts','','','Understand IaaS, PaaS, SaaS, shared responsibility and CapEx vs OpEx.','Read the Microsoft Learn module "Describe cloud computing"|Draw the shared responsibility table for on-prem, IaaS, PaaS, SaaS in your notes|Ask the tutor to quiz you with 5 questions','You can say who patches the OS in IaaS vs PaaS.');
-D(1,'lab','Regions, zones and resource groups','','','See how Azure organises resources.','In the portal open Resource groups → Create, name rg-day5, region West Europe|Add tags env=lab and owner=ali|Create a resource lock (Delete) on the group and try deleting it|Remove the lock and delete the group','The delete failed while the lock existed.');
+D(1,'lab','Regions, zones and resource groups','','','See how Azure organises resources.','In the portal open Resource groups → Create, name rg-day5, region West Europe|Add tags env=lab and owner=me|Create a resource lock (Delete) on the group and try deleting it|Remove the lock and delete the group','The delete failed while the lock existed.');
 D(1,'lab','Management groups and subscriptions','','','Understand the scope hierarchy used by Policy and RBAC.','Open Management groups and look at the root group|Create a management group mg-lab and move your subscription under it (if allowed)|Write the hierarchy: management group → subscription → resource group → resource','You can explain where an RBAC role assigned at subscription scope applies.');
 D(1,'lab','Your first VM','','','Deploy and connect to a Linux VM safely.','Create rg-vm, then a VM Ubuntu, size B1s, SSH key auth|Allow inbound SSH only from My IP|Connect with ssh from Cloud Shell|Stop (deallocate) the VM and see the cost go to storage only|Delete rg-vm','You logged in over SSH and then deleted the group.');
 D(1,'lab','Storage basics','','','Create a storage account and upload a blob.','Create a Standard LRS StorageV2 account|Create a private container and upload a text file|Try opening the blob URL in a browser and note the error|Look at Redundancy options LRS, ZRS, GRS in the account','The anonymous URL returned an error because the container is private.');
@@ -769,8 +832,15 @@ D(16,'learn','Practice test 1','Section 17','','Exam conditions.','Take practice
 D(16,'learn','Practice test 2','Section 17','','Confirm you are ready.','Take practice test 2|Compare with test 1|Review the official SC-500 study guide skills list','Scores above ~80%.');
 D(16,'learn','Book the exam','','','Finish line.','Check the official Microsoft exam page and student discount|Schedule the exam|Delete every remaining lab resource group','You booked a date. Congratulations.');
 // ---------- state ----------
-const KEY='azpath.v1';const blank=()=>({fc:{},extra:[],mocks:[],flag:{},done:{},steps:{},notes:{},dates:[],exams:{},wrong:[]});let S=blank();
+const PK='azpath.profiles';let PR={active:'main',list:[]};try{const r=localStorage.getItem(PK);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.list))PR=o}}catch(e){}
+if(!PR.list.length)PR.list=[{id:'main',name:''}];if(!PR.list.some(x=>x.id===PR.active))PR.active=PR.list[0].id;
+const skey=id=>id==='main'?'azpath.v1':'azpath.v1.'+id;
+const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(PR))}catch(e){}};
+let KEY=skey(PR.active);const blank=()=>({fc:{},extra:[],mocks:[],flag:{},done:{},steps:{},notes:{},dates:[],exams:{},wrong:[],me:{name:'',bio:''}});let S=blank();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const hadData=(()=>{try{return !!localStorage.getItem(KEY)}catch(e){return false}})();
+const nm=()=>(S.me&&S.me.name||'').trim();
+const who=()=>(nm()||'the learner')+(S.me&&S.me.bio?' ('+S.me.bio.trim()+')':'');
 const isExamAfter=i=>(i+1)%5===0||i===DAYS.length-1;
 const examStart=i=>i-(i%5);
 let db=null,docRef=null,saveT=null;
@@ -800,8 +870,9 @@ function render(){
  const due=typeof allCards==='function'?allCards().filter(isDue).length:0;
  $('revTxt').textContent=due+' flashcards due'+(S.wrong.length?' · '+S.wrong.length+' mistakes to fix':'');
  $('journey').textContent=done+' of '+DAYS.length+' rooms completed';
+ $('pInit').textContent=(nm()[0]||'?').toUpperCase();$('pName').textContent=nm()||'Profile';$('meName').textContent=nm()||'You';
  {const set=new Set(S.dates),d=new Date(),t=today();d.setDate(d.getDate()-((d.getDay()+6)%7));let h='';for(let k=0;k<7;k++){const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');h+=`<span class="${set.has(key)?'on':''} ${key===t?'t':''}" title="${key}">${set.has(key)?ic('check',14):'MTWTFSS'[k]}</span>`;d.setDate(d.getDate()+1)}$('wk').innerHTML=h}
- {const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';$('heyH').textContent=g+', Ali!';
+ {const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';$('heyH').textContent=g+(nm()?', '+nm():'')+'!';
   $('heyTxt').textContent=pe>=0?'Your checkpoint exam is waiting. Pass it with 70% to unlock the next room.':due?due+' flashcard'+(due>1?'s are':' is')+' due. A quick review locks in what you learned and keeps your streak alive.':cur>=0?'All cards reviewed. Next up: Day '+(cur+1)+', '+DAYS[cur].t+'.':'Path complete. Keep your cards fresh until exam day.';
   $('revBtn').textContent=pe>=0?'Start exam':due?'Review '+due+' cards':'Continue path';$('revBtn').dataset.go=pe>=0?'exam':due?'review':'path'}
  const curP=cur<0?P.length-1:DAYS[cur].p;if(openPh===null)openPh=curP;
@@ -863,11 +934,11 @@ function renderAbout(){const done=Object.keys(S.done).length,c=firstOpen(),xp=+$
  $('aNow').innerHTML=[['Rank',$('rank').textContent+' · level '+lv],['Path',done+' of '+DAYS.length+' rooms ('+Math.round(done/DAYS.length*100)+'%)'],['Working on',c>=0?'Day '+(c+1)+': '+DAYS[c].t:'Path complete'],['Goal','Microsoft SC-500 certification']].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
 $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkMsg').textContent='Backup copied. Paste it into a note or file to keep it safe.';toast('Backup copied')}catch(e){$('bkBox').hidden=false;$('bkIn').value=JSON.stringify(S);$('bkIn').select();$('bkMsg').textContent='Copying was blocked. Select the text above and copy it yourself.'}};
 $('bkShow').onclick=()=>{$('bkBox').hidden=!$('bkBox').hidden;$('bkIn').value='';$('bkIn').focus()};
-$('bkGo').onclick=()=>{try{const r=JSON.parse($('bkIn').value);if(!r||typeof r!=='object'||!r.done)throw 0;S=Object.assign(blank(),r);save();render();renderProg();$('bkBox').hidden=true;$('bkMsg').textContent='Backup restored.'}catch(e){$('bkMsg').textContent='That doesn\'t look like a backup from this app.'}};
+$('bkGo').onclick=()=>{try{const r=JSON.parse($('bkIn').value);if(!r||typeof r!=='object'||!r.done)throw 0;const me=S.me;S=Object.assign(blank(),r);if(!S.me||!S.me.name)S.me=me;save();render();renderProg();$('bkBox').hidden=true;$('bkMsg').textContent='Backup restored.'}catch(e){$('bkMsg').textContent='That doesn\'t look like a backup from this app.'}};
 $('resetBtn').onclick=()=>{$('resetQ').hidden=false};$('resetNo').onclick=()=>{$('resetQ').hidden=true};
-$('resetYes').onclick=()=>{S=blank();save();$('resetQ').hidden=true;render();renderProg()};
+$('resetYes').onclick=()=>{const me=S.me;S=blank();S.me=me;save();$('resetQ').hidden=true;render();renderProg()};
 // ---------- lab room ----------
-let R=-1,chat=[],ctrl=null;
+let sample=null;let R=-1,chat=[],ctrl=null;
 
 function openRoom(i){
  R=i;const d=DAYS[i];chat=[];if(ctrl)ctrl.abort();S.flag=S.flag||{};
@@ -876,7 +947,7 @@ function openRoom(i){
  $('rTime').textContent=fmtT(est(d));$('rDiff').textContent=diff(d);$('rPts').textContent=pts(d)+' pts';$('rCourse').textContent=d.c;
  $('rCost').innerHTML=(d.f.includes('€')?'<div class="cost">€ This lab uses noticeable credit. Use one resource group and delete it the same day.</div>':'')+(d.f.includes('L')?'<div class="cost">This needs a licence trial (Entra ID P2 or Microsoft 365 E5) in your own tenant. If you can\'t get it, watch the lecture and ask the tutor to walk you through it.</div>':'');
  document.body.classList.add('inroom');$('note').value=S.notes[i]||'';$('flagIn').value=(S.flag[i]&&S.flag[i].a)||'';$('flagMsg').innerHTML='';
- $('msgs').innerHTML='';addMsg('a',`Hi Ali! Room: "${d.t}" (about ${fmtT(est(d))}). I'm here whenever you get stuck. Ask me anything, or tap a button below.`);
+ $('msgs').innerHTML='';addMsg('a',`Hi${nm()?' '+nm():''}! Room: "${d.t}" (about ${fmtT(est(d))}). I'm here whenever you get stuck. Ask me anything, or tap a button below.`);
  renderTasks();$('room').style.display='block';$('room').classList.remove('in');void $('room').offsetWidth;$('room').classList.add('in');$('room').scrollTop=0;$('backBtn').focus();
 }
 const short=s=>{let t=s.split(/[,(:]| → | and /)[0].trim();if(t.length>48)t=t.slice(0,48).replace(/\s+\S*$/,'')+'…';return t};
@@ -894,7 +965,7 @@ function renderTasks(){
 document.querySelector('#room .rb').addEventListener('click',e=>{const t=e.target.closest('[data-tog]');if(t&&!t.disabled)t.parentElement.classList.toggle('open')});
 $('flagB').onclick=async()=>{
  const a=$('flagIn').value.trim(),d=DAYS[R];if(!a)return;S.flag=S.flag||{};
- if(!sample){S.flag[R]={ok:1,a};save();renderTasks();$('flagMsg').innerHTML='<div class="fm" style="color:var(--ok)">Saved (tutor offline, accepted without checking).</div>';return}
+ if(!sample){S.flag[R]={ok:1,a};save();renderTasks();$('flagMsg').innerHTML='<div class="fm" style="color:var(--ok)">Saved (no AI connected, so it was accepted without checking. Connect one in Settings to get feedback).</div>';return}
  $('flagB').disabled=true;$('flagMsg').innerHTML='<div class="fm ld"><span class="spin"></span>Checking your answer…</div>';
  try{const r=await sample.json(`You grade a hands-on Azure lab answer like a CTF flag check, but leniently: accept if the learner plausibly did the lab and the answer matches the success criterion in substance (wording, typos and language may differ). Reject if vague ("done", "ok"), off-topic or factually wrong.
 Lab: ${d.t}. Goal: ${d.g}. Success criterion: ${d.v}
@@ -919,22 +990,22 @@ $('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 function addMsg(r,t){const m=document.createElement('div');m.className='m '+r;m.textContent=t;$('msgs').appendChild(m);$('msgs').scrollTop=1e9;return m}
 const md=t=>esc(t).replace(/```[\w-]*\n?([\s\S]*?)(```|$)/g,(m,c)=>'<pre><button class="cp" type="button">Copy</button>'+c.replace(/\n$/,'')+'</pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.*)$/gm,'<b>$1</b>').replace(/^(\s*)[-*] /gm,'$1• ');
 $('msgs').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const t=b.parentElement.textContent.replace(/^Copy(ied)?/,'');try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){b.textContent='Select to copy'}});
-function resetChat(){$('msgs').innerHTML='';addMsg('a','Hi Ali! Ask me anything about Azure security or SC-500. Open a room and I will also know which lab and step you are on.')}
+function resetChat(){$('msgs').innerHTML='';addMsg('a','Hi'+(nm()?' '+nm():'')+'! Ask me anything about Azure security or SC-500. Open a room and I will also know which lab and step you are on.');if(!sample)noAI()}
 resetChat();
-let sample=null;
+
 async function ask(q){
  q=q.trim();if(!q)return;$('tutor').classList.add('show');addMsg('u',q);const out=addMsg('a','Thinking…');
- if(!sample){out.textContent='The tutor isn\'t available in this view. Open the page on claude.ai while signed in and allow it to ask Claude.';return}
+ if(!sample){out.remove();noAI();return}
  let sys;
  if(R>=0&&$('room').style.display==='block'){const d=DAYS[R],st=S.steps[R]||[],cur=d.s.findIndex((x,j)=>!st[j]);
- sys=`You are a patient Azure security tutor inside a TryHackMe-style learning path. The learner is Ali, an M.Sc. cybersecurity student preparing for Microsoft SC-500 using an Azure for Students subscription (100 $ credit) plus his own Entra tenant with free trials. Be concise, practical, step by step, with exact Azure portal paths, az CLI or KQL where useful. Always mention cost or cleanup if relevant. If unsure whether a portal label changed, say so.
+ sys=`You are a patient Azure security tutor inside a TryHackMe-style learning path. The learner is ${who()}, preparing for Microsoft SC-500 with an Azure subscription (often a student subscription with limited credit) and their own Entra tenant with free trials. Be concise, practical, step by step, with exact Azure portal paths, az CLI or KQL where useful. Always mention cost or cleanup if relevant. If unsure whether a portal label changed, say so.
 Current day ${R+1}: ${d.t} (${P[d.p][0]}${d.c?', course '+d.c:''}).
 Goal: ${d.g}
 Tasks: ${d.s.map((s,j)=>(j+1)+'. '+s+(st[j]?' [done]':'')).join(' ')}
-He is on task ${cur<0?'(all done)':cur+1}. Success check: ${d.v}`}
+They are on task ${cur<0?'(all done)':cur+1}. Success check: ${d.v}`}
  else{const c=firstOpen(),dn=Object.keys(S.done).length,miss=S.wrong.slice(-5).map(w=>w.q).join(' | ');
- sys=`You are a patient Azure security tutor inside a TryHackMe-style learning path for Microsoft SC-500. The learner is Ali, an M.Sc. cybersecurity student with an Azure for Students subscription (100 $ credit) and his own Entra tenant with free trials. Be concise and practical, with exact portal paths, az CLI or KQL where useful. Mention cost or cleanup when relevant. If unsure whether a portal label changed, say so.
-Progress: ${dn} of ${DAYS.length} rooms done.${c>=0?' Next room: Day '+(c+1)+', '+DAYS[c].t+' ('+P[DAYS[c].p][0]+').':' Path complete.'}${miss?' Recent exam questions he got wrong: '+miss:''}`}
+ sys=`You are a patient Azure security tutor inside a TryHackMe-style learning path for Microsoft SC-500. The learner is ${who()}, with an Azure subscription (often a student subscription with limited credit) and their own Entra tenant with free trials. Be concise and practical, with exact portal paths, az CLI or KQL where useful. Mention cost or cleanup when relevant. If unsure whether a portal label changed, say so.
+Progress: ${dn} of ${DAYS.length} rooms done.${c>=0?' Next room: Day '+(c+1)+', '+DAYS[c].t+' ('+P[DAYS[c].p][0]+').':' Path complete.'}${miss?' Recent exam questions they got wrong: '+miss:''}`}
  chat.push({role:'user',content:q});
  const msgs=[{role:'user',content:sys+'\n\nAcknowledge briefly.'},{role:'assistant',content:'Understood. Ready to help with this lab.'},...chat.slice(-12)];
  if(ctrl)ctrl.abort();ctrl=new AbortController();$('sendB').disabled=true;
@@ -952,7 +1023,7 @@ async function openExam(x){
  document.body.classList.add('inexam');$('exam').classList.remove('in');void $('exam').offsetWidth;$('exam').classList.add('in');$('exBack').textContent='← Path';$('exTitle').textContent='Checkpoint: Days '+(examStart(x)+1)+'–'+(x+1);$('exam').style.display='block';$('exBack').focus();
  const retry=S.wrong.slice(0,5).map(q=>Object.assign({},q,{re:1}));const nNew=Math.max(5,10-retry.length);
  exB().innerHTML=`<div class="qcard"><h3 class="ld"><span class="spin"></span>Preparing your exam…</h3><div class="skel"><i style="width:70%"></i><i></i><i></i><i></i><i style="width:55%"></i></div><p style="color:var(--mut)">${nNew} new questions on Days ${examStart(x)+1}–${x+1}${retry.length?' + '+retry.length+' questions you got wrong before':''}. Pass mark: 70%.</p></div>`;
- if(!sample){exB().innerHTML=`<div class="qcard"><h3>The exam needs Claude to write questions</h3><p>Open this page on claude.ai while signed in and allow it to ask Claude, then try again.</p><div class="tb"><button class="b1" id="exRetry">Try again</button><button class="b2" id="exSkip">Skip this exam for now</button></div></div>`;$('exRetry').onclick=()=>openExam(x);$('exSkip').onclick=()=>{S.exams[x]={passed:true,best:0,tries:0,skipped:true};save();closeExam()};return}
+ if(!sample){exB().innerHTML=`<div class="qcard"><h3>Connect an AI to write your exam</h3><p style="color:var(--ink2)">Exam questions are written by an AI that runs on your own account: Claude, ChatGPT, Gemini, OpenRouter or a local model. Your key stays in this browser.</p><div class="tb"><button class="b1" id="exAI">Set up AI</button><button class="b2" id="exRetry">Try again</button><button class="b2" id="exSkip">Skip this exam for now</button></div></div>`;$('exAI').onclick=()=>openSet('ai');$('exRetry').onclick=()=>openExam(x);$('exSkip').onclick=()=>{S.exams[x]={passed:true,best:0,tries:0,skipped:true};save();closeExam()};return}
  const ds=[];for(let i=examStart(x);i<=x;i++)ds.push(`Day ${i+1} – ${DAYS[i].t} (${P[DAYS[i].p][0]}${DAYS[i].c?', '+DAYS[i].c:''}): goal ${DAYS[i].g} Tasks: ${DAYS[i].s.join('; ')}`);
  const prompt=`Write ${nNew} multiple-choice exam questions in the style of Microsoft certification exams (SC-500 / AZ-104 / AZ-900 level as fits the topic) covering these learning days:
 ${ds.join('\n')}
@@ -1091,12 +1162,12 @@ $('fcArea').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if
 document.addEventListener('keydown',e=>{if($('vStudy').style.display!=='block'||$('stFc').hidden||$('room').style.display==='block'||$('exam').style.display==='block')return;const ae=document.activeElement;if($('fcCard')&&ae!==$('fcCard')&&!/INPUT|TEXTAREA/.test(ae.tagName)&&(e.key===' '||(e.key==='Enter'&&ae===document.body))){e.preventDefault();$('fcCard').click();return}
  if($('fcRate')&&!$('fcRate').hidden&&e.key.length===1&&'1234'.includes(e.key)){const b=document.querySelector(`#fcRate [data-r="${e.key}"]`);if(b)b.click()}});
 async function genCards(id,btn){
- if(!sample){btn.textContent='Tutor offline';return}const d=DOM.find(x=>x.id===id);btn.disabled=true;btn.innerHTML='<span class="spin"></span>Writing…';
+ if(!sample){openSet('ai');return}const d=DOM.find(x=>x.id===id);btn.disabled=true;btn.innerHTML='<span class="spin"></span>Writing…';
  try{const have=allCards().filter(c=>c[0]===id).map(c=>c[1]);
   const arr=await sample.json(`Write 10 new exam flashcards for Microsoft SC-500, skill area "${d.t}" (${d.k.join(', ')}). Focus on facts that are often tested: differences between similar features, required licences, correct role names, limits and defaults. Avoid these existing fronts: ${have.join(' | ')}. Return ONLY JSON [{"f":"front question","b":"back answer, max 40 words"}]`,{modelTier:'default'});
   S.extra=S.extra||[];(Array.isArray(arr)?arr:[]).filter(c=>c&&c.f&&c.b).forEach(c=>S.extra.push({d:id,f:String(c.f),b:String(c.b)}));save();renderDom();toast('New flashcards added');
  }catch(e){btn.textContent='Try again';btn.disabled=false}}
-function explainCard(c){if(!sample){$('fcAsk').textContent='Tutor offline';return}ask('Explain this SC-500 flashcard in more depth with an example and an exam trap to watch for. Q: '+c[1]+' A: '+c[2])}
+function explainCard(c){if(!sample){$('tutor').classList.add('show');resetChat();return}ask('Explain this SC-500 flashcard in more depth with an example and an exam trap to watch for. Q: '+c[1]+' A: '+c[2])}
 function renderMock(){
  const opts=[['all','Full mock exam',40,'All five areas, exam style, 60 min'],['all','Quick mixed test',15,'All areas, 22 min']].concat(DOM.map(d=>[d.id,d.t,15,'15 questions, 22 min']));
  $('mockList').innerHTML=opts.map(([id,t,n,s],i)=>`<div class="dom"><h3>${esc(t)}</h3><span class="meta">${esc(s)}</span>${S.wrong.length&&i===1?`<span class="meta" style="color:var(--bad)">Includes your ${Math.min(5,S.wrong.length)} oldest mistakes</span>`:''}<div class="tb"><button class="b1" data-id="${id}" data-n="${n}">Start</button></div></div>`).join('');
@@ -1109,7 +1180,7 @@ async function startMock(id,n){
  document.body.classList.add('inexam');$('exBack').textContent='← Path';$('exTitle').textContent=title;$('exam').style.display='block';$('exBack').focus();
  const retry=S.wrong.filter(w=>!d||w.dom===id).slice(0,5).map(q=>Object.assign({},q,{re:1}));const nNew=n-retry.length;
  exB().innerHTML=`<div class="qcard"><h3 class="ld"><span class="spin"></span>Preparing ${n} questions…</h3><div class="skel"><i style="width:70%"></i><i></i><i></i><i></i><i style="width:55%"></i></div><p style="color:var(--mut)">This takes a little while for long exams.</p></div>`;
- if(!sample){exB().innerHTML='<div class="qcard"><h3>Practice exams need Claude</h3><p>Open the page on claude.ai while signed in and allow it to ask Claude.</p></div>';return}
+ if(!sample){exB().innerHTML='<div class="qcard"><h3>Connect an AI to write practice exams</h3><p style="color:var(--ink2)">Practice questions are written by an AI that runs on your own account. Your key stays in this browser.</p><div class="tb"><button class="b1" id="mkAI">Set up AI</button></div></div>';$('mkAI').onclick=()=>openSet('ai');return}
  const areas=d?`${d.t}: ${d.k.join(', ')}`:DOM.map(x=>x.t+': '+x.k.join(', ')).join('\n');
  const mk=k=>`Write ${k} realistic Microsoft SC-500 (Implementing end-to-end security controls for cloud and AI workloads) exam questions on:
 ${areas}
@@ -1129,13 +1200,109 @@ Return ONLY JSON [{"q":"…","o":["…","…","…","…"],"a":0-3,"e":"…","do
 new MutationObserver(()=>{$('scrim').hidden=!$('tutor').classList.contains('show')}).observe($('tutor'),{attributes:true,attributeFilter:['class']});
 $('scrim').onclick=()=>$('tutor').classList.remove('show');
 $('fab').onclick=()=>{$('tutor').classList.add('show');$('q').focus()};$('tClose').onclick=()=>{$('tutor').classList.remove('show');$('fab').focus()};
+// ---------- profiles ----------
+let uid=null,builtin=null;
+const syncName=()=>{const e=PR.list.find(x=>x.id===PR.active);if(e&&e.name!==nm()){e.name=nm();saveP()}};
+function useProfile(id){if(id===PR.active)return;clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(docRef)docRef.set({s:JSON.stringify(S),at:Date.now()}).catch(()=>{});
+ PR.active=id;saveP();KEY=skey(id);S=blank();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+ const e=PR.list.find(x=>x.id===id);if(e&&!nm()&&e.name)S.me={name:e.name,bio:''};docRef=null;chat=[];R=-1;openPh=null;resetChat();bindCloud();render();closeSet();show('path');toast('Switched to '+(nm()||'profile'))}
+function addProfile(name){name=name.trim();if(!name)return;const id='p'+Date.now().toString(36);PR.list.push({id,name});saveP();
+ try{localStorage.setItem(skey(id),JSON.stringify(Object.assign(blank(),{me:{name,bio:''}})))}catch(e){}useProfile(id)}
+function delProfile(id){if(id===PR.active||id==='main')return;PR.list=PR.list.filter(x=>x.id!==id);saveP();try{localStorage.removeItem(skey(id))}catch(e){}renderSetProf();toast('Profile removed')}
+function renderSetProf(){$('pfName').value=nm();$('pfBio').value=(S.me&&S.me.bio)||'';
+ $('pfList').innerHTML=PR.list.map(x=>{const on=x.id===PR.active,n=on?nm()||x.name:x.name;return `<div class="prow2 ${on?'on':''}"><span class="pin">${esc((n||'?')[0].toUpperCase())}</span><b>${esc(n||'Unnamed')}</b>${on?'<span class="rank">Active</span>':`<button class="b2" data-sw="${esc(x.id)}">Switch</button>${x.id==='main'?'':`<button class="b2 del" data-del="${esc(x.id)}" aria-label="Delete profile ${esc(n||'')}">${ic('x',16)}</button>`}`}</div>`}).join('')}
+$('pfList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sw)useProfile(b.dataset.sw);else if(b.dataset.del){if(b.dataset.sure){delProfile(b.dataset.del)}else{b.dataset.sure='1';b.textContent='Delete?';b.classList.add('warn');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML=ic('x',16);b.classList.remove('warn')}},3000)}}});
+$('pfSave').onclick=()=>{const n=$('pfName').value.trim();if(!n){$('pfName').focus();return}S.me={name:n,bio:$('pfBio').value.trim()};syncName();save();render();renderSetProf();toast('Profile saved')};
+$('pfAdd').onclick=()=>{const v=$('pfNew').value;$('pfNew').value='';addProfile(v)};
+$('pfNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pfAdd').click()}});
+function openWel(){$('welSub').textContent=hadData?'Name your profile. Your existing progress is kept.':'Create your profile so the app can remember your progress.';$('wel').hidden=false;$('welBg').hidden=false;setTimeout(()=>$('wName').focus(),50)}
+function closeWel(){$('wel').hidden=true;$('welBg').hidden=true}
+$('wGo').onclick=()=>{const n=$('wName').value.trim();if(!n){$('wErr').hidden=false;$('wName').focus();return}S.me={name:n,bio:$('wBio').value.trim()};syncName();save();closeWel();render();toast('Welcome, '+n+'!')};
+$('wName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('wGo').click()}});
+// ---------- settings sheet ----------
+let setLast=null;
+function openSet(t){setLast=document.activeElement;$('set').hidden=false;$('setBg').hidden=false;setTab(t||'prof');setTimeout(()=>$('setX').focus(),30)}
+function closeSet(){$('set').hidden=true;$('setBg').hidden=true;if(setLast&&setLast.focus)setLast.focus()}
+function setTab(t){$('setProf').hidden=t!=='prof';$('setAi').hidden=t!=='ai';document.querySelectorAll('#setSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='prof')renderSetProf();else renderSetAI()}
+$('setSeg').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+$('pChip').onclick=()=>openSet('prof');$('setX').onclick=closeSet;$('setBg').onclick=closeSet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('set').hidden){e.stopImmediatePropagation();closeSet()}},true);
+// ---------- bring your own AI ----------
+const AIK='azpath.ai';let AIC={};try{AIC=JSON.parse(localStorage.getItem(AIK)||'{}')||{}}catch(e){}
+AIC.key=AIC.key||{};AIC.model=AIC.model||{};AIC.base=AIC.base||{};
+const saveAI=()=>{try{localStorage.setItem(AIK,JSON.stringify(AIC))}catch(e){}};
+const PROV={
+ anthropic:{n:'Claude',d:'Anthropic API',base:'https://api.anthropic.com',get:'https://console.anthropic.com/settings/keys',models:['claude-opus-5-5','claude-sonnet-5-5','claude-haiku-5-5'],def:'claude-opus-5-5'},
+ openai:{n:'ChatGPT',d:'OpenAI API',base:'https://api.openai.com/v1',get:'https://platform.openai.com/api-keys'},
+ gemini:{n:'Gemini',d:'Google AI Studio',base:'https://generativelanguage.googleapis.com/v1beta/openai',get:'https://aistudio.google.com/apikey'},
+ openrouter:{n:'OpenRouter',d:'Many models, one key',base:'https://openrouter.ai/api/v1',get:'https://openrouter.ai/keys'},
+ ollama:{n:'Ollama',d:'Local and free',base:'http://localhost:11434/v1',nokey:1},
+ custom:{n:'Other',d:'OpenAI-compatible URL',base:''}};
+const aiCfg=p=>({base:(AIC.base[p]||PROV[p].base||'').replace(/\/+$/,''),key:AIC.key[p]||'',model:AIC.model[p]||PROV[p].def||''});
+const aiReady=p=>{if(!p||!PROV[p])return false;const c=aiCfg(p);return !!(c.base&&c.model&&(c.key||PROV[p].nokey))};
+async function apiErr(r){let m='';try{const j=await r.json();m=(j.error&&(j.error.message||j.error))||j.message||''}catch(e){}
+ const er=new Error(r.status===401||r.status===403?'The API key was rejected ('+r.status+'). Check it in AI settings.':r.status===429?'Rate limit or quota reached at your AI provider. Wait a bit or check your plan.':(m?String(m):'Request failed ('+r.status+')'));er.code=r.status===429?'rate_limited':r.status===401||r.status===403?'auth':'http';return er}
+async function sse(r,pick,onText){const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';const acc={};
+ for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(!d||d==='[DONE]')continue;let o;try{o=JSON.parse(d)}catch(e){continue}
+   const t=pick(o,acc);if(t){text+=t;if(onText)onText({text})}}}
+ if(acc.refusal&&!text){const e=new Error('The model declined this request. Try rephrasing it.');e.code='refusal';throw e}return {text}}
+const parseJSON=t=>{t=String(t).replace(/```(?:json)?/g,'');const a=Math.min(...['[','{'].map(c=>{const i=t.indexOf(c);return i<0?1e9:i})),b=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));if(a>=1e9||b<a)throw new Error('No JSON in reply');return JSON.parse(t.slice(a,b+1))};
+function mkAdapter(p){
+ async function call(msgs,o={}){const c=aiCfg(p);if(typeof msgs==='string')msgs=[{role:'user',content:msgs}];let r;
+  try{if(p==='anthropic'){const fb=/opus-5-5|sonnet-5-5/.test(c.model);const body={model:c.model,max_tokens:o.json?16000:64000,stream:true,messages:msgs};if(fb)body.fallbacks='default';
+    const h={'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'};if(fb)h['anthropic-beta']='server-side-fallback-2026-07-01';
+    r=await fetch(c.base+'/v1/messages',{method:'POST',headers:h,body:JSON.stringify(body),signal:o.signal})}
+   else{const h={'content-type':'application/json'};if(c.key)h.authorization='Bearer '+c.key;
+    r=await fetch(c.base+'/chat/completions',{method:'POST',headers:h,body:JSON.stringify({model:c.model,stream:true,messages:msgs}),signal:o.signal})}}
+  catch(e){if(e&&e.name==='AbortError')throw e;const er=new Error('Could not reach '+(c.base.replace(/^https?:\/\//,'').split('/')[0]||'the provider')+'. Check the URL, your connection, and that this provider accepts requests from a browser.');er.code='network';throw er}
+  if(!r.ok)throw await apiErr(r);
+  return p==='anthropic'?sse(r,(d,acc)=>{if(d.type==='content_block_delta'&&d.delta&&d.delta.type==='text_delta')return d.delta.text;if(d.type==='message_delta'&&d.delta&&d.delta.stop_reason==='refusal')acc.refusal=1;if(d.type==='error')throw new Error((d.error&&d.error.message)||'Stream error')},o.onText)
+   :sse(r,d=>{if(d.error)throw new Error(d.error.message||'Stream error');return (d.choices&&d.choices[0]&&d.choices[0].delta&&d.choices[0].delta.content)||''},o.onText)}
+ const f=(m,o)=>call(m,o||{});f.json=async(prompt,o={})=>parseJSON((await call([{role:'user',content:prompt+'\n\nRespond with only the JSON, no other text.'}],Object.assign({},o,{json:1}))).text);f.prov=p;return f}
+function pickAI(){if(inClaude)sample=builtin;else sample=aiReady(AIC.prov)?mkAdapter(AIC.prov):null;
+ const c=AIC.prov&&PROV[AIC.prov]?aiCfg(AIC.prov):null;
+ $('tutorNote').innerHTML=sample?(inClaude?'Runs on your own Claude account. It knows your lab step and progress.':'Runs on <b>'+esc(PROV[AIC.prov].n)+'</b> · '+esc(c.model)+'. It knows your lab step and progress.'):'No AI connected yet. <button class="lnk" id="tnSet">Set up AI</button>';
+ const t=$('tnSet');if(t)t.onclick=()=>openSet('ai')}
+function noAI(){const m=document.createElement('div');m.className='m a noai';m.innerHTML='<b>Connect your own AI to use the tutor</b><span>The tutor, answer checking and exam questions run on your own AI account, never on the app author\'s. Use Claude, ChatGPT, Gemini, OpenRouter or a free local model. Your key is stored only in this browser.</span><button class="b1" type="button">Set up AI</button>';m.querySelector('button').onclick=()=>openSet('ai');$('msgs').appendChild(m);$('msgs').scrollTop=1e9}
+function renderSetAI(){const el=$('setAi');
+ if(inClaude){el.innerHTML=`<div class="aiok">${ic('check',20)}<div><b>Tutor connected through your Claude account</b><span>On claude.ai the tutor, answer checking and exams run on the Claude account of whoever opens the app, so each person uses their own Claude plan. Nothing is charged to the app author.</span></div></div><p class="note">Using ChatGPT, Gemini or your own API key works when you run the app outside claude.ai, for example from its GitHub repository or a file on your computer. Browser security on claude.ai only allows Claude here.</p>`;return}
+ const p=AIC.prov&&PROV[AIC.prov]?AIC.prov:'anthropic',P2=PROV[p],c=aiCfg(p),host=(c.base||'').replace(/^https?:\/\//,'').split('/')[0];
+ el.innerHTML=`<p class="note" style="margin-top:4px">The tutor runs on <b>your own</b> AI account. Pick a provider and paste your API key.</p>
+ <div class="provs" role="radiogroup" aria-label="AI provider">${Object.entries(PROV).map(([k,v])=>`<button role="radio" aria-checked="${k===p}" class="prov ${k===p?'on':''}" data-p="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
+ ${P2.nokey?'':`<div class="fld"><label for="aiKey">API key</label><div class="keyrow"><input id="aiKey" type="password" autocomplete="off" spellcheck="false" value="${esc(c.key)}" placeholder="Paste your ${esc(P2.n)} API key"><button class="b2" id="aiEye" type="button" aria-label="Show key">${ic('eye',18)}</button></div>${P2.get?`<small>Get a key at <a href="${P2.get}" target="_blank" rel="noopener noreferrer">${P2.get.replace('https://','')}</a></small>`:''}</div>`}
+ ${p==='custom'||p==='ollama'?`<div class="fld"><label for="aiBase">Base URL</label><input id="aiBase" value="${esc(c.base)}" placeholder="https://your-server/v1" spellcheck="false"><small>${p==='ollama'?'Start Ollama with OLLAMA_ORIGINS set to allow this page.':'Must accept OpenAI-style /chat/completions requests from a browser.'}</small></div>`:''}
+ <div class="fld"><label for="aiModel">Model</label><div class="keyrow"><input id="aiModel" list="aiModels" value="${esc(c.model)}" placeholder="${P2.models?'':'Load the list or type a model name'}" spellcheck="false"><button class="b2" id="aiLoad" type="button">Load list</button></div><datalist id="aiModels">${(P2.models||[]).map(m=>`<option value="${m}">`).join('')}</datalist></div>
+ <div class="tb" style="margin-top:14px"><button class="b1" id="aiSave">Save and connect</button><button class="b2" id="aiTest">Test connection</button>${c.key?'<button class="b2" id="aiDel">Remove key</button>':''}</div>
+ <p class="fm" id="aiMsg" role="status"></p>
+ <div class="priv">${ic('lock',18)}<span>Your key is stored only in this browser and sent only to <b>${esc(host||'your provider')}</b>. It is never sent to the app author, never saved to your progress and never part of the GitHub repository. Usage is billed to your own ${esc(P2.n)} account.</span></div>`;
+ const read=()=>{const k=$('aiKey'),b=$('aiBase');if(k)AIC.key[p]=k.value.trim();if(b)AIC.base[p]=b.value.trim();AIC.model[p]=$('aiModel').value.trim()};
+ el.querySelectorAll('.prov').forEach(b=>b.onclick=()=>{read();AIC.prov=b.dataset.p;renderSetAI()});
+ if($('aiEye'))$('aiEye').onclick=()=>{const k=$('aiKey');k.type=k.type==='password'?'text':'password';$('aiEye').setAttribute('aria-label',k.type==='password'?'Show key':'Hide key')};
+ const msg=(t,ok)=>{$('aiMsg').textContent=t;$('aiMsg').style.color=ok===true?'var(--ok)':ok===false?'var(--bad)':'var(--mut)'};
+ $('aiSave').onclick=()=>{read();AIC.prov=p;saveAI();pickAI();if(aiReady(p)){msg('Saved. The tutor now uses '+P2.n+'.',true);toast('AI connected: '+P2.n)}else msg(P2.nokey?'Add a model name to finish.':'Add your API key and a model to finish.',false)};
+ $('aiTest').onclick=async()=>{read();if(!aiReady(p)){msg('Add '+(P2.nokey?'':'your API key and ')+'a model first.',false);return}$('aiTest').disabled=true;$('aiMsg').innerHTML='<span class="ld"><span class="spin"></span>Testing…</span>';
+  try{const r=await mkAdapter(p)([{role:'user',content:'Reply with the single word: ready'}]);msg('Connected. The model replied: "'+String(r.text).trim().slice(0,60)+'"',true)}catch(e){msg(e.message||'Test failed.',false)}finally{$('aiTest').disabled=false}};
+ if($('aiDel'))$('aiDel').onclick=()=>{delete AIC.key[p];saveAI();pickAI();renderSetAI();toast('Key removed')};
+ $('aiLoad').onclick=async()=>{read();const c2=aiCfg(p);if(!c2.base||(!c2.key&&!P2.nokey)){msg('Add '+(P2.nokey?'the base URL':'your API key')+' first.',false);return}$('aiLoad').disabled=true;msg('Loading models…');
+  try{const h=p==='anthropic'?{'x-api-key':c2.key,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'}:(c2.key?{authorization:'Bearer '+c2.key}:{});
+   const r=await fetch(c2.base+(p==='anthropic'?'/v1/models?limit=100':'/models'),{headers:h});if(!r.ok)throw await apiErr(r);const j=await r.json();
+   const ids=(j.data||j.models||[]).map(m=>String(m.id||m.name||'').replace(/^models\//,'')).filter(Boolean).sort();$('aiModels').innerHTML=ids.map(m=>`<option value="${esc(m)}">`).join('');msg(ids.length+' models loaded. Click the model box to pick one.',true)}
+  catch(e){msg(e.code?e.message:'Could not load the list. You can still type a model name.',false)}finally{$('aiLoad').disabled=false}};
+}
 // ---------- boot ----------
 render();
 const fromHash=()=>{const h=location.hash.slice(1),v=Object.keys(HASH).find(k=>HASH[k]===h);if(v)show(v)};fromHash();addEventListener('hashchange',fromHash);
-claude.use('sample').then(s=>{sample=s;if(!s)$('tutorNote').textContent='Tutor unavailable in this view.'});
-Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{if(!d||!u)return;try{const id=await u.id();db=d;docRef=db.doc('data/users/'+id+'/state/progress');$('syncTxt').textContent='Progress is saved in this browser and synced to your Claude account.';const snap=await docRef.get();if(snap.exists){const r=JSON.parse(snap.data().s||'{}');
+const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+if(inClaude){window.claude.use('sample').then(sm=>{builtin=sm||null;pickAI()}).catch(()=>pickAI());
+ Promise.all([window.claude.use('db'),window.claude.use('user')]).then(async([d,u])=>{if(!d||!u)return;try{uid=await u.id();db=d;$('syncTxt').textContent='Progress is saved in this browser and synced to your Claude account.';$('welSync').textContent=' and synced to your Claude account';bindCloud()}catch(e){}}).catch(()=>{})}
+else pickAI();
+async function bindCloud(){if(!db||!uid)return;const ref=db.doc('data/users/'+uid+'/state/'+(PR.active==='main'?'progress':'progress-'+PR.active));docRef=ref;
+ try{const snap=await ref.get();if(docRef!==ref)return;if(snap.exists){const r=JSON.parse(snap.data().s||'{}');
  // merge: keep union of done, prefer remote notes when local empty
- S.done=Object.assign({},r.done||{},S.done);S.steps=Object.assign({},r.steps||{},S.steps);S.notes=Object.assign({},r.notes||{},S.notes);S.dates=[...new Set([...(r.dates||[]),...S.dates])];S.flag=Object.assign({},r.flag||{},S.flag||{});S.fc=Object.assign({},r.fc||{},S.fc||{});if(!(S.extra||[]).length&&r.extra)S.extra=r.extra;if(!(S.mocks||[]).length&&r.mocks)S.mocks=r.mocks;S.exams=Object.assign({},r.exams||{},S.exams);if(!S.wrong.length&&r.wrong)S.wrong=r.wrong;S.rv=Math.max(S.rv||0,r.rv||0);if(!S.sess&&r.sess)S.sess=r.sess;render()}save()}catch(e){}});
+ S.done=Object.assign({},r.done||{},S.done);S.steps=Object.assign({},r.steps||{},S.steps);S.notes=Object.assign({},r.notes||{},S.notes);S.dates=[...new Set([...(r.dates||[]),...S.dates])];S.flag=Object.assign({},r.flag||{},S.flag||{});S.fc=Object.assign({},r.fc||{},S.fc||{});if(!(S.extra||[]).length&&r.extra)S.extra=r.extra;if(!(S.mocks||[]).length&&r.mocks)S.mocks=r.mocks;S.exams=Object.assign({},r.exams||{},S.exams);if(!S.wrong.length&&r.wrong)S.wrong=r.wrong;S.rv=Math.max(S.rv||0,r.rv||0);if(!S.sess&&r.sess)S.sess=r.sess;
+ if(!nm()&&r.me&&r.me.name){S.me=r.me;closeWel()}syncName();render()}save()}catch(e){}}
+if(!nm())openWel();
 }
 </script>
 </body>
