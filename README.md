@@ -21,7 +21,7 @@ A guided, gamified learning path from Azure fundamentals to the Microsoft **SC-5
 - **Study room** with the five skill areas, spaced-repetition flashcards and timed practice exams.
 - **AI tutor** that knows which lab and step you are on.
 - **Progress page**: activity calendar, progress by phase, your notes, and backup/restore.
-- **Badges**: 18 badges on the Progress page for labs, study streaks, checkpoint exams, final questions, notes, flashcards and practice exams, with a progress bar towards each one.
+- **Badges**: 18 hexagon badges for labs, study streaks, checkpoint exams, final questions, notes, flashcards and practice exams. Your latest badges sit in a card at the top of the Progress page, and "Show all badges" opens a badge cabinet with locked badges and progress towards each one.
 - **Certificates**: finish every room in a phase to unlock a certificate. Download it as an image and share it on LinkedIn with a ready-made post. Certificates are self-paced study milestones, not official Microsoft certifications.
 - **Backup files**: download your progress as a `.json` file and import it on any device.
 - **Light and dark theme**, switchable from the header.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dmpk9labR/I1JxoUqcLoSnVb8sUr0miJT/yFD7SpEKE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' file: data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sKBE87AOFnheFmN6fl4IEc1H5rPIyNzLTk8+ndefoKE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' file: data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Azure Security Path</title>
@@ -186,10 +186,10 @@ main{max-width:1300px}
 </style>
 <main id="vProg">
 <h2 style="font-size:32px">Your progress</h2>
-<div class="grid" id="kpis"></div>
+<div class="grid" id="kpis"></div> <section class="bcard" aria-labelledby="bcH"><div class="bch"><h3 id="bcH">Badges</h3><span id="bdgN" class="bdgn"></span></div><div class="bshelf" id="bdgs" role="list"></div><button class="b2 bmore" id="bdMore">Show all badges</button></section>
 <h3 style="margin-top:28px">Study days, last 20 weeks</h3>
 <div class="heat" id="heat" aria-label="Activity calendar"></div>
-<h3 style="margin-top:28px">Badges <small id="bdgN" class="bdgn"></small></h3> <p style="color:var(--mut);margin:6px 0 0">Earn badges for finishing labs, keeping a streak, passing exams and answering final questions.</p> <div class="bdgs" id="bdgs" role="list"></div> <h3 style="margin-top:28px">Certificates</h3>
+<h3 style="margin-top:28px">Certificates</h3>
 <p style="color:var(--mut);margin:6px 0 0">Finish every room in a phase to unlock a certificate you can download and share on LinkedIn.</p>
 <div class="certs" id="certs"></div>
 <h3 style="margin-top:28px">By phase</h3>
@@ -371,7 +371,7 @@ body.inexam .fab,body.inexam #tutor{display:none}
 <div id="setAi" hidden></div>
 </section>
 <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><button class="xbtn" id="zoomX" aria-label="Close screenshot"><i data-ic="x" data-s="18"></i></button><figure><img id="zoomI" alt=""><figcaption id="zoomC"></figcaption></figure></div>
-<div class="mbg" id="cfBg" hidden></div>
+<div class="mbg" id="bdBg" hidden></div> <section class="sheet bds" id="bd" role="dialog" aria-modal="true" aria-labelledby="bdH" hidden> <div class="shh"><h2 id="bdH">Badges</h2><button class="xbtn" id="bdX" aria-label="Close badges"><i data-ic="x" data-s="18"></i></button></div> <div class="bgrid" id="bdGrid" role="list"></div> <div class="bdet" id="bdDet" aria-live="polite"></div> <nav class="bpag" id="bdPag" aria-label="Badge pages"></nav> </section> <div class="mbg" id="cfBg" hidden></div>
 <section class="sheet cfs" id="cf" role="dialog" aria-modal="true" aria-labelledby="cfH" hidden>
 <div class="shh"><h2 id="cfH">Your certificate</h2><button class="xbtn" id="cfX" aria-label="Close certificate"><i data-ic="x" data-s="18"></i></button></div>
 <canvas id="cfC" width="1600" height="1130" role="img" aria-label="Certificate preview"></canvas>
@@ -656,19 +656,38 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 /* ===== certificates, backup, theme ===== */
 .thb{width:40px;min-height:40px;padding:0;border-radius:999px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink2);margin-left:4px}.thb:hover{border-color:var(--line2);color:var(--ink)}
 @media(max-width:700px){.thb{margin-left:auto}.thb+.pchip{margin-left:6px}}
-.bdgn{font-size:13px;font-weight:500;color:var(--mut);margin-left:6px}
-.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}
-.bdg{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:132px}
-.bdg b{font-size:14px;line-height:1.3}.bdg small{color:var(--mut);font-size:12px;line-height:1.4}
-.bdg .bmed{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--mut)}
-.bdg .pb{width:100%;margin-top:auto}.bdg .bst{margin-top:auto;font-size:12px;color:var(--mut)}
-.bdg.on{border-color:#a3ea2a66;background:linear-gradient(160deg,#a3ea2a14,transparent 60%),var(--card)}
-.bdg.on .bmed{background:#a3ea2a24;color:var(--acc);box-shadow:0 0 0 3px #a3ea2a1f}
-.bdg.on .bst{color:var(--acc);font-weight:600}
-.bdg:not(.on) .bmed svg{opacity:.7}
-html[data-theme=light] .bdg.on{border-color:#65a30d88}
-html[data-theme=light] .bdg.on .bmed{background:#ecfccb;color:#3f7a0a;box-shadow:0 0 0 3px #65a30d22}
-html[data-theme=light] .bdg.on .bst{color:#3f7a0a}
+.bcard{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.bch{display:flex;align-items:baseline;gap:10px}.bch h3{margin:0}
+.bdgn{font-size:13px;font-weight:500;color:var(--mut)}
+.bshelf{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 14px;min-height:72px;align-items:center}
+.bshelf .bempty{color:var(--mut);font-size:14px}
+.bmore{width:100%}
+.hx{--a:#5b7cff;--b:#2a3fa8;position:relative;width:64px;height:72px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 6px 10px #0006)}
+.hx::before,.hx::after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%)}
+.hx::before{background:linear-gradient(160deg,var(--a),var(--b))}
+.hx::after{inset:6px 5px;background:radial-gradient(120% 90% at 30% 15%,#ffffff55,transparent 45%),linear-gradient(200deg,var(--b),var(--a));box-shadow:inset 0 0 0 2px #fff3}
+.hx svg{position:relative;z-index:1;color:#fff;filter:drop-shadow(0 2px 2px #0007)}
+.hx.hlk{--a:#8a93a6;--b:#5d6578;filter:none;opacity:.55}
+.hx.big{width:88px;height:99px}
+.hx.c-lab{--a:#4ade80;--b:#15803d}.hx.c-st{--a:#fb923c;--b:#c2410c}.hx.c-ex{--a:#818cf8;--b:#4338ca}
+.hx.c-fl{--a:#22d3ee;--b:#0e7490}.hx.c-nt{--a:#facc15;--b:#a16207}.hx.c-rv{--a:#f472b6;--b:#be185d}
+.hx.c-mk{--a:#fbbf24;--b:#b45309}.hx.c-ct{--a:#bef264;--b:#4d7c0f}
+.bds{max-width:760px}
+.bgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 10px;padding:8px 2px 4px}
+.bgi{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;border-radius:12px;color:var(--ink);text-align:center;cursor:pointer;min-height:44px}
+.bgi b{font-size:13px;font-weight:600;line-height:1.3}
+.bgi:hover .hx,.bgi:focus-visible .hx{transform:translateY(-3px)}.hx{transition:transform var(--t-fast)}
+.bgi[aria-pressed=true]{background:var(--chip)}
+.bdet{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2,var(--chip));min-height:64px;display:flex;gap:14px;align-items:center}
+.bdet .hx{width:52px;height:58px}.bdet p{margin:2px 0 0;color:var(--mut);font-size:14px}.bdet .pb{margin-top:8px;max-width:280px}
+.bpag{display:flex;justify-content:center;gap:0;margin-top:16px}
+.bpag button{min-width:44px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-left:-1px;font-size:14px;padding:0 12px}
+.bpag button:first-child{border-radius:10px 0 0 10px}.bpag button:last-child{border-radius:0 10px 10px 0}
+.bpag button.on{background:var(--chip);font-weight:700}.bpag button:disabled{opacity:.45}
+@media(max-width:700px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.bshelf{gap:10px}.hx{width:54px;height:61px}}
+html[data-theme=light] .hx{filter:drop-shadow(0 5px 8px #0002)}
+html[data-theme=light] .hx.hlk{opacity:.6}
+@media(prefers-reduced-motion:reduce){.hx{transition:none}.bgi:hover .hx{transform:none}}
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:14px}
 .cert{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);min-height:118px;transition:border-color var(--t-fast),transform var(--t-fast)}
 .cert b{font-size:14px;line-height:1.3}.cert small{color:var(--mut);font-size:12px}
@@ -1107,8 +1126,23 @@ function checkBadges(){const on=badgeState().filter(b=>b.on);const pid=String(PR
  if(badgeSeen===null||badgeProf!==pid){badgeSeen=new Set(on.map(b=>b.id));badgeProf=pid;return}
  const fresh=on.filter(b=>!badgeSeen.has(b.id));fresh.forEach(b=>badgeSeen.add(b.id));
  if(fresh.length)setTimeout(()=>toast('Badge earned: '+fresh[fresh.length-1].t),1200)}
-function renderBadges(){const bs=badgeState(),n=bs.filter(b=>b.on).length;$('bdgN').textContent=n+' of '+bs.length+' earned';
- $('bdgs').innerHTML=bs.map(b=>{const pc=Math.round(b.v/b.goal*100);return `<div class="bdg ${b.on?'on':''}" role="listitem" aria-label="${esc(b.t)}: ${b.on?'earned':esc(b.v+' of '+b.goal)}"><span class="bmed">${ic(b.on?b.icn:'lock',20)}</span><b>${esc(b.t)}</b><small>${esc(b.dsc)}</small>${b.on?'<span class="bst">Earned</span>':`<span class="pb"><i style="width:${pc}%"></i></span><span class="bst">${b.v}/${b.goal}</span>`}</div>`}).join('')}
+const BCAT={first:'ct',all:'ct',cert1:'ct',lab5:'lab',lab25:'lab',laball:'lab',st3:'st',st7:'st',st30:'st',ex1:'ex',ex5:'ex',exall:'ex',fl10:'fl',fl50:'fl',note5:'nt',rv100:'rv',mock70:'mk',mock90:'mk'};
+const hexB=(b,big)=>`<span class="hx ${b.on?'c-'+(BCAT[b.id]||'ct'):'hlk'} ${big?'big':''}" aria-hidden="true">${ic(b.on?b.icn:'lock',big?30:24)}</span>`;
+let bdPage=0,bdSel=null,bdLast=null;const BPP=12;
+function renderBadges(){const bs=badgeState(),on=bs.filter(b=>b.on);$('bdgN').textContent=on.length+' of '+bs.length+' earned';
+ $('bdgs').innerHTML=on.length?on.slice(-8).reverse().map(b=>`<span role="listitem" title="${esc(b.t)}">${hexB(b)}<span class="sr">${esc(b.t)}</span></span>`).join(''):'<span class="bempty">Finish your first room to earn your first badge.</span>';
+ $('bdMore').textContent='Show all badges ('+on.length+'/'+bs.length+')';if(!$('bd').hidden)renderBadgeCab()}
+function renderBadgeCab(){const bs=badgeState(),pages=Math.ceil(bs.length/BPP);bdPage=Math.min(bdPage,pages-1);const cur=bs.slice(bdPage*BPP,bdPage*BPP+BPP);
+ $('bdGrid').innerHTML=cur.map(b=>`<button class="bgi" role="listitem" data-b="${b.id}" aria-pressed="${bdSel===b.id}" aria-label="${esc(b.t)}, ${b.on?'earned':'locked, '+b.v+' of '+b.goal}">${hexB(b,1)}<b>${esc(b.t)}</b></button>`).join('');
+ const sel=bs.find(b=>b.id===bdSel)||cur.find(b=>b.on)||cur[0];
+ $('bdDet').innerHTML=sel?`${hexB(sel)}<div style="flex:1;min-width:0"><b>${esc(sel.t)}</b><p>${esc(sel.dsc)} · ${sel.on?'Earned':esc(sel.v+' of '+sel.goal)}</p>${sel.on?'':`<span class="pb"><i style="width:${Math.round(sel.v/sel.goal*100)}%"></i></span>`}</div>`:'';
+ $('bdPag').innerHTML=pages>1?`<button data-p="prev" ${bdPage?'':'disabled'}>Previous</button>${Array.from({length:pages},(x,k)=>`<button data-p="${k}" class="${k===bdPage?'on':''}" aria-label="Page ${k+1}" ${k===bdPage?'aria-current="page"':''}>${k+1}</button>`).join('')}<button data-p="next" ${bdPage<pages-1?'':'disabled'}>Next</button>`:''}
+function openBadges(){bdLast=document.activeElement;$('bd').hidden=false;$('bdBg').hidden=false;renderBadgeCab();setTimeout(()=>$('bdX').focus(),30)}
+function closeBadges(){$('bd').hidden=true;$('bdBg').hidden=true;if(bdLast&&bdLast.focus)bdLast.focus()}
+$('bdMore').onclick=openBadges;$('bdX').onclick=closeBadges;$('bdBg').onclick=closeBadges;
+$('bdGrid').addEventListener('click',e=>{const b=e.target.closest('.bgi');if(!b)return;bdSel=b.dataset.b;renderBadgeCab();const n=$('bdGrid').querySelector(`[data-b="${bdSel}"]`);if(n)n.focus()});
+$('bdPag').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=b.dataset.p;bdPage=v==='prev'?bdPage-1:v==='next'?bdPage+1:+v;bdSel=null;renderBadgeCab()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bd').hidden){e.stopImmediatePropagation();closeBadges()}},true);
 function renderCerts(){const items=[...P.map((ph,pi)=>pi),'all'];
  $('certs').innerHTML=items.map(k=>{const on=S.cert&&S.cert[k],inf=certInfo(k),ids=k==='all'?DAYS.map((d,i)=>i):phIds(k),dn=ids.filter(i=>S.done[i]).length,pc=Math.round(dn/ids.length*100);
   return `<button class="cert ${on?'on':''} ${k==='all'?'big':''}" data-c="${k}" ${on?'':'aria-disabled="true"'} aria-label="${esc(inf.title)}: ${on?'certificate earned, open it':dn+' of '+ids.length+' rooms done'}"><span class="cmed">${ic(on?'medal':'lock',20)}</span><b>${esc(inf.title)}</b><small>${on?'Earned '+esc(fmtD(on)):dn+'/'+ids.length+' rooms'}</small>${on?'':`<span class="pb"><i style="width:${pc}%"></i></span>`}</button>`}).join('')}
