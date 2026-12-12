@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azure Security Path</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20width%3D%2248%22%20height%3D%2248%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fvG%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b7cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230846a0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M24%203l18%206v13c0%2011-8%2019-18%2023C14%2041%206%2033%206%2022V9z%22%20fill%3D%22url%28%23fvG%29%22/%3E%3Cpath%20d%3D%22M24%207.5l14%204.7V22c0%208.6-6%2015-14%2018.6%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff33%22%20stroke-width%3D%221.5%22/%3E%3Cpath%20d%3D%22M15.5%2035L24%2014l8.5%2021%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M18.6%2028.5h7.6%22%20stroke%3D%22%23a3ea2a%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2228.5%22%20r%3D%222.8%22%20fill%3D%22%23a3ea2a%22/%3E%3Cpath%20d%3D%22M36.5%204.5l1.2%202.8%202.8%201.2-2.8%201.2-1.2%202.8-1.2-2.8-2.8-1.2%202.8-1.2z%22%20fill%3D%22%23a3ea2a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#121a2b;--ink:#eef3fa;--mut:#9aa8bd;--line:#1f2a40;--pri:#3d6bff;--pri2:var(--chip);--acc:#a3ea2a;--ok:#a3ea2a;--bad:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0}
+[hidden]{display:none!important}
+code{overflow-wrap:anywhere;background:var(--pri2);padding:1px 5px;border-radius:5px;font-size:.92em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#vPath" class="skip">Skip to content</a>
+<h1 class="sr">Ali's Azure Sec Path</h1>
+<style>
+@media(max-width:700px){:root{--tabh:72px}body.inroom .fab{bottom:18px}.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:6}header .tabs button{flex:1;color:var(--mut);background:none;min-height:56px;font-size:12px}header .tabs button.on{background:none;color:#fff}.logo span{display:none}}
+header{position:sticky;top:0;z-index:5;background:var(--card);color:#fff;padding:8px 16px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.1;font-size:15px;margin-right:18px}.logo b{color:#a3ea2a;font-size:13px;font-weight:700}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;display:block;margin:0 auto 2px}
+.hd{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd{max-width:1300px}.tabs{flex:1}
+.stat{display:flex;gap:6px;align-items:center;font-weight:700;font-size:19px;padding:0 6px}
+.tabs{display:flex;gap:4px}.tabs button{background:none;color:var(--mut);font-weight:500;font-size:15px;min-height:60px;border-radius:10px;padding:4px 14px}.tabs button.on{color:#fff}.tabs button.on svg{stroke:#a3ea2a}.tabs button:hover{color:#fff}
+</style>
+<header><div class="hd">
+<div class="logo"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#0846a0"/></linearGradient></defs><path d="M24 3l18 6v13c0 11-8 19-18 23C14 41 6 33 6 22V9z" fill="url(#lgG)"/><path d="M24 7.5l14 4.7V22c0 8.6-6 15-14 18.6" fill="none" stroke="#ffffff33" stroke-width="1.5"/><path d="M15.5 35L24 14l8.5 21" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 28.5h7.6" stroke="#a3ea2a" stroke-width="3.6" stroke-linecap="round"/><circle cx="31" cy="28.5" r="2.8" fill="#a3ea2a"/><path d="M36.5 4.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#a3ea2a"/></svg><span><b>Ali's</b><br>Azure Sec Path</span></div>
+<nav class="tabs"><button id="tPath" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Dashboard</button><button id="tStudy"><svg viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 2 1 3 3 0 0 1 2-1h7v14h-7a2 2 0 0 0-2 1 2 2 0 0 0-2-1H3z"/></svg>Study</button><button id="tProg"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM5 5h3M16 5h3M12 13v4M8 20h8"/></svg>Progress</button><button id="tAbout"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>About</button></nav>
+<span class="stat" title="Points"><svg viewBox="0 0 24 24" width="22"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a3ea2a"/></svg><b id="xp">0</b></span>
+<span class="stat" title="Day streak"><svg viewBox="0 0 24 24" width="20"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#a3ea2a"/></svg><b id="streak">0</b></span>
+</div></header>
+
+<style>
+main{max-width:1100px;margin:auto;padding:20px 16px 80px}
+.hero{background:linear-gradient(135deg,#0a66d8,#0846a0);color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.hero h2{font-size:clamp(26px,4vw,40px)}
+.hero p{margin:8px 0 0;opacity:.9}
+.bar{height:12px;background:#ffffff33;border-radius:9px;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;background:var(--acc);width:0}
+.go{background:var(--acc);color:#1b1300;font-weight:800;font-size:17px;min-height:56px;padding:0 24px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}}
+.phase{margin-top:34px}
+.ph{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:8px}
+.ph h3{font-size:22px}.ph span{color:var(--mut);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.day{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px;color:var(--ink)}
+.day .n{font-size:12px;font-weight:800;color:var(--mut)}
+.day b{font-size:15px;line-height:1.3}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--pri2);color:var(--pri)}
+.tag.lab{background:#1a9d5c22;color:var(--ok)}.tag.c{background:#ffb02033;color:light-dark(#8a5a00,#ffc34d)}.tag.l{background:#d6454522;color:var(--bad)}
+.day.done{border-color:var(--ok)}.day.done .n::after{content:" · done ✓";color:var(--ok)}
+.day.cur{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri2)}
+.day.lock{opacity:.5}
+.meta{font-size:13px;color:var(--mut);font-weight:700}
+.df{font-weight:800}.df.Easy{color:var(--ok)}.df.Medium{color:light-dark(#b27300,#ffc34d)}.df.Hard{color:var(--bad)}
+</style>
+<style>
+main{max-width:1300px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+@media(max-width:980px){.dash{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h2{font-size:24px}
+.hey{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:18px;align-items:center}
+.hey h2{font-size:28px}.hey p{margin:6px 0 0;color:var(--ink2)}
+@media(max-width:640px){.hey{grid-template-columns:60px 1fr}.hey .bb{grid-column:1/-1}}
+.bb{background:var(--pri);color:#fff;font-weight:500;font-size:17px;min-height:50px;padding:0 24px;border-radius:8px}
+.gb{background:#a3ea2a;color:var(--bg);font-weight:700;font-size:17px;min-height:50px;padding:0 26px;border-radius:8px}
+.ob{background:none;border:1px solid var(--line2);color:#fff;border-radius:8px;font-size:16px}
+.ml{margin-top:22px}
+.mlh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mtabs{display:flex}.mtabs button{background:none;color:var(--mut);border-radius:0;border-bottom:3px solid transparent;font-size:16px}.mtabs button.on{color:#fff;font-weight:700;border-color:#a3ea2a}
+.mod{background:var(--card2);border-radius:12px;padding:20px 22px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.mod small{color:var(--ink2);font-size:15px}.mod h3{font-size:clamp(22px,3vw,32px);margin-top:4px}
+.mod .bar2{height:8px;border-radius:5px;background:var(--track);margin-top:12px;overflow:hidden;max-width:360px}.mod .bar2 i{display:block;height:100%;background:#a3ea2a}
+.orb{flex:none;width:92px;height:92px}
+.track{position:relative;margin-top:16px;overflow-x:auto;padding:58px 6px 8px;display:flex;gap:0;align-items:flex-start}
+.node{flex:none;width:150px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;color:var(--ink);text-align:center;border-radius:12px;padding:6px;position:relative;min-height:0}
+.node::after{content:"";position:absolute;top:36px;left:calc(50% + 34px);width:calc(100% - 68px);height:3px;background:var(--track)}
+.node:last-child::after{display:none}
+.node.done::after{background:#a3ea2a}
+.cube{width:72px;height:72px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:var(--chip);border:2px solid var(--line2);transform:rotate(45deg)}
+.cube span{transform:rotate(-45deg)}
+.node.done .cube{background:#2b4a1f;border-color:#a3ea2a}.node.cur .cube{background:#a3ea2a;border-color:#d4ff7a;box-shadow:0 0 0 6px #a3ea2a33}
+.node.lock{opacity:.5}
+.node b{font-size:14px;font-weight:500;margin-top:10px;line-height:1.25}
+.bubble{position:absolute;top:-50px;left:50%;transform:translateX(-50%);background:#a3ea2a;color:var(--bg);font-weight:700;padding:6px 14px;border-radius:8px;white-space:nowrap;font-size:15px}
+.bubble::after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#a3ea2a}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:18px}
+.rc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:160px}
+.rc:hover:not(.lock){border-color:#a3ea2a}
+.rc .ic{font-size:34px}
+.rc b{font-size:17px;font-weight:700;line-height:1.25}
+.rc.lock{opacity:.45}.rc.done{border-color:#3f5a2a}
+.lv{display:flex;align-items:flex-end;gap:2px;height:14px}.lv i{width:3px;background:var(--line2);border-radius:1px}.lv i:nth-child(1){height:5px}.lv i:nth-child(2){height:8px}.lv i:nth-child(3){height:11px}.lv i:nth-child(4){height:14px}
+.dl{display:flex;align-items:center;gap:6px;font-size:15px;margin-top:auto}
+.Easy .lv i:nth-child(-n+2){background:#a3ea2a}.Easy{color:#a3ea2a}
+.Medium .lv i:nth-child(-n+3){background:#ffb020}.Medium{color:#ffb020}
+.Hard .lv i{background:#ff5a5a}.Hard{color:#ff5a5a}
+.dl small{color:var(--mut);margin-left:auto;font-size:13px}
+.sess{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center}
+@media(max-width:760px){.sess{grid-template-columns:1fr}}
+.sess .k{color:var(--mut);font-size:13px;letter-spacing:0}
+.dys{display:flex;gap:8px;flex-wrap:wrap}.dys button{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;background:none;border:1px solid var(--line2);color:var(--mut)}.dys button.on{background:#5b7cff;border-color:#5b7cff;color:#fff}
+.tm{display:flex;gap:6px;align-items:center;margin-top:10px;justify-content:center}.tm input{background:var(--bg);border:1px solid var(--line2);color:#fff;border-radius:6px;padding:8px;font:16px inherit}
+.rcol{display:flex;flex-direction:column;gap:22px}
+.me{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin-top:16px}
+.ava{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#3d6bff,#a3ea2a);display:grid;place-items:center;font-size:34px;font-weight:700;color:var(--bg);background:var(--chip);border:2px solid #a3ea2a}
+.me b{font-size:20px}.lvl{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px}.lvl .pb{flex:1;height:10px;background:var(--track);border-radius:6px}.lvl .pb i{background:linear-gradient(90deg,#ffd84a,#a3ea2a)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:20px;text-align:center}.nums div{font-size:22px}.nums b{display:block;font-size:17px;margin-top:4px}.nums span{display:block;font-size:12px;color:var(--mut)}
+.ex1 h3{font-size:22px}.ex1 p{color:var(--ink2);margin:8px 0 14px}
+.allp{margin-top:22px}
+.ph2{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden}
+.ph2.now{border-color:#3d6bff}.ph2.full{border-color:#3f5a2a}
+.phb{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:none;color:var(--ink);text-align:left;border-radius:0;padding:10px 14px;min-height:60px}
+.phb:hover{background:var(--card)}.phb b{display:block;font-size:16px}.phb small{display:block;color:var(--mut);font-size:13px}
+.pn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-weight:700;font-size:14px}.ph2.full .pn{background:#a3ea2a;color:var(--bg)}.ph2.now .pn{background:#3d6bff;color:#fff}
+.pc{color:var(--mut);font-size:14px;font-weight:700}
+.ph2:not(.open) .list{display:none}.list{border-top:1px solid var(--line);padding:6px}
+.row{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:none;color:var(--ink);text-align:left;border-radius:8px;padding:6px 8px;min-height:52px}
+.row:hover:not(.lock){background:var(--card)}.row b{display:block;font-size:15px;font-weight:500}.row small{display:block;color:var(--mut);font-size:13px}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-size:13px;font-weight:700}
+.row.done .dot{background:#2b4a1f;color:#a3ea2a}.row.cur .dot{background:#a3ea2a;color:var(--bg)}.row.cur b{color:#a3ea2a}.row.lock{opacity:.5}
+.row.exam .dot{background:#0846a0;color:#fff}.row.exam.done .dot{background:#2b4a1f;color:#a3ea2a}.row.exam.cur{background:#0846a033}
+.row .flag{color:#ffb020;font-size:13px;font-weight:700}
+.srch{width:100%;margin-top:16px;font:16px inherit;background:var(--bg);border:1px solid var(--line2);color:#fff;border-radius:8px;padding:12px 14px;min-height:46px}
+.srchN{color:var(--mut);font-size:14px;margin:10px 2px 0}
+
+</style>
+<main id="vPath" class="enter">
+<div class="dash">
+<div>
+<section class="box hey">
+<div><h2 id="heyH">Hey Ali!</h2><div class="wk" id="wk" aria-label="This week"></div><p id="heyTxt">Lock in what you learned with a flashcard review. Earn points and keep your streak.</p></div>
+<button class="bb" id="revBtn">Start review</button>
+</section>
+<section class="box ml">
+<div class="mlh"><h2>My Learning</h2><div class="mtabs" id="mtabs"><button data-m="cur" class="on">Current</button><button data-m="all">All modules</button></div></div>
+<div id="mCur">
+<div class="mod"><div><small id="modN">Module 0</small><h3 id="modT"></h3><div class="bar2"><i id="modBar"></i></div></div>
+<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rt"/><circle cx="50" cy="50" r="42" class="rf" id="modRing" pathLength="100" stroke-dasharray="0 100"/></svg><b id="modPct">0%</b></div></div>
+<div class="track" id="track"></div>
+<div class="tb" style="margin-top:14px"><button class="gb" id="contBtn">Start next room →</button><span id="heroS" style="color:var(--mut);font-size:14px;align-self:center"></span></div>
+</div>
+<div id="mAll" hidden><input type="search" id="srch" class="srch" placeholder="Search all rooms, e.g. firewall, PIM, KQL" aria-label="Search rooms" autocomplete="off"><p class="srchN" id="srchN" hidden></p><div id="phases" class="allp"></div></div>
+</section>
+<section class="box ml"><div class="mlh"><h2>Rooms in this module</h2></div><div class="rooms" id="rooms"></div></section>
+<section class="box ml sess">
+<div><div class="k"><i data-ic="cal" data-s="16"></i>Next session</div><h2 style="margin-top:6px">Plan your next session</h2><p style="color:var(--mut);margin:12px 0 0">Pick when you'll study next. It's shown here so you keep your path moving.</p></div>
+<div><div class="k" style="text-align:center">Pick a day and time</div><div class="dys" id="dys" style="margin-top:10px"></div><div class="tm"><input type="time" id="sTime" value="20:30" aria-label="Session time"></div></div>
+<div><button class="ob" id="sBook" style="min-height:46px;padding:0 20px">Book session</button><p id="sMsg" style="color:#a3ea2a;font-size:14px;margin:8px 0 0"></p></div>
+</section>
+</div>
+<aside class="rcol">
+<section class="box ex1"><h3 id="nxL">Checkpoint exams</h3><p id="exTxt"></p><button class="ob" id="exBtn" style="width:100%;min-height:50px">Open next exam</button></section>
+<section class="box"><div class="mlh"><h2>Your Stats</h2><button class="ob" id="toProg">Go to progress</button></div>
+<div class="me"><div class="ava"><svg viewBox="0 0 48 48" width="58" height="58" aria-hidden="true"><defs><linearGradient id="avG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#0846a0"/></linearGradient></defs><path d="M24 3l18 6v13c0 11-8 19-18 23C14 41 6 33 6 22V9z" fill="url(#avG)"/><path d="M24 7.5l14 4.7V22c0 8.6-6 15-14 18.6" fill="none" stroke="#ffffff33" stroke-width="1.5"/><path d="M15.5 35L24 14l8.5 21" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 28.5h7.6" stroke="#a3ea2a" stroke-width="3.6" stroke-linecap="round"/><circle cx="31" cy="28.5" r="2.8" fill="#a3ea2a"/><path d="M36.5 4.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#a3ea2a"/></svg></div><div><b>Ali <span class="rank" id="rank">Cadet</span></b><div class="lvl">Level <span id="lvN">1</span><span class="pb"><i id="lvB"></i></span><span id="pct">0%</span></div></div></div>
+<div class="nums"><div><i data-ic="flame"></i><b id="sStreak">0</b><span>streak</span></div><div><i data-ic="star"></i><b id="sXp">0</b><span>points</span></div><div><i data-ic="door"></i><b id="sRooms">0</b><span>rooms</span></div><div><i data-ic="medal"></i><b id="sEx">0</b><span>exams</span></div></div></section>
+<section class="box"><h2>Daily review</h2><p id="revTxt" style="color:var(--ink2)"></p><button class="ob" id="revBtn2" style="width:100%;min-height:50px">Review flashcards</button><p id="journey" style="color:var(--mut);font-size:13px;margin-bottom:0"></p><div style="display:none"><i id="heroBar"></i><span id="heroT"></span><span id="heroC"></span></div></section>
+</aside>
+</div>
+</main>
+
+<style>
+#vProg{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}.kpi b{font-size:34px;display:block}.kpi span{color:var(--mut);font-size:14px}
+.prow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.pb{height:12px;background:var(--line);border-radius:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--pri)}
+.danger{background:transparent;color:var(--bad);border:2px solid var(--bad);margin-top:24px}
+</style>
+<main id="vProg">
+<h2 style="font-size:32px">Your progress</h2>
+<div class="grid" id="kpis"></div>
+<h3 style="margin-top:28px">Study days, last 20 weeks</h3>
+<div class="heat" id="heat" aria-label="Activity calendar"></div>
+<h3 style="margin-top:28px">By phase</h3>
+<div id="pbars"></div>
+<h3 style="margin-top:28px">Notes you wrote</h3>
+<div id="notesAll" style="color:var(--mut)"></div>
+<h3 style="margin-top:28px">Backup</h3>
+<p style="color:var(--mut);margin:6px 0 0" id="syncTxt">Progress is saved in this browser.</p>
+<div class="bk"><button id="bkCopy">Copy backup</button><button id="bkShow">Restore from backup</button></div>
+<div id="bkBox" hidden><textarea id="bkIn" rows="4" placeholder="Paste a backup here"></textarea><div class="bk"><button id="bkGo">Restore</button></div></div>
+<p id="bkMsg" style="color:#a3ea2a;font-size:14px"></p>
+<button class="danger" id="resetBtn">Reset all progress</button>
+<p id="resetQ" hidden>Really reset? <button id="resetYes" style="background:var(--bad);color:#fff">Yes, reset</button> <button id="resetNo">Cancel</button></p>
+</main>
+
+<style>
+#room{position:fixed;inset:0;z-index:10;background:var(--bg);display:none;overflow:auto}
+.rhd{position:sticky;top:0;background:var(--card);border-bottom:2px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;z-index:2}
+.rhd h2{font-size:18px;flex:1}
+.back{background:var(--pri2);color:var(--pri);font-weight:800}
+.rb{max-width:820px;margin:auto;padding:18px 16px 100px}
+.panel.chat{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:20;border-radius:0;border-width:0 0 0 2px;transform:translateX(105%);transition:transform .25s;height:auto;box-shadow:-10px 0 40px #0003}
+.panel.chat:not(.show){visibility:hidden}.panel.chat{transition:transform .25s,visibility .25s}.panel.chat.show{transform:none}
+html{overflow-x:clip}
+.fab{position:fixed;right:18px;bottom:calc(18px + var(--tabh,0px));z-index:15;background:#a3ea2a;color:var(--card);font-weight:800;border-radius:999px;min-height:54px;padding:0 22px;box-shadow:0 6px 20px #0004}
+.xbtn{align-self:flex-end;background:var(--pri2);color:var(--pri);min-height:36px;padding:0 12px}
+@media(max-width:860px){.rb{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.goal{background:var(--pri2);border-radius:12px;padding:12px 14px;margin:10px 0}
+.banner{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:18px;padding:20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
+.banner .ico{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#0a66d8,#a3ea2a);display:grid;place-items:center;font-size:34px}
+.banner .n{color:#a3ea2a;font-weight:800;font-size:12px}.banner h2{font-size:clamp(22px,3vw,30px);margin:4px 0}.banner p{margin:0;color:var(--ink2);font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips span{background:#ffffff1a;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700}.chips span:empty{display:none}
+.rprog{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:800;font-size:14px}.rprog .pb{margin-top:6px}.rprog .pb i{background:#a3ea2a;transition:width .4s}
+.tk{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.tk.ok{border-left-color:#a3ea2a}.tk.lockd{opacity:.45}
+.tkh{width:100%;display:flex;gap:10px;align-items:center;background:none;color:var(--ink);font-weight:800;text-align:left;padding:12px 14px;border-radius:0;min-height:54px}
+.tn{background:var(--bg);color:#fff;border-radius:7px;padding:3px 9px;font-size:13px;white-space:nowrap}.tk.ok .tn{background:#a3ea2a;color:var(--card)}
+.chev{margin-left:auto;transition:transform .2s}.tk:not(.open) .chev{transform:rotate(-90deg)}
+.tkb{padding:0 16px 14px}.tk:not(.open) .tkb{display:none}
+.ans{display:flex;gap:8px;margin-top:6px}.ans input{flex:1;font:16px Manrope,sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.sub{background:#a3ea2a;color:var(--card);font-weight:800}.sub.done{background:var(--ok);color:#fff}
+.fm{margin-top:8px;font-weight:700;font-size:14px}
+.task{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.task .num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);font-size:14px}
+.task.ok .num{background:var(--ok);color:#fff}
+.task.lockd{opacity:.4}
+.task p{margin:4px 0 8px}
+.tb{display:flex;gap:8px;flex-wrap:wrap}
+.tb button{min-height:38px;font-size:14px;font-weight:700}
+.b1{background:var(--pri);color:#fff}.b2{background:var(--pri2);color:var(--pri)}
+.verify{border:2px dashed var(--ok);border-radius:12px;padding:12px 14px;margin-top:14px}
+.finish{width:100%;margin-top:16px;background:var(--ok);color:#fff;font-weight:800;min-height:52px;font-size:17px}
+.finish:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+textarea{width:100%;font:16px/1.4 Manrope,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.chat{display:flex;flex-direction:column;height:min(78vh,760px)}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.m{padding:10px 13px;border-radius:14px;max-width:92%;white-space:pre-wrap;font-size:15px}
+.m.u{align-self:flex-end;background:var(--pri);color:#fff}.m.a{align-self:flex-start;background:var(--pri2)}
+.m pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:30px 10px 10px;margin:6px 0;font-size:13px;position:relative;overflow-x:auto}
+.m pre .cp{position:absolute;top:4px;right:4px;min-height:24px;padding:0 8px;font-size:12px;background:var(--pri2);color:#fff;border-radius:6px}
+body.inexam .fab,body.inexam #tutor{display:none}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;margin-top:12px;overflow-x:auto;padding-bottom:4px;justify-content:start}
+.heat i{width:14px;height:14px;border-radius:3px;background:var(--chip)}.heat i.on{background:#a3ea2a}.heat i.t{outline:2px solid #3d6bff}
+.bk{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bk button{background:var(--pri2);color:#fff;font-weight:700}
+#bkIn{margin-top:10px;font-family:monospace;font-size:13px}
+.dbar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em;gap:10px;align-items:center;margin:6px 0;font-size:14px;text-align:left}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.quick button{min-height:36px;font-size:13px;background:var(--pri2);color:var(--pri);font-weight:700}
+.send{display:flex;gap:8px}.send textarea{height:56px}
+.cost{background:#ffb02022;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:14px}
+</style>
+<style>
+#vStudy{display:none}
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:16px}
+.dom{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.dom h3{font-size:18px}.dom ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.dom .tb{margin-top:auto}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.seg button{background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:800}.seg button.on{background:#a3ea2a;color:var(--bg);border-color:#a3ea2a}
+.fc{perspective:1200px;margin:16px auto 0;max-width:640px}
+.fci{position:relative;min-height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fs{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:20px;font-weight:700;line-height:1.4}
+.ff{background:var(--card2);border:2px solid var(--line2);color:#fff}.fb{background:var(--card);border:2px solid #a3ea2a;transform:rotateY(180deg);font-size:17px;font-weight:600}
+.fs small{position:absolute;top:14px;left:18px;font-size:12px;color:#a3ea2a;font-weight:800}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;margin:14px auto 0}
+.rate button{font-weight:800;color:#fff;display:flex;flex-direction:column;justify-content:center;line-height:1.15;padding:6px 8px}.rate button small{font-weight:500;font-size:12px;opacity:.85}.r1{background:var(--bad)}.r2{background:#d98a00}.r3{background:var(--ok);color:var(--bg)!important}.r4{background:var(--pri)}
+.fcinfo{text-align:center;color:var(--mut);font-size:14px;margin-top:10px}
+.mocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.hist{margin-top:18px;font-size:14px}
+.timer{float:right;font-weight:800;color:var(--pri)}
+</style>
+<main id="vStudy">
+<h2 style="font-size:32px">SC-500 study room</h2>
+<p style="color:var(--mut);margin:6px 0 0">Everything on the exam beyond the labs: the five official skill areas, flashcards that repeat what you forget, and timed practice exams. Check the official study guide for current weights.</p>
+<div class="seg" id="stSeg"><button data-v="dom" class="on">Domains</button><button data-v="fc">Flashcards</button><button data-v="mock">Practice exams</button></div>
+<div id="stDom"><div class="doms" id="domList"></div></div>
+<div id="stFc" hidden>
+<div class="seg" id="fcFilter"></div>
+<div id="fcArea"></div>
+</div>
+<div id="stMock" hidden>
+<div class="mocks" id="mockList"></div>
+<div class="hist" id="mockHist"></div>
+</div>
+</main>
+
+<main id="vAbout">
+<section class="box prof">
+<div class="pava" id="pAva"></div>
+<div class="pinfo"><h2>Ali Hajipour</h2><p class="pbio">M.Sc. cybersecurity student preparing for Microsoft SC-500. Committed to writing code that's not just functional, but secure.</p>
+<div class="links">
+<a class="lk" href="https://github.com/Ali-Hajipour" target="_blank" rel="noopener noreferrer"><svg class="ic brand" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span><b>GitHub</b><small>@Ali-Hajipour</small></span><i data-ic="ext" data-s="16"></i></a>
+<a class="lk" href="https://www.linkedin.com/in/alihajipour-it" target="_blank" rel="noopener noreferrer"><svg class="ic brand" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span><b>LinkedIn</b><small>in/alihajipour-it</small></span><i data-ic="ext" data-s="16"></i></a>
+</div></div>
+</section>
+<div class="abg">
+<section class="box"><h2>Right now</h2><div class="now" id="aNow"></div></section>
+<section class="box"><h2>Focus areas</h2><div class="skl"><span>Microsoft Entra ID</span><span>Conditional Access & PIM</span><span>Azure network security</span><span>Key Vault</span><span>Defender for Cloud</span><span>Microsoft Sentinel & KQL</span><span>Microsoft Purview</span><span>AI workload security</span></div></section>
+</div>
+<section class="box ml"><h2>About this app</h2><p class="pbio" style="max-width:68ch">A guided path from Azure fundamentals to the SC-500 labs: <b id="aRooms">118</b> hands-on rooms that unlock one by one, checkpoint exams written by Claude, spaced-repetition flashcards and an AI tutor that knows which lab step you are on. Built by Ali as a single HTML page.</p>
+<div class="feat"><div><i data-ic="door"></i><b>Lab rooms</b><span>Step-by-step tasks with a final question</span></div><div><i data-ic="medal"></i><b>Checkpoint exams</b><span>Every five days, 70% to pass</span></div><div><i data-ic="clip"></i><b>Flashcards</b><span>Cards return when you are about to forget</span></div><div><i data-ic="chat"></i><b>AI tutor</b><span>Hints and explanations in context</span></div></div>
+</section>
+</main>
+<section id="room" aria-modal="true" role="dialog">
+<div class="rhd"><button class="back" id="backBtn">← Dashboard</button><h2 id="rTitle"></h2></div>
+<div class="rb">
+<div>
+<div class="banner">
+<div class="ico" id="rIco"></div>
+<div><div class="n" id="rMeta"></div><h2 id="rH"></h2><p id="rGoal"></p>
+<div class="chips"><span id="rTime"></span><span id="rDiff"></span><span id="rPts"></span><span id="rCourse"></span></div></div>
+</div>
+<div class="rprog"><span id="rPct">Room progress 0%</span><div class="pb"><i id="rBar"></i></div></div>
+<div id="rCost"></div>
+<div id="tasks"></div>
+<div class="tk open" id="flagTask"><button class="tkh" data-tog><span class="tn" id="flagN">Task</span> <span class="tt">Answer the question below</span><span class="chev"><i data-ic="chev" data-s="18"></i></span></button>
+<div class="tkb"><p><b>Prove it:</b> <span id="rVer"></span></p><p style="color:var(--mut);font-size:14px;margin-top:0">Describe what you saw or did. Claude checks your answer.</p>
+<div class="ans"><input id="flagIn" placeholder="Your answer…" autocomplete="off" aria-label="Your answer to the final question"><button class="sub" id="flagB">Submit</button></div><div id="flagMsg"></div></div></div>
+<label for="note" class="nlab">My notes</label>
+<textarea id="note" rows="3" placeholder="What did you learn? Commands, gotchas…"></textarea>
+<button class="finish" id="finBtn" disabled>Complete all tasks to finish</button>
+</div>
+</div>
+</section>
+
+<style>
+#exam{position:fixed;inset:0;z-index:11;background:var(--bg);display:none;overflow:auto}
+.ex{max-width:760px;margin:auto;padding:18px 16px 60px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.qcard h3{font-size:20px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:12px 14px;min-height:52px;font-size:16px}
+.opt.sel{border-color:var(--pri)}.opt.right{border-color:var(--ok);background:#1a9d5c22}.opt.wrong{border-color:var(--bad);background:#d6454522}
+.exp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--pri2);font-size:15px}
+.again{font-size:12px;font-weight:800;color:var(--bad)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.dots i{width:22px;height:8px;border-radius:5px;background:var(--line)}.dots i.c{background:var(--ok)}.dots i.w{background:var(--bad)}.dots i.n{background:var(--pri)}
+.big{font-size:56px;font-weight:800}
+.day.exam{background:linear-gradient(135deg,#0a66d8,#0846a0);color:#fff;border-color:#0846a0}.day.exam .n{color:#ffffffcc}.day.exam.passed{background:var(--card);color:var(--ink);border-color:var(--ok)}.day.exam.passed .n{color:var(--ok)}
+</style>
+<div class="panel chat" id="tutor">
+<button class="xbtn" id="tClose" aria-label="Close tutor"><i data-ic="x" data-s="18"></i></button><h3>Ask your tutor</h3>
+<p id="tutorNote" style="color:var(--mut);font-size:13px;margin:4px 0 0">Claude knows which lab and step you're on, and your progress on the path.</p>
+<div class="quick" id="quick"></div>
+<div class="msgs" id="msgs"></div>
+<form class="send" id="sendF"><textarea id="q" aria-label="Question for the tutor" placeholder="Stuck? Ask anything about Azure security…"></textarea><button class="b1" id="sendB">Ask</button></form>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="fab" id="fab" aria-label="Ask tutor"><i data-ic="chat"></i>Ask tutor</button>
+<section id="exam" role="dialog" aria-modal="true">
+<div class="rhd"><button class="back" id="exBack">← Path</button><h2 id="exTitle">Checkpoint exam</h2></div>
+<div class="ex" id="exBody"></div>
+</section>
+<style>
+/* ===== design system ===== */
+:root{--bg:#0b1020;--card:#121a2b;--card2:#18223a;--chip:#1d2840;--track:#222e47;--line:#1f2a40;--line2:#33415e;--ink:#eef2f8;--ink2:#c2ccdd;--mut:#8b97ad;--pri:#4d7cff;--pri2:#1a2647;--acc:#a3ea2a;--ok:#a3ea2a;--bad:#ff6b6b;--warn:#ffb547;--r:16px;--sh:0 1px 0 #ffffff0a inset,0 12px 32px -18px #000c}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{background:var(--bg) radial-gradient(1100px 520px at 12% -8%,#17295a 0,transparent 62%) no-repeat;font-feature-settings:"cv11","ss01";letter-spacing:-.003em}
+h1,h2,h3,.big,.kpi b,.nums b,#xp,#streak,.mod h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-.015em}
+input,textarea,select,button{font-family:inherit}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:-.2em}
+button{transition:background-color .15s,border-color .15s,color .15s,transform .1s,box-shadow .15s}
+button:active:not(:disabled){transform:translateY(1px)}
+::selection{background:#4d7cff66}
+/* header */
+header{background:#0b1020f2;border-bottom:1px solid var(--line);padding:6px 20px}
+.logo{margin-right:26px;font-family:'Inter Tight',Inter,sans-serif;font-size:15px}.logo b{font-size:12px;font-weight:600;letter-spacing:0}
+.tabs button{font-size:14px;font-weight:500;min-height:56px;padding:4px 14px}.tabs svg{width:22px;height:22px;stroke-width:1.7}
+.tabs button.on{color:#fff}.tabs button.on svg{stroke:var(--acc)}
+.stat{font-size:16px;font-weight:600;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums}.stat svg{width:16px}
+/* layout + cards */
+main{padding:28px 20px 96px}.dash{gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.box h2{font-size:21px;font-weight:700}
+.ml{margin-top:24px}.rcol{gap:24px}
+/* hero */
+.hey{grid-template-columns:minmax(0,1fr) auto;gap:24px;background:linear-gradient(135deg,#16245066,#121a2b 55%),var(--card);padding:28px}
+.hey h2{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.1}
+.hey p{color:var(--ink2);margin:12px 0 0;max-width:56ch}
+@media(max-width:640px){.hey{grid-template-columns:1fr}.hey .bb{grid-column:auto}}
+.wk{display:flex;gap:6px;margin-top:14px}
+.wk span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mut);background:var(--chip);border:1px solid var(--line)}
+.wk span.on{background:var(--acc);border-color:var(--acc);color:#0b1020}.wk span.t{border-color:var(--pri);color:#fff}.wk span.on.t{box-shadow:0 0 0 3px #4d7cff55}
+/* buttons */
+.bb,.gb{border-radius:10px;min-height:46px;padding:0 20px;font-size:15px;font-weight:600}
+.bb{background:var(--pri);color:#fff;box-shadow:0 6px 18px -8px #4d7cffaa}.bb:hover{background:#6a92ff}
+.gb{background:var(--acc);color:#0b1020;box-shadow:0 6px 18px -10px #a3ea2acc}.gb:hover{background:#b6f24d}
+.ob{border:1px solid var(--line2);border-radius:10px;font-size:14px;font-weight:600;min-height:42px;color:var(--ink)}.ob:hover{border-color:var(--mut);background:var(--card2)}
+.b1{background:var(--pri);color:#fff;border-radius:10px}.b1:hover{background:#6a92ff}
+.b2{background:var(--chip);color:var(--ink);border-radius:10px;border:1px solid var(--line2)}.b2:hover{border-color:var(--mut)}
+.tb button{font-weight:600}
+/* my learning */
+.mtabs button{font-size:15px;font-weight:500;min-height:42px;padding:0 12px;border-bottom-width:2px}.mtabs button.on{font-weight:600;border-color:var(--acc)}
+.mod{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px}
+.mod small{color:var(--mut);font-size:13px;font-weight:500}.mod h3{font-size:clamp(22px,2.6vw,28px);font-weight:700}
+.mod .bar2{height:6px;background:var(--track);max-width:320px;margin-top:14px}
+.ring{position:relative;width:84px;height:84px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}.ring .rt{stroke:var(--track)}.ring .rf{stroke:var(--acc);stroke-linecap:round;transition:stroke-dasharray .6s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.track{padding:56px 4px 8px;margin-top:8px;scrollbar-width:thin}
+.node{width:140px;gap:10px}
+.node::after{top:34px;left:calc(50% + 34px);width:calc(100% - 68px);height:2px;background:var(--line2)}
+.node.done::after{background:var(--acc)}
+.cube{width:56px;height:56px;border-radius:50%;transform:none;background:var(--chip);border:1.5px solid var(--line2);color:var(--ink2);display:grid;place-items:center}
+.node.done .cube{background:#a3ea2a1f;border-color:var(--acc);color:var(--acc)}
+.node.cur .cube{background:var(--acc);border-color:var(--acc);color:#0b1020;box-shadow:0 0 0 6px #a3ea2a26,0 8px 22px -6px #a3ea2a88}
+.node.lock .cube{color:var(--mut)}.node.lock{opacity:.6}
+.node b{margin-top:2px;font-size:13px;font-weight:500;color:var(--ink2)}.node.cur b{color:#fff;font-weight:600}
+.bubble{top:-46px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;color:#0b1020}
+.bubble::after{border-width:5px;bottom:-5px;margin-left:-5px}
+#heroS{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* room cards */
+.rooms{gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.rc{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:150px;gap:10px}
+.rc:hover:not(.lock){border-color:var(--line2);background:#1c2742;transform:translateY(-2px)}
+.rc b{font-size:15px;font-weight:600}
+.rci{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--pri2);color:#8fb0ff}
+.rc.done .rci{background:#a3ea2a1f;color:var(--acc)}.rc.lock .rci{background:var(--chip);color:var(--mut)}
+.rc.lock{opacity:.55}.rc.done{border-color:#a3ea2a40}
+.dl{font-size:13px;font-weight:600}.dl small{display:inline-flex;gap:5px;align-items:center;font-weight:500}
+/* session */
+.sess .k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.dys button{width:40px;height:40px;min-height:40px;border-color:var(--line2);font-weight:600;font-size:14px}.dys button:hover{border-color:var(--mut);color:#fff}
+.dys button.on{background:var(--pri);border-color:var(--pri)}
+.tm input{background:var(--card2);border-color:var(--line2);border-radius:10px;padding:9px 12px;color-scheme:dark}
+/* right column */
+.ex1 h3{font-size:19px}.ex1 p{color:var(--ink2);font-size:14px}
+.me{grid-template-columns:72px minmax(0,1fr);margin-top:18px}
+.ava{width:72px;height:72px;background:var(--card2);border:2px solid var(--acc);box-shadow:0 0 0 4px #a3ea2a1a}.ava svg{width:48px;height:48px}
+.me b{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}.rank{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--acc);background:#a3ea2a1a;border:1px solid #a3ea2a40;border-radius:999px;padding:2px 9px}
+.lvl{font-size:13px;color:var(--mut)}.lvl .pb{height:6px}#pct{font-variant-numeric:tabular-nums}
+.nums{gap:8px;margin-top:20px}
+.nums div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nums .ic{width:20px;height:20px;color:var(--acc)}
+.nums b{font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}.nums span{font-size:12px}
+#revTxt{font-size:14px}
+/* all modules list */
+.ph2{background:var(--card2);border-color:var(--line);border-radius:14px}
+.ph2.now{border-color:#4d7cff88}
+.phb:hover,.row:hover:not(.lock){background:#ffffff06}
+.pn{background:var(--chip);color:var(--ink2)}.ph2.now .pn{background:var(--pri);color:#fff}.ph2.full .pn{background:var(--acc);color:#0b1020}
+.dot{background:var(--chip);color:var(--ink2)}.row.done .dot{background:#a3ea2a1f;color:var(--acc)}.row.cur .dot{background:var(--acc);color:#0b1020}
+.row.exam .dot{background:var(--pri2);color:#8fb0ff}
+.row .flag{color:var(--warn);display:flex;gap:6px}
+.srch{background:var(--card2);border-color:var(--line2);border-radius:10px}
+/* progress */
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh)}.kpi b{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.grid{gap:12px}
+.prow{font-size:14px;color:var(--ink2)}.pb{height:8px;background:var(--track)}.pb i{border-radius:inherit}
+.heat i{background:var(--chip);border-radius:3px}
+.danger{border-width:1px;border-radius:10px;font-weight:600}
+/* study */
+.seg button{background:var(--card);border:1px solid var(--line2);border-radius:999px;font-weight:600;font-size:14px;min-height:40px}.seg button:hover{border-color:var(--mut)}
+.seg button.on{background:var(--acc);color:#0b1020;border-color:var(--acc)}
+.dom{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}.dom h3{font-size:17px;font-weight:700}.dom ul{color:var(--ink2);line-height:1.7}
+.fs{border-radius:18px;font-size:20px;font-weight:600}
+.ff{background:linear-gradient(160deg,#1c2a4d,#121a2b);border:1px solid var(--line2)}
+.fb{background:var(--card2);border:1.5px solid var(--acc);font-size:17px;font-weight:500;color:var(--ink)}
+.fs small{font-size:12px;font-weight:600;letter-spacing:0}
+.rate button{border-radius:12px;min-height:54px}.r1{background:#e2555a}.r2{background:#d88a1c}.r4{background:var(--pri)}
+/* room */
+#room{background:var(--bg)}
+.rhd{background:var(--card);border-bottom:1px solid var(--line)}.rhd h2{font-size:16px;font-weight:600}
+.back{background:var(--chip);color:var(--ink);font-weight:600;border-radius:10px;border:1px solid var(--line2);min-height:40px}.back:hover{border-color:var(--mut)}
+.rb{padding-top:24px}
+.banner{background:linear-gradient(135deg,#17285a,#121a2b 70%);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.banner .ico{background:var(--pri2);color:#8fb0ff;border:1px solid #4d7cff55;border-radius:16px}
+.banner .n{font-size:12px;font-weight:600;color:var(--acc)}.banner h2{font-weight:700}
+.chips span{background:#ffffff12;border:1px solid #ffffff14;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.rprog{background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:600}.rprog .pb{height:6px}
+.tk{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:12px}
+.tk.ok{border-left-color:var(--acc)}.tk.open{border-color:var(--line2);border-left-color:var(--pri)}.tk.ok.open{border-left-color:var(--acc)}
+.tkh{font-weight:600;font-size:15px;gap:12px}.tkh .tt{flex:1}
+.tn{background:var(--chip);border:1px solid var(--line2);color:var(--ink2);border-radius:999px;font-size:12px;font-weight:600;padding:2px 10px}
+.tk.ok .tn{background:var(--acc);border-color:var(--acc);color:#0b1020}
+.chev{margin-left:0;display:flex;color:var(--mut)}
+.tkb p{color:var(--ink2)}
+.sub{background:var(--acc);color:#0b1020;font-weight:600;border-radius:10px}.sub.done{background:#a3ea2a26;color:var(--acc)}
+.ans input,textarea{font-family:inherit;border:1px solid var(--line2);border-radius:10px;background:var(--card2)}
+.ans input:focus,textarea:focus{border-color:var(--pri)}
+.finish{border-radius:12px;font-weight:600;background:var(--acc);color:#0b1020}
+.cost{background:#ffb5471a;border:1px solid #ffb54740;border-radius:12px}
+.panel{background:var(--card);border:1px solid var(--line)}
+.panel.chat{border-width:0 0 0 1px;background:var(--card)}
+.xbtn{background:var(--chip);color:var(--ink);border-radius:10px;display:grid;place-items:center;width:38px;padding:0}
+.quick button{background:var(--chip);color:var(--ink2);border:1px solid var(--line2);border-radius:999px;font-weight:500}.quick button:hover{border-color:var(--mut);color:#fff}
+.m{border-radius:14px;font-size:14.5px;line-height:1.55}.m.u{border-bottom-right-radius:4px}.m.a{background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.fab{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#0b1020;box-shadow:0 10px 28px -8px #a3ea2a99}
+.fab:hover{background:#b6f24d}
+/* exams */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.qcard h3{font-weight:600}
+.opt{background:var(--card2);border:1px solid var(--line2);border-radius:12px}.opt:hover:not(:disabled){border-color:var(--pri)}
+.again{font-weight:600;font-size:13px}
+.big{font-weight:800}
+.timer{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.fab{width:56px;height:56px;padding:0;justify-content:center;font-size:0;border-radius:50%;bottom:calc(84px + env(safe-area-inset-bottom))}.fab .ic{width:24px;height:24px}body.inroom .fab{bottom:18px}header{padding:6px 14px}.stat{padding:4px 10px}main{padding:18px 14px 110px}.box{padding:18px}.hey{padding:20px}.tabs{background:#0b1020f7;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.rc:hover{transform:none}}
+</style>
+<style>
+/* ===== elevation pass (UI/UX Pro Max audit) ===== */
+:root{--e1:0 1px 0 #ffffff0a inset,0 1px 2px #0006;--e2:0 1px 0 #ffffff0d inset,0 12px 32px -16px #000d;--e3:0 24px 60px -20px #000e;--t-fast:120ms;--t-med:220ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1)}
+html{scroll-padding-top:80px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:var(--acc);color:#0b1020;font-weight:600;padding:10px 14px;border-radius:10px;text-decoration:none}.skip:focus{top:12px}
+button,a,[role=button],.rc,.node,.row,.phb{touch-action:manipulation;cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+/* elevation scale */
+.box,.dom,.kpi,.qcard,.banner{box-shadow:var(--e2)}
+.rc,.mod,.ph2,.nums div,.tk,.rprog{box-shadow:var(--e1)}
+.rc{transition:transform var(--t-med) var(--ease-out),border-color var(--t-fast),background-color var(--t-fast),box-shadow var(--t-med)}
+.rc:hover:not(.lock){box-shadow:var(--e2)}
+.rc:active:not(.lock),.node:active,.opt:active:not(:disabled){transform:scale(.98)}
+.cube{transition:transform var(--t-med) var(--ease-out),box-shadow var(--t-med)}.node:hover:not(.lock) .cube{transform:scale(1.06)}
+.node.cur .cube{animation:pulse 2.4s var(--ease-out) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px #a3ea2a26,0 8px 22px -6px #a3ea2a88}50%{box-shadow:0 0 0 11px #a3ea2a0d,0 8px 22px -6px #a3ea2a88}}
+/* primary hierarchy: one lime primary per view */
+.hey .bb{background:var(--chip);border:1px solid var(--line2);box-shadow:none}.hey .bb:hover{background:var(--card2);border-color:var(--mut)}
+.fab{background:var(--card2);color:var(--ink);border:1px solid #a3ea2a66;box-shadow:var(--e3)}.fab .ic{color:var(--acc)}.fab:hover{background:var(--chip);border-color:var(--acc)}
+/* entrance: subtle fade-up, staggered */
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.enter .box,.enter .dom,.enter .kpi,.enter .rc{animation:up 360ms var(--ease-out) both}
+.enter .dash>div>.box:nth-child(2),.enter .rcol>.box:nth-child(2),.enter .dom:nth-child(2),.enter .kpi:nth-child(2){animation-delay:40ms}
+.enter .dash>div>.box:nth-child(3),.enter .rcol>.box:nth-child(3),.enter .dom:nth-child(3),.enter .kpi:nth-child(3){animation-delay:80ms}
+.enter .dash>div>.box:nth-child(4),.enter .dom:nth-child(4),.enter .kpi:nth-child(4){animation-delay:120ms}
+.enter .dom:nth-child(5),.enter .kpi:nth-child(5){animation-delay:160ms}
+#room.in .rb,#exam.in .ex{animation:sheet 280ms var(--ease-out) both}
+/* scrim + toast */
+.scrim{position:fixed;inset:0;z-index:19;background:#05081299;animation:up 1ms both}
+@media(min-width:1100px){.scrim{background:#05081255}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:12px 16px;font-weight:600;font-size:14px;box-shadow:var(--e3);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform var(--t-med) var(--ease-out),opacity var(--t-med)}
+.toast.show{transform:translate(-50%,0);opacity:1}.toast .ic{color:var(--acc)}.toast.pts{border-color:#a3ea2a66}.toast.bad .ic{color:var(--bad)}
+@media(max-width:700px){.toast{bottom:calc(92px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}}
+/* loading */
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid #ffffff33;border-top-color:currentColor;display:inline-block;animation:rot .7s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ld{display:flex;align-items:center;gap:10px}
+.skel{display:grid;gap:10px;margin:18px 0 8px}.skel i{display:block;height:44px;border-radius:12px;background:linear-gradient(90deg,var(--card2) 0%,var(--chip) 50%,var(--card2) 100%) 0 0/200% 100%;animation:shim 1.3s linear infinite}.skel i:first-child{height:22px}
+@keyframes shim{to{background-position:-200% 0}}
+/* misc polish */
+.nlab{display:block;margin-top:20px;font-weight:600;font-size:15px;margin-bottom:6px}
+.opt{transition:border-color var(--t-fast),background-color var(--t-fast),transform var(--t-fast)}
+.opt.right::after{content:"  ✓";color:var(--ok);font-weight:700}.opt.wrong::after{content:"  ✗";color:var(--bad);font-weight:700}
+.pb i,.bar2 i,#modBar{transition:width 500ms var(--ease-out)}
+.dl .lv{flex:none}
+.bb,.b1,.r4,.dys button.on,.m.u{background:#3a5fe0}.bb:hover,.b1:hover{background:#4a6cf0}
+.r1{background:#c43c45}.r2{background:#e89a2c;color:#0b1020!important}
+@media (prefers-reduced-motion:reduce){.enter .box,.enter .dom,.enter .kpi,.enter .rc,#room.in .rb,#exam.in .ex,.node.cur .cube,.skel i,.spin{animation:none!important}.toast,.rc{transition:none}}
+</style>
+<style>
+#vAbout{display:none}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:32px;background:radial-gradient(600px 260px at 0% 0%,#1d3370 0,transparent 70%),var(--card)}
+.pava{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:2px solid var(--acc);box-shadow:0 0 0 6px #a3ea2a1a,var(--e2)}.pava svg{width:76px;height:76px}
+.prof h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05}
+.pbio{color:var(--ink2);margin:10px 0 0;font-size:16px;max-width:58ch}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.lk{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);color:var(--ink);text-decoration:none;transition:border-color var(--t-fast),background-color var(--t-fast),transform var(--t-med) var(--ease-out)}
+.lk:hover{border-color:var(--acc);background:var(--chip);transform:translateY(-1px)}
+.lk span{display:flex;flex-direction:column;line-height:1.2}.lk b{font-size:15px}.lk small{color:var(--mut);font-size:13px}
+.lk .brand{fill:currentColor;stroke:none;width:24px;height:24px}.lk>.ic:last-child{color:var(--mut);margin-left:6px}
+.abg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px}
+.now{display:grid;gap:10px;margin-top:14px}.now div{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.now span{color:var(--mut);font-size:14px}.now b{font-size:14px;font-weight:600;text-align:right}
+.skl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.skl span{padding:7px 12px;border-radius:999px;background:var(--pri2);color:#bcd0ff;border:1px solid #4d7cff40;font-size:13px;font-weight:600}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.feat div{display:grid;gap:4px;padding:16px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}.feat .ic{color:var(--acc);width:22px;height:22px;margin-bottom:6px}.feat b{font-size:15px}.feat span{color:var(--mut);font-size:13px}
+@media(max-width:600px){.prof{grid-template-columns:1fr;text-align:center;justify-items:center;padding:24px}.links{justify-content:center}.pava{width:96px;height:96px}}
+.enter .prof,.enter .abg .box{animation:up 360ms var(--ease-out) both}.enter .abg .box:nth-child(2){animation-delay:60ms}
+@media (prefers-reduced-motion:reduce){.enter .prof,.enter .abg .box{animation:none!important}}
+</style>
+<script>
+{
+const IC={sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+cloud:'<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.2 4.4 4.4 0 0 1 17.5 18z"/>',
+term:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M13 15h4"/>',
+id:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10H18M14.5 13.5H17"/>',
+tag:'<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l9 9a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/>',
+clip:'<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 3h6v3H9zM9 13.5l2 2 4-4"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14 9l2 2"/>',
+arch:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/>',
+db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+net:'<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.4 5.4M12 12l5.4 5.4"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4v4M9.5 16h5"/><circle cx="9" cy="12.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="12.5" r="1.1" fill="currentColor" stroke="none"/>',
+mon:'<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/>',
+box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.4-6.4"/>',
+spark:'<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
+grad:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.2M21.5 9.5V15"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+flame:'<path d="M12 3c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.4 1.3-4 2.5-5 .2 1.8 1 2.8 2 3 0-3-.5-5.5.5-8.5z"/>',
+star:'<path d="M12 3.8l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/>',
+door:'<path d="M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16M4 20.5h16"/><circle cx="14.5" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+medal:'<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.5L6 3h4l2 5 2-5h4l-2.5 7.5"/>',
+chat:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M6 9l6 6 6-6"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+coin:'<circle cx="12" cy="12" r="8.5"/><path d="M15 8.8a4 4 0 1 0 0 6.4M7.5 11h6M7.5 13.5h5"/>'};
+const ic=(n,z=20)=>'<svg class="ic" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" aria-hidden="true">'+(IC[n]||'')+'</svg>';
+const PI=['sliders','cloud','term','id','tag','clip','key','arch','db','net','bot','mon','box','radar','spark','search','grad'];
+{const m=document.querySelector('.ava svg');if(m){const c=m.outerHTML.replace(/avG/g,'abG');document.getElementById('pAva').innerHTML=c}}
+document.querySelectorAll('[data-ic]').forEach(e=>{e.outerHTML=ic(e.dataset.ic,+e.dataset.s||20)});
+// ---------- curriculum ----------
+// D(phase, kind, title, course, flags, goal, steps('|'), verify)
+const P=[
+ ["Setup","Get a safe, cheap lab environment"],
+ ["Azure fundamentals","AZ-900 concepts with your hands on the portal"],
+ ["Azure administration","AZ-104 core skills the security labs assume"],
+ ["Identity & access","SC-500 Section 5"],
+ ["Microsoft Purview","SC-500 Section 6"],
+ ["Governance & Defender for Cloud","SC-500 Section 7"],
+ ["Azure Key Vault","SC-500 Section 8"],
+ ["Storage security","SC-500 Section 9"],
+ ["Database security","SC-500 Section 10"],
+ ["Network security","SC-500 Section 11"],
+ ["AI agents & apps","SC-500 Section 12"],
+ ["Servers & VMs","SC-500 Section 13"],
+ ["App platform services","SC-500 Section 14"],
+ ["Microsoft Sentinel","SC-500 Section 15"],
+ ["Security Copilot","SC-500 Section 16"],
+ ["SOC extras: KQL & Defender XDR","Gaps the course doesn't lab"],
+ ["Exam ready","Review and practice tests"]
+];
+const DAYS=[];
+const est=d=>{let m=(d.k==='lab'?15:20)+d.s.length*(d.k==='lab'?9:7)+(d.f.includes('€')?15:0);if(/VPN|AKS|Firewall in hub|Load Balancer|Application Gateway/.test(d.t))m+=20;return Math.round(m/5)*5};
+const fmtT=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const diff=d=>{if(d.p<=2)return d.k==='lab'&&d.f.includes('€')?'Medium':'Easy';if([9,13,15].includes(d.p)||d.f.includes('€'))return d.k==='learn'?'Medium':'Hard';return d.k==='learn'?'Easy':'Medium'};
+const pts=d=>d.s.length*10+({Easy:20,Medium:40,Hard:60})[diff(d)];
+const D=(p,k,t,c,f,g,s,v)=>DAYS.push({p,k,t,c,f,g,s:s.split('|'),v});
+// Phase 0
+D(0,'lab','Create your own tenant','', '','Get Global Admin rights so identity and Purview labs work.','Sign in to portal.azure.com with your Azure for Students account|Open Microsoft Entra ID → Manage tenants → Create → Microsoft Entra ID|Name it (e.g. alilab) and pick your country or region|Switch into the new tenant and confirm you are Global Administrator under Roles and administrators|Optional: link the student subscription via Subscriptions → Change directory (read the warning first, RBAC assignments reset)','You can open Roles and administrators in the new tenant and see yourself as Global Administrator.');
+D(0,'lab','Budget alerts and cost habits','','','Protect your 100 $ credit from forgotten resources.','Open Cost Management + Billing → Budgets → Add|Scope: your subscription, monthly amount 80|Add alert conditions at 25%, 60% and 90% to your email|Open Cost analysis and group by Resource group|Write a rule in your notes: one resource group per lab, delete the group when done','A budget with three alert thresholds exists.');
+D(0,'lab','Cloud Shell and the course repo','Lecture 3','','Get the command line ready and fetch the lab files.','Open Cloud Shell (>_ icon), choose Bash, create the storage it asks for|Run az account show and check the subscription name|Run git clone on the course GitHub repo from lecture 3|Run az group create -n rg-test -l westeurope then az group delete -n rg-test --yes','az account show prints your subscription and the repo folder exists in Cloud Shell.');
+// Phase 1 fundamentals
+D(1,'learn','Cloud concepts','','','Understand IaaS, PaaS, SaaS, shared responsibility and CapEx vs OpEx.','Read the Microsoft Learn module "Describe cloud computing"|Draw the shared responsibility table for on-prem, IaaS, PaaS, SaaS in your notes|Ask the tutor to quiz you with 5 questions','You can say who patches the OS in IaaS vs PaaS.');
+D(1,'lab','Regions, zones and resource groups','','','See how Azure organises resources.','In the portal open Resource groups → Create, name rg-day5, region West Europe|Add tags env=lab and owner=ali|Create a resource lock (Delete) on the group and try deleting it|Remove the lock and delete the group','The delete failed while the lock existed.');
+D(1,'lab','Management groups and subscriptions','','','Understand the scope hierarchy used by Policy and RBAC.','Open Management groups and look at the root group|Create a management group mg-lab and move your subscription under it (if allowed)|Write the hierarchy: management group → subscription → resource group → resource','You can explain where an RBAC role assigned at subscription scope applies.');
+D(1,'lab','Your first VM','','','Deploy and connect to a Linux VM safely.','Create rg-vm, then a VM Ubuntu, size B1s, SSH key auth|Allow inbound SSH only from My IP|Connect with ssh from Cloud Shell|Stop (deallocate) the VM and see the cost go to storage only|Delete rg-vm','You logged in over SSH and then deleted the group.');
+D(1,'lab','Storage basics','','','Create a storage account and upload a blob.','Create a Standard LRS StorageV2 account|Create a private container and upload a text file|Try opening the blob URL in a browser and note the error|Look at Redundancy options LRS, ZRS, GRS in the account','The anonymous URL returned an error because the container is private.');
+D(1,'lab','Networking basics','','','Know VNets, subnets and NSGs before the security section.','Create a VNet 10.0.0.0/16 with subnet 10.0.1.0/24|Create an NSG and look at the default rules (65000+)|Associate the NSG to the subnet|Delete the resources','You can name the three default inbound rules.');
+D(1,'learn','Identity basics with Entra ID','','','Know users, groups, authentication vs authorisation, MFA and SSO.','Read "Describe Azure identity, access, and security"|In your tenant browse Users, Groups, Enterprise applications|Ask the tutor: difference between Entra roles and Azure RBAC roles','You can explain Entra roles vs Azure roles in one sentence each.');
+D(1,'learn','Pricing, SLAs and the calculator','','','Estimate costs before deploying.','Open the Azure Pricing Calculator|Estimate one Azure Firewall Standard for 730 h and one for 3 h|Compare composite SLA of two services in series','You know roughly what a firewall lab costs per hour.');
+D(1,'learn','Fundamentals checkpoint','','','Close gaps before moving on.','Ask the tutor for a 10-question AZ-900 style quiz|Review any wrong answers on Microsoft Learn|Write your 5 weakest topics in notes','You scored 8/10 or better.');
+// Phase 2 admin
+D(2,'lab','Azure CLI and PowerShell','','','Do the same task three ways.','Create a resource group in the portal|Create one with az group create|Create one with New-AzResourceGroup in PowerShell Cloud Shell|List all three with az group list -o table, then delete them','You have used both CLI and PowerShell.');
+D(2,'lab','Infrastructure as code with Bicep','','','Deploy repeatable labs.','In Cloud Shell write main.bicep with a storage account resource|Run az deployment group create -g rg-bicep -f main.bicep|Change the SKU and redeploy (incremental mode)|Delete rg-bicep','The deployment appears under the group\'s Deployments blade.');
+D(2,'lab','Entra users and groups at scale','','','Manage identities like an admin.','Create 3 users and a security group|Create a dynamic group with rule user.department -eq "Security" (needs P1/P2 trial)|Invite a guest user with your personal email|Look at the guest\'s UserType','The dynamic group contains only users with department Security.');
+D(2,'lab','Azure RBAC basics','','','Assign least-privilege access.','On a resource group, Access control (IAM) → Add role assignment → Reader for a test user|Sign in as the user in a private window and try to create a resource|Use Check access to view effective permissions','The Reader user could not create anything.');
+D(2,'lab','Load Balancer','','€','Distribute traffic between VMs.','Create 2 small VMs in an availability set with a simple web page|Create a Standard Load Balancer with backend pool, health probe and rule on port 80|Browse the public IP and refresh to see both servers|Delete the resource group','Both backend VMs answered through the load balancer IP.');
+D(2,'lab','Application Gateway with WAF','','€','Protect web apps at layer 7.','Create an Application Gateway WAF_v2 in its own subnet (cost: delete after)|Point it to an App Service or VM backend|Enable WAF in Prevention mode with OWASP rules|Send a test request with ?id=1\' OR 1=1 and check it is blocked|Delete the group','The SQL-injection style request returned 403.');
+D(2,'lab','Azure Monitor and diagnostic settings','','','Understand where logs come from (needed for Sentinel).','Create a Log Analytics workspace|On a storage account add a diagnostic setting sending logs to it|Generate traffic, wait ~10 min|Run StorageBlobLogs | take 10 in the workspace','The query returned blob log rows.');
+D(2,'lab','Alerts and action groups','','','Get notified when something happens.','Create an action group that emails you|Create an Activity log alert for "Delete resource group"|Delete a test group and wait for the email','You received the alert email.');
+D(2,'lab','Backup a VM','','','Protect and restore workloads.','Create a small VM and a Recovery Services vault|Enable backup with the default policy and run Backup now|Restore a single file with File Recovery|Stop backup, delete data, delete the group','You saw a recovery point in the vault.');
+D(2,'lab','Azure Policy basics','','','Enforce rules before you meet them in SC-500.','Assign the built-in policy Allowed locations = West Europe to a resource group|Try creating a resource in East US and read the error|Check Compliance after a few minutes|Remove the assignment','The East US deployment was denied by policy.');
+D(2,'learn','Administration checkpoint','','','Make sure the base is solid.','Ask the tutor for a 10-question AZ-104 style quiz|Re-do the lab you felt weakest in|Write down three CLI commands you want to remember','8/10 or better.');
+// Phase 3 identity
+D(3,'learn','Security foundations','Lectures 4–12','','Zero Trust, defence in depth, CIA triad and Azure AI basics.','Watch Sections 3 and 4|Write the three Zero Trust principles in notes|Ask the tutor how Zero Trust maps to Entra features','You can name the 3 Zero Trust principles.');
+D(3,'lab','Create a user in Entra ID','Lab 13','','Create and manage a cloud-only user.','Entra admin center → Users → New user → Create new user|Set UPN, display name, auto-generated password, usage location set to your country|Set job title and department under Properties|Sign in as the user in a private window and change the password','The new user signed in and was forced to change the password.');
+D(3,'lab','Assign an Entra RBAC role','Lab 14','','Give admin rights with least privilege.','Open Roles and administrators → User Administrator|Add assignment → your test user|Sign in as the user and confirm they can reset a normal user\'s password but not a Global Admin\'s','The test user can manage users but not admins.');
+D(3,'lab','Configure authentication methods','Lab 15','L','Turn on modern MFA methods.','Protection → Authentication methods → Policies|Enable Microsoft Authenticator and FIDO2 for a group|Disable SMS for that group|Register Authenticator for your test user at aka.ms/mysecurityinfo','The test user has Authenticator registered.');
+D(3,'lab','Conditional Access policy','Lab 17','L','Require MFA based on conditions.','Start the Entra ID P2 trial if not active|Protection → Conditional Access → New policy|Users: test group (exclude yourself!), Resources: All cloud apps|Grant: Require MFA, set to Report-only first|Use What If, then switch to On and test sign-in','The test user is prompted for MFA; you are not locked out.');
+D(3,'lab','Azure RBAC policy','Lab 19','','Scope resource access correctly.','Create rg-rbac|Assign Contributor on rg-rbac to the test user|Assign Reader on the subscription|Test: user can create in rg-rbac only|Review the IAM role assignments list','The user created a resource only in rg-rbac.');
+D(3,'lab','PIM for Entra roles','Lab 20','L','Make admin access just-in-time.','Identity governance → Privileged Identity Management → Microsoft Entra roles|Make test user Eligible for User Administrator, 2 h max, require justification|Sign in as user → My roles → Activate|Check the PIM audit history','The role shows Active only after activation.');
+D(3,'lab','PIM for Azure resources','Lab 21','L','Just-in-time on subscriptions and groups.','PIM → Azure resources → select rg-rbac|Add eligible assignment Contributor for the test user|Require approval and set yourself as approver|Activate as user, approve as yourself','Activation needed your approval.');
+D(3,'lab','App registrations','Lab 23','','Understand apps, service principals, secrets and consent.','App registrations → New registration (single tenant)|Add a client secret and note expiry|Add API permission Microsoft Graph User.Read.All (application) and grant admin consent|Find the matching Enterprise application (service principal)|Delete the secret','You can explain app object vs service principal.');
+D(3,'learn','Identity checkpoint','','','Exam-style review.','Ask the tutor for 8 scenario questions on CA, PIM and RBAC|Clean up test assignments|Note which licence each feature needs','You know which features need P1 vs P2.');
+// Phase 4 Purview
+D(4,'lab','Information protection labels','Lab 26','L','Classify and protect data.','Start an M365 E5 trial in your tenant|Open purview.microsoft.com → Information Protection → Labels|Create Confidential with encryption and a header marking|Publish with a label policy to your user|Wait, then apply the label in Word online','A document shows the Confidential label and header.');
+D(4,'lab','Auto-labelling policy','Lab 28','L','Label sensitive content automatically.','Information Protection → Auto-labeling → Create|Choose a sensitive info type (e.g. credit card number)|Locations: SharePoint/OneDrive, start in simulation|Review simulation results','Simulation lists matching items.');
+D(4,'lab','Data Loss Prevention policy','Lab 30','L','Stop sensitive data leaving.','Data loss prevention → Policies → Create (custom)|Locations Exchange and OneDrive|Rule: credit card numbers, external sharing → block with policy tip|Test by emailing yourself a sample number externally','You saw a DLP policy tip or block.');
+D(4,'lab','Communication compliance','Lab 32','L','Detect risky messages.','Give yourself the Communication Compliance roles|Create a policy from the "Detect inappropriate text" template|Scope to a test user and review the alerts queue','The policy is active and shows in the dashboard.');
+D(4,'lab','DSPM for AI','Lab 33','L','See AI data risks in Purview.','Open DSPM for AI in Purview|Run the recommended one-click policies|Review the reports for Copilot and third-party AI activity','You can name two recommendations DSPM for AI gave.');
+D(4,'learn','Purview checkpoint','','','Keep the concepts straight.','Ask the tutor: labels vs DLP vs retention|Turn off simulations you no longer need','You can explain when to use auto-labelling vs DLP.');
+// Phase 5 governance
+D(5,'lab','Pre-built Azure Policy','Lab 34','','Enforce compliance at scale.','Policy → Definitions → search "Storage accounts should restrict network access"|Assign to a subscription with Audit effect|Create a non-compliant storage account|Trigger a scan: az policy state trigger-scan','The storage account shows as non-compliant.');
+D(5,'lab','Enable Defender for Cloud','Lab 36','€','Turn on CSPM and workload protection.','Microsoft Defender for Cloud → Environment settings → your subscription|Enable Defender CSPM and Defender for Servers (30-day trial)|Look at Secure score and Recommendations|Open the regulatory compliance dashboard (MCSB)','You can see your secure score and top recommendations.');
+D(5,'lab','Alerts and incidents in Defender for Cloud','Lab 37','','Investigate security alerts.','Security alerts → Sample alerts → create for VMs and Storage|Open an alert, read MITRE tactics and take action options|Change status to Resolved|Note where alerts flow to Defender XDR','Sample alerts appeared and you resolved one.');
+D(5,'learn','Governance checkpoint','','','Review policy effects and secure score.','Ask the tutor to explain Audit, Deny, DeployIfNotExists, Modify|Turn off paid Defender plans you won\'t use soon','You know which Defender plans are still on.');
+// Phase 6 Key Vault
+D(6,'lab','Deploy Key Vault and a secret','Lab 39','','Store secrets securely.','Create a Key Vault with RBAC permission model|Assign yourself Key Vault Secrets Officer|Create secret DbPassword|Read it with az keyvault secret show','The CLI printed the secret value.');
+D(6,'lab','Secret versioning and rotation','Lab 40','','Rotate without breaking apps.','Add a new version of DbPassword|Compare versions and set an expiry date|Reference the secret without version in a URI and note why|Configure a rotation notification via Event Grid (read only)','Two versions exist and you know which one apps get.');
+D(6,'lab','Cryptographic keys','Lab 42','','Create RSA keys in Key Vault.','Keys → Generate → RSA 2048|Look at allowed operations|Set a rotation policy (e.g. 90 days)','The key has a rotation policy.');
+D(6,'lab','Encrypt and decrypt messages','Lab 43','','Use keys without exporting them.','Assign Key Vault Crypto User|Run az keyvault key encrypt --algorithm RSA-OAEP-256 on a base64 value|Decrypt the result and compare','Decryption returned the original text.');
+D(6,'lab','Certificates','Lab 45','','Manage TLS certificates.','Certificates → Generate a self-signed cert|Set lifetime action to auto-renew at 80%|Download the .cer and inspect it','The cert has an auto-renew lifetime action.');
+D(6,'lab','Defender for Key Vault & secret scanning','Lecture 46','','Detect secret exposure.','Watch lecture 46|Enable Defender for Key Vault (trial)|Enable soft-delete and purge protection checks|Delete the vault group when done','Purge protection is on (and you know it can\'t be undone).');
+// Phase 7 storage
+D(7,'learn','Storage auth models','Lectures 47–48','','Shared Key, SAS, Entra ID, anonymous.','Watch lectures 47–48|Make a table: auth method → who holds the secret → can it be revoked|Ask the tutor to check your table','Your table is correct.');
+D(7,'lab','Deploy a storage account','Lab 49','','Secure defaults from the start.','Create StorageV2 with secure transfer required, TLS 1.2 minimum|Disable blob anonymous access|Create container data and upload a file','Anonymous access is disabled at account level.');
+D(7,'lab','Access with Shared Key','Lab 50','','See why account keys are powerful.','Copy key1 from Access keys|Run az storage blob list --account-key …|Rotate key1 and run again|Consider disabling Shared Key authorisation','The old key stopped working after rotation.');
+D(7,'lab','Shared Access Signature','Lab 51','','Grant limited, time-bound access.','Generate a blob SAS with read only, 1 h expiry, HTTPS only|Open the URL in a browser|Try a write with the same SAS and see it fail','Read worked, write failed.');
+D(7,'lab','User delegation SAS','Lab 52','','SAS signed by Entra ID instead of the key.','Assign Storage Blob Data Contributor to yourself|Run az storage blob generate-sas --as-user --auth-mode login|Test the URL','The user-delegation SAS works.');
+D(7,'lab','Stored access policy','Lab 53','','Revoke SAS tokens centrally.','On the container create a policy readpol (read, 1 day)|Generate a SAS linked to readpol|Delete the policy and test the SAS again','The SAS stopped working after the policy was deleted.');
+D(7,'lab','Access with managed identity','Lab 54','','No secrets at all.','Create a small VM with system-assigned identity|Grant it Storage Blob Data Reader|On the VM: az login --identity and list blobs|Delete the VM afterwards','The VM read blobs without any key.');
+D(7,'lab','Defender for Storage','Lecture 55','','Malware scanning and anomaly alerts.','Watch lecture 55|Enable Defender for Storage on the account (trial)|Upload the EICAR test file and watch for the alert|Delete the group','A malware scanning alert appeared for EICAR.');
+// Phase 8 DB
+D(8,'lab','Deploy Azure SQL','Lab 57','€','Create a server and database.','Create Azure SQL Database, Basic tier or serverless with auto-pause|Use Entra-only authentication with yourself as admin|Firewall: add your client IP','The database is online and only reachable from your IP.');
+D(8,'lab','Connect with SSMS','Lab 58','','Query with Entra auth.','Install SSMS or use Azure Data Studio/Query editor|Connect with Microsoft Entra MFA|Create a table and insert sample rows','You queried your table.');
+D(8,'lab','SQL auditing','Lab 61','','Record who did what.','Server → Auditing → On, send to Log Analytics|Run a few queries|Query SQLSecurityAuditEvents in Log Analytics','Audit events are visible in the workspace.');
+D(8,'lab','Dynamic data masking','Lab 63','','Hide sensitive columns from low-privilege users.','Add masking rule on an email column (email function)|Create a contained user without UNMASK|Query as that user and compare','The low-privilege user sees masked emails.');
+D(8,'lab','Row-level security','Lab 64','','Filter rows by user.','Create a predicate function using USER_NAME()|Create a security policy with FILTER PREDICATE|Query as two users','Each user sees only their rows.');
+D(8,'learn','Database checkpoint','','','Know TDE, Always Encrypted, masking, RLS differences.','Ask the tutor for a comparison quiz|Delete the SQL resource group','You can say what protects data at rest, in use and in results.');
+// Phase 9 network
+D(9,'lab','VNet and subnets','Lab 67','','Build the network base.','Create vnet-hub 10.0.0.0/16 with subnets app and data|Deploy one small VM into each subnet with no public IP','Two VMs in two subnets exist.');
+D(9,'lab','Network Security Groups','Lab 69','','Filter traffic with NSGs.','Create an NSG for the data subnet|Deny inbound from app subnet except port 1433|Check effective security rules on the VM NIC','Effective rules show your deny and allow.');
+D(9,'lab','Application Security Groups','Lab 70','','Rules by role instead of IP.','Create ASGs asg-web and asg-db|Attach NICs to them|Rewrite the NSG rule as asg-web → asg-db port 1433','The rule uses ASGs, no IP ranges.');
+D(9,'lab','Azure Virtual Network Manager','Lab 71','','Enforce admin rules across VNets.','Create a Network Manager scoped to your subscription|Create a network group containing your VNets|Add a security admin rule that denies RDP 3389|Deploy the configuration','The admin rule appears in effective rules and overrides NSGs.');
+D(9,'lab','Network Watcher diagnostics','Lab 72','','Troubleshoot flows.','Use IP flow verify from app VM to data VM on 1433 and 22|Use NSG diagnostics|Read which rule allowed or denied','You know exactly which rule decided each flow.');
+D(9,'lab','NAT Gateway','Lab 74','€','Controlled outbound internet.','Create a NAT Gateway with a public IP|Attach to the app subnet|On a VM run curl ifconfig.me and compare to the NAT IP','The outbound IP equals the NAT Gateway IP.');
+D(9,'lab','VNet peering','Labs 75–76','','Connect VNets and inspect them.','Create vnet-spoke 10.1.0.0/16 with a VM|Peer hub ↔ spoke|Ping/SSH between VMs|Use Network Watcher topology to inspect','VMs in hub and spoke can reach each other.');
+D(9,'lab','Service endpoint','Lab 78','','Lock storage to a subnet.','Enable Microsoft.Storage service endpoint on app subnet|In storage Networking allow only that subnet|Test access from the VM and from Cloud Shell','Only the VM can reach the storage account.');
+D(9,'lab','Private endpoint','Lab 79','','Give PaaS a private IP.','Create a private endpoint for the storage blob service in data subnet|Accept the Private DNS zone integration|From a VM run nslookup <account>.blob.core.windows.net','DNS resolves to a 10.x private IP.');
+D(9,'lab','Private DNS for another VNet','Lab 80','','Resolve private endpoints across VNets.','Link privatelink.blob.core.windows.net zone to vnet-spoke|Run nslookup from the spoke VM','Spoke VM also resolves the private IP.');
+D(9,'lab','Azure Firewall in hub-spoke','Lab 82','€','Central inspection point. Do this room and the next three (DNAT, UDR, SNAT) in one sitting: the firewall bills per hour.','Create AzureFirewallSubnet (/26) in the hub|Deploy Azure Firewall Standard with a firewall policy|Note the private and public IP','Firewall is running (it costs per hour, keep going).');
+D(9,'lab','Firewall DNAT rule','Lab 83','€','Publish a service through the firewall.','Add a DNAT rule: firewall public IP:4000 → spoke VM:22|SSH to firewall IP port 4000','You reached the spoke VM via the firewall.');
+D(9,'lab','UDR and network rules','Labs 84–85','€','Force traffic through the firewall.','Create a route table: 0.0.0.0/0 → firewall private IP (virtual appliance)|Associate to spoke subnet|Add a network rule collection allowing DNS 53 to 8.8.8.8|Verify with nslookup and test a blocked port','Allowed traffic works, other traffic is dropped.');
+D(9,'lab','SNAT and application rules','Labs 86–87','€','Control outbound by FQDN.','Add an application rule allowing *.microsoft.com on HTTPS|curl https://www.microsoft.com (works) and https://example.com (blocked)|Review Source NAT settings in the policy','Only allowed FQDNs work.');
+D(9,'lab','P2S VPN with Entra ID','Lab 90','€','Remote access with Entra auth.','Create GatewaySubnet and a VPN Gateway (takes ~30 min)|Configure point-to-site with OpenVPN and Entra ID authentication|Connect with Azure VPN Client','The VPN client connects and you reach a private IP.');
+D(9,'lab','Clean up','Lab 91','','Stop the network costs.','Delete firewall, VPN gateway, NAT gateway and their resource groups|Check Cost analysis the next day','No network resource groups remain.');
+D(9,'learn','Network checkpoint','','','The most tested area: lock it in.','Ask the tutor for 10 scenario questions (NSG vs Firewall vs private endpoint)|Draw your hub-spoke design from memory','9/10 or better.');
+// Phase 10 agents
+D(10,'lab','Entra Agent ID','Lab 95','L','Identities for AI agents.','Watch lecture 95|Open Entra → Agent ID (preview) and browse agent identities|Compare with service principals in your notes','You can explain how agent identities differ from app registrations.');
+D(10,'lab','Copilot Studio agent with Agent ID','Lab 96','L','Build and identify an agent.','Start a Copilot Studio trial if available|Create a simple agent and publish|Find its identity in Entra','The agent has an identity in Entra (or you watched the demo if no licence).');
+D(10,'lab','Conditional Access for agents','Lab 97','L','Govern agent access.','Create a CA policy targeting agent identities (report-only)|Review sign-in logs for agent sign-ins','The policy shows in report-only results.');
+D(10,'lab','Agent 365','Labs 99–101','L','Govern agents at org scale.','Watch lectures 99–101 (licences are likely not available to you)|Note the policy templates shown|Ask the tutor what each template protects','You can name two Agent 365 policy templates.');
+D(10,'lab','Global Secure Access baseline for AI','Lab 103','L','Network-level controls for AI traffic.','Watch lecture 103|If you have a trial, enable the Internet Access traffic profile|Write the baseline steps in notes','You can describe what GSA adds over Conditional Access.');
+D(10,'lab','Integrate agents with Defender','Lab 104','L','Detect threats against agents.','Watch lecture 104|In Defender for Cloud enable AI threat protection (trial)|Review the AI security posture recommendations','AI workloads appear in Defender for Cloud.');
+D(10,'lab','Deploy a Microsoft Foundry resource','Labs 105–106','€','Create an AI project securely.','Create a Foundry resource and project in West Europe|Deploy a small model (e.g. gpt-4o-mini) with low quota|Test in the playground|Watch the M365 agent publishing demo','You chatted with your deployed model.');
+D(10,'lab','AI Gateway and rate limiting','Labs 107–108','€','Throttle and protect model endpoints.','Create the AI Gateway (API Management based)|Add a token rate-limit policy|Call the endpoint repeatedly until you get 429','Calls beyond the limit returned 429.');
+D(10,'lab','Evaluation, monitoring and guardrails','Labs 110–111','€','Keep agents safe in production.','Run an evaluation in Foundry on a few test prompts|Create a content filter / guardrail with jailbreak and prompt shield on|Test a jailbreak prompt|Delete the Foundry resource group','The guardrail blocked the jailbreak prompt.');
+// Phase 11 VMs
+D(11,'lab','Customer-managed key encryption','Lab 113','','Encrypt VM disks with your own key.','Create a Key Vault key and a Disk Encryption Set|Create a VM using the DES for OS and data disks|Check disk Encryption blade','Disks show customer-managed key encryption.');
+D(11,'lab','Azure Bastion','Lab 115','€','No public IPs on VMs.','Create AzureBastionSubnet (/26) and Bastion Basic|Connect to a VM without public IP from the portal|Delete Bastion right after','You connected without a public IP.');
+D(11,'lab','Just-in-time VM access','Lab 116','','Open management ports only on demand.','Needs Defender for Servers P2 (trial)|Enable JIT on a VM for port 22, 1 h max|Request access for My IP and connect|Check the NSG rule appears and then expires','A temporary NSG allow rule was created.');
+D(11,'lab','Recovery Services vault security','Lab 118','','Protect backups from attackers.','Check soft delete and immutability settings on the vault|Enable cross-region restore (read options only)|Try deleting a backed-up item and observe soft delete','The deleted item went to soft-deleted state.');
+D(11,'lab','Multi-user authorization','Lab 120','','Require a second person for critical backup ops.','Create a Resource Guard in another resource group|Link it to the vault|Try disabling soft delete and see the MUA block','The change was blocked without Resource Guard access.');
+// Phase 12 app platform
+D(12,'lab','Azure Container Registry','Labs 123–124','','Store images securely.','Create ACR Basic, disable admin user|az acr build to push a sample image|Lock the image with az acr repository update --write-enabled false|Try deleting it','The locked image could not be deleted.');
+D(12,'lab','Secure a Web App with Key Vault','Labs 125–126','','No secrets in app settings.','Create an App Service (F1/B1)|Enable system-assigned identity, grant Key Vault Secrets User|Add app setting @Microsoft.KeyVault(SecretUri=…)|Check the reference shows a green tick','The Key Vault reference resolved.');
+D(12,'lab','Secure AKS','Lab 129','€','Harden Kubernetes.','Create a 1-node AKS with Entra integration and Azure RBAC|Enable Defender for Containers (trial)|Review the security recommendations|Delete the cluster','You saw AKS recommendations, then deleted it.');
+D(12,'lab','Container Apps with Key Vault secrets','Labs 131–132','','Serverless containers, secure config.','Deploy a Container App from a sample image|Add a secret referencing Key Vault via managed identity|Map it to an environment variable and restart','The revision runs with the secret.');
+D(12,'lab','Function App security','Labs 134–135','','Lock down serverless code.','Create a Function App (consumption)|Set HTTPS only, TLS 1.2, disable FTP|Enable Entra authentication (Easy Auth)|Test the function with and without login','Unauthenticated calls are rejected.');
+// Phase 13 Sentinel
+D(13,'lab','Install Microsoft Sentinel','Lab 138','','Turn a workspace into a SIEM.','Create a Log Analytics workspace (pay-as-you-go, set daily cap 0.5 GB)|Add Microsoft Sentinel (31-day free trial)|Onboard to the Defender portal if prompted','Sentinel opens on your workspace.');
+D(13,'lab','Content Hub and connectors','Lab 139','','Bring data in.','Content hub → install Microsoft Entra ID and Azure Activity solutions|Connect Entra sign-in and audit logs|Wait and run SigninLogs | take 10','Sign-in logs are arriving.');
+D(13,'lab','Scheduled KQL rule','Lab 141','','Detect something and raise an incident.','Write a query for failed sign-ins > 5 per user in 10 min|Create a scheduled analytics rule with entity mapping|Fail your test user\'s login 6 times|Wait for the incident','An incident was created by your rule.');
+D(13,'lab','Playbooks and automation rules','Lab 142','','Respond automatically.','Create a Logic App playbook triggered by Sentinel incident|Action: send email or post a comment on the incident|Create an automation rule to run it for your analytic rule|Retrigger the incident','The playbook ran and you got the email.');
+D(13,'lab','Syslog via DCR','Labs 144–145','','Collect Linux logs with AMA.','Create a small Linux VM|Create a Data Collection Rule for Syslog (auth, warning+)|Run logger -p auth.warning "test sentinel"|Query Syslog in Sentinel','Your test message is in the Syslog table.');
+D(13,'lab','CEF connector','Lab 146','','Ingest firewall/appliance logs.','Install the Common Event Format via AMA solution|Create the CEF DCR on the Linux forwarder|Send a sample CEF line with logger|Query CommonSecurityLog','A CEF event appears.');
+D(13,'lab','Windows Security Events','Lab 147','€','Collect Windows events.','Create a small Windows VM|Connect Windows Security Events via AMA with Common set|Fail an RDP login|Query SecurityEvent | where EventID == 4625','Event 4625 appears. Delete the VMs afterwards.');
+D(13,'learn','Sentinel checkpoint','','','Make detection engineering stick.','Write three KQL queries from memory|Ask the tutor to review them|Remove Sentinel or keep a daily cap','The tutor confirms your queries work.');
+// Phase 14 Copilot
+D(14,'learn','Security Copilot setup','Labs 150–151','L','Understand SCUs and plugins. Watching is fine: SCUs bill hourly.','Watch lectures 150–151|Note what an SCU is and how capacity is billed|If you provision, plan to delete within the same hour','You can explain SCU billing.');
+D(14,'learn','Investigate with promptbooks','Labs 152–153','L','AI-assisted incident triage.','Watch lectures 152–153|Ask the tutor to act like Security Copilot and summarise one of your Sentinel incidents|If you provisioned SCUs, delete them now','No SCUs are running.');
+// Phase 15 extras
+D(15,'lab','KQL fundamentals','','','Fluent querying for SOC work.','Open the free Log Analytics demo workspace (aka.ms/LADemo)|Practise where, summarize, project, extend, bin, render|Ask the tutor for 5 increasing-difficulty KQL challenges','You solved the 5 challenges.');
+D(15,'lab','KQL joins and threat hunting','','','Correlate data like a hunter.','Learn join, union, let, make_series|Hunt: sign-ins from new countries per user|Save it as a Sentinel hunting query','Your hunting query returns results.');
+D(15,'lab','Defender XDR portal','','L','The unified SOC console.','With the M365 E5 trial open security.microsoft.com|Explore Incidents, Advanced hunting, Action center|Run DeviceProcessEvents | take 10 (if a device is onboarded)','You can navigate an incident in Defender XDR.');
+D(15,'lab','Onboard a device to Defender for Endpoint','','L','Get real endpoint telemetry.','Settings → Endpoints → Onboarding → local script|Run it on a test Windows VM|Run the detection test command from the docs|See the alert in XDR','The test alert appeared.');
+D(15,'learn','Defender for Identity & Cloud Apps','','L','Know the rest of the XDR family.','Read the overview modules on Microsoft Learn|Ask the tutor how each feeds incidents|Turn off trials you no longer need','You can name what each Defender product protects.');
+// Phase 16 exam
+D(16,'learn','Review weak areas','','','Target your notes.','Open Progress → Notes and reread them|Ask the tutor to quiz you on your weakest phase|Re-do one lab from memory','You re-did one lab without instructions.');
+D(16,'learn','Practice test 1','Section 17','','Exam conditions.','Take practice test 1 with a timer|List every wrong topic|Ask the tutor to explain each','Score noted.');
+D(16,'learn','Practice test 2','Section 17','','Confirm you are ready.','Take practice test 2|Compare with test 1|Review the official SC-500 study guide skills list','Scores above ~80%.');
+D(16,'learn','Book the exam','','','Finish line.','Check the official Microsoft exam page and student discount|Schedule the exam|Delete every remaining lab resource group','You booked a date. Congratulations.');
+// ---------- state ----------
+const KEY='azpath.v1';const blank=()=>({fc:{},extra:[],mocks:[],flag:{},done:{},steps:{},notes:{},dates:[],exams:{},wrong:[]});let S=blank();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const isExamAfter=i=>(i+1)%5===0||i===DAYS.length-1;
+const examStart=i=>i-(i%5);
+let db=null,docRef=null,saveT=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>{if(docRef)docRef.set({s:JSON.stringify(S),at:Date.now()}).catch(()=>{})},800)};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>esc(x).replace(/`([^`]+)`/g,'<code>$1</code>');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let toastT=null;const toast=(m,kind)=>{const t=$('toast');t.innerHTML=ic(kind==='bad'?'x':kind==='pts'?'star':'check',18)+'<span></span>';t.querySelector('span').textContent=m;t.className='toast show '+(kind||'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',3200)};
+const mark=()=>{const t=today();if(!S.dates.includes(t))S.dates.push(t)};
+const firstOpen=()=>DAYS.findIndex((d,i)=>!S.done[i]);
+const examPassed=i=>S.exams[i]&&S.exams[i].passed;
+const unlocked=i=>i===0||S.done[i]||(S.done[i-1]&&(!isExamAfter(i-1)||examPassed(i-1)));
+const pendingExam=()=>{for(let i=0;i<DAYS.length;i++){if(isExamAfter(i)&&S.done[i]&&!examPassed(i))return i;if(!S.done[i])return -1}return -1};
+const streak=()=>{const set=new Set(S.dates);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n};
+// ---------- render path ----------
+const $=id=>document.getElementById(id);
+let openPh=null;
+
+const RANKS=['Cadet','Operator','Analyst','Defender','Engineer','Architect','Guardian'];
+function render(){
+ const done=Object.keys(S.done).length,cur=firstOpen(),pe=pendingExam();
+ const exN=Object.values(S.exams).filter(x=>x.passed).length;
+ const xp=DAYS.reduce((t,d,i)=>t+(S.done[i]?pts(d):(S.steps[i]||[]).filter(Boolean).length*10),0)+exN*50+(S.rv||0)*2;
+ const lv=Math.floor(xp/400)+1,lp=Math.round(xp%400/4);
+ $('xp').textContent=xp;$('streak').textContent=streak();$('sStreak').textContent=streak();$('sXp').textContent=xp;$('sRooms').textContent=done;$('sEx').textContent=exN;
+ $('lvN').textContent=lv;$('lvB').style.width=lp+'%';$('pct').textContent=(xp%400)+'/400';$('rank').textContent=RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/3))];
+ const due=typeof allCards==='function'?allCards().filter(isDue).length:0;
+ $('revTxt').textContent=due+' flashcards due'+(S.wrong.length?' · '+S.wrong.length+' mistakes to fix':'');
+ $('journey').textContent=done+' of '+DAYS.length+' rooms completed';
+ {const set=new Set(S.dates),d=new Date(),t=today();d.setDate(d.getDate()-((d.getDay()+6)%7));let h='';for(let k=0;k<7;k++){const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');h+=`<span class="${set.has(key)?'on':''} ${key===t?'t':''}" title="${key}">${set.has(key)?ic('check',14):'MTWTFSS'[k]}</span>`;d.setDate(d.getDate()+1)}$('wk').innerHTML=h}
+ {const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';$('heyH').textContent=g+', Ali!';
+  $('heyTxt').textContent=pe>=0?'Your checkpoint exam is waiting. Pass it with 70% to unlock the next room.':due?due+' flashcard'+(due>1?'s are':' is')+' due. A quick review locks in what you learned and keeps your streak alive.':cur>=0?'All cards reviewed. Next up: Day '+(cur+1)+', '+DAYS[cur].t+'.':'Path complete. Keep your cards fresh until exam day.';
+  $('revBtn').textContent=pe>=0?'Start exam':due?'Review '+due+' cards':'Continue path';$('revBtn').dataset.go=pe>=0?'exam':due?'review':'path'}
+ const curP=cur<0?P.length-1:DAYS[cur].p;if(openPh===null)openPh=curP;
+ const ids=DAYS.map((d,i)=>i).filter(i=>DAYS[i].p===curP),dn=ids.filter(i=>S.done[i]).length;
+ $('modN').textContent='Module '+curP;$('modT').textContent=P[curP][0];$('modBar').style.width=(dn/ids.length*100)+'%';{const mp=Math.round(dn/ids.length*100);$('modRing').setAttribute('stroke-dasharray',mp+' 100');$('modPct').textContent=mp+'%'}
+ // exam card
+ if(pe>=0){$('nxL').textContent='Exam waiting';$('exTxt').textContent='Days '+(examStart(pe)+1)+'–'+(pe+1)+' checkpoint. Score 70% to unlock your next room.';$('exBtn').textContent='Start exam';$('exBtn').hidden=false}
+ else{const nx=DAYS.findIndex((d,i)=>isExamAfter(i)&&!S.done[i]);$('nxL').textContent='Checkpoint exams';$('exTxt').textContent=exN+' passed. '+(nx>=0?'Next one after Day '+(nx+1)+'.':'All done!')+(S.wrong.length?' '+S.wrong.length+' mistakes will come back.':'');$('exBtn').hidden=true}
+ // track: window around current
+ let s=Math.max(0,(cur<0?DAYS.length-1:cur)-1),win=DAYS.map((d,i)=>i).slice(s,s+5);
+ $('track').innerHTML=win.map(i=>{const st=S.done[i]?'done':i===cur&&pe<0?'cur':unlocked(i)?'':'lock';return `<button class="node ${st}" data-i="${i}">${st==='cur'?'<span class="bubble">Next room</span>':''}<span class="cube">${S.done[i]?ic('check',24):st==='lock'?ic('lock',22):ic(PI[DAYS[i].p],24)}</span><b>${esc(DAYS[i].t)}</b></button>`}).join('');
+ if(pe>=0){$('contBtn').textContent='Take checkpoint exam →';$('heroS').textContent='';}
+ else if(cur<0){$('contBtn').hidden=true;$('heroS').textContent='Path complete — go book the exam!'}
+ else{const d=DAYS[cur];$('contBtn').hidden=false;$('contBtn').textContent=((S.steps[cur]||[]).some(Boolean)?'Continue':'Start')+' Day '+(cur+1)+' →';$('heroS').innerHTML=ic('clock',16)+' '+fmtT(est(d))+' · '+diff(d)+(d.f.includes('€')?' · '+ic('coin',16)+' uses credit':'')+(d.f.includes('L')?' · '+ic('key',16)+' licence trial':'')}
+ // room cards
+ $('rooms').innerHTML=ids.map(i=>{const d=DAYS[i],lk=!unlocked(i),df=diff(d);return `<button class="rc ${S.done[i]?'done':''} ${lk?'lock':''}" data-i="${i}"><span class="rci">${S.done[i]?ic('check',22):lk?ic('lock',20):ic(PI[d.p],22)}</span><b>${esc(d.t)}</b><span class="dl ${df}"><span class="lv"><i></i><i></i><i></i><i></i></span>${df}<small>${fmtT(est(d))}${d.f.includes('€')?ic('coin',15):''}${d.f.includes('L')?ic('key',15):''}</small></span></button>`}).join('');
+ // all modules accordion (or search results)
+ const sq=($('srch').value||'').trim().toLowerCase();
+ const hit=i=>{const d=DAYS[i];return (d.t+' '+d.g+' '+d.c+' '+d.s.join(' ')+' '+P[d.p][0]).toLowerCase().includes(sq)};
+ const nHit=sq?DAYS.filter((d,i)=>hit(i)).length:0;$('srchN').hidden=!sq;$('srchN').textContent=nHit+' room'+(nHit===1?'':'s')+' match "'+$('srch').value.trim()+'"';
+ $('phases').innerHTML=P.map((ph,pi)=>{const ids2=DAYS.map((d,i)=>i).filter(i=>DAYS[i].p===pi&&(!sq||hit(i)));if(!ids2.length)return '';const all2=DAYS.filter(d=>d.p===pi).length,dn2=DAYS.filter((d,i)=>d.p===pi&&S.done[i]).length;const full=dn2===all2;
+  const rows=ids2.map(i=>{const d=DAYS[i],lk=!unlocked(i),st=S.done[i]?'done':i===cur&&pe<0?'cur':lk?'lock':'';
+   let r=`<button class="row ${st}" data-i="${i}"><span class="dot">${S.done[i]?ic('check',16):lk?ic('lock',14):i+1}</span><span><b>${esc(d.t)}</b><small>${fmtT(est(d))} · ${diff(d)} · ${d.k==='lab'?'Lab':'Learn'}${d.c?' · '+esc(d.c):''}</small></span><span class="flag">${d.f.includes('€')?ic('coin',16):''}${d.f.includes('L')?ic('key',16):''}</span></button>`;
+   if(isExamAfter(i)){const ex=S.exams[i],ok=examPassed(i),can=S.done[i];r+=`<button class="row exam ${ok?'done':pe===i?'cur':can?'':'lock'}" data-ex="${i}"><span class="dot">${ok?ic('check',16):ic('medal',15)}</span><span><b>Checkpoint exam</b><small>Days ${examStart(i)+1}–${i+1}${ex?' · best '+ex.best+'%':''}</small></span><span></span></button>`}
+   return r}).join('');
+  return `<section class="ph2 ${pi===openPh||sq?'open':''} ${full?'full':''} ${pi===curP&&!full?'now':''}"><button class="phb" data-ph="${pi}" aria-expanded="${pi===openPh}"><span class="pn">${full?ic('check',18):ic(PI[pi],18)}</span><span><b>${esc(ph[0])}</b><small>${esc(ph[1])} · ${fmtT(ids2.reduce((t,i)=>t+est(DAYS[i]),0))}</small></span><span class="pc">${dn2}/${all2}</span></button><div class="list">${rows}</div></section>`}).join('');
+ // session
+ const DN=['M','T','W','T','F','S','S'],sd=S.sess||{};$('dys').innerHTML=DN.map((n,k)=>`<button data-d="${k}" class="${sd.d===k?'on':''}" aria-label="Day ${k+1}">${n}</button>`).join('');if(sd.t)$('sTime').value=sd.t;
+ if(sd.d!=null){const n=new Date(),[hh,mm]=(sd.t||'20:30').split(':').map(Number),t=new Date(n);t.setHours(hh,mm,0,0);let add=(sd.d-((n.getDay()+6)%7)+7)%7;if(add===0&&t<n)add=7;t.setDate(t.getDate()+add);
+  $('sMsg').textContent='Booked: '+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][sd.d]+' at '+sd.t+' · '+(add===0?'today':add===1?'tomorrow':'in '+add+' days')}else $('sMsg').textContent='';
+}
+const roomClick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(!unlocked(i)){b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}openRoom(i)};
+$('track').addEventListener('click',roomClick);$('rooms').addEventListener('click',roomClick);
+$('srch').addEventListener('input',render);
+$('mtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const all=b.dataset.m==='all';$('mAll').hidden=!all;$('mCur').hidden=all;document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b))};
+$('dys').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#dys button').forEach(x=>x.classList.toggle('on',x===b));};
+$('sBook').onclick=()=>{const on=document.querySelector('#dys button.on');if(!on){$('sMsg').textContent='Pick a day first.';return}S.sess={d:+on.dataset.d,t:$('sTime').value};save();render();toast('Session booked')};
+$('exBtn').onclick=()=>{const pe=pendingExam();if(pe>=0)openExam(pe)};
+$('toProg').onclick=()=>show('prog');
+$('revBtn2').onclick=()=>{show('study');fcDom='all';stView('fc')};
+$('phases').addEventListener('click',e=>{const ph=e.target.closest('.phb');if(ph){const n=+ph.dataset.ph;openPh=openPh===n?-1:n;render();return}const b=e.target.closest('.row');if(!b)return;if(b.dataset.ex!=null){const x=+b.dataset.ex;if(S.done[x])openExam(x);return}const i=+b.dataset.i;if(!unlocked(i)){b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}openRoom(i)});
+$('revBtn').onclick=()=>{const g=$('revBtn').dataset.go;if(g==='exam'){const pe=pendingExam();if(pe>=0)openExam(pe)}else if(g==='path')$('contBtn').click();else{show('study');fcDom='all';stView('fc')}};
+$('contBtn').onclick=()=>{const pe=pendingExam();if(pe>=0)return openExam(pe);const c=firstOpen();if(c>=0)openRoom(c)};
+// ---------- progress view ----------
+function renderProg(){
+ const done=Object.keys(S.done).length,labs=DAYS.filter((d,i)=>d.k==='lab'&&S.done[i]).length,tl=DAYS.filter(d=>d.k==='lab').length;
+ $('kpis').innerHTML=[[done+'/'+DAYS.length,'days completed'],[labs+'/'+tl,'labs done'],[streak(),'day streak'],[$('xp').textContent,'points'],[Math.round(done/DAYS.length*100)+'%','of the path'],[Object.values(S.exams).filter(x=>x.passed).length,'exams passed'],[S.wrong.length,'questions to review']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('pbars').innerHTML=P.map((ph,pi)=>{const ids=DAYS.map((d,i)=>i).filter(i=>DAYS[i].p===pi),dn=ids.filter(i=>S.done[i]).length,pc=Math.round(dn/ids.length*100);return `<div class="prow"><span>${esc(ph[0])}</span><span class="pb"><i style="width:${pc}%"></i></span><span>${dn}/${ids.length}</span></div>`}).join('');
+ {const set=new Set(S.dates),d=new Date(),cells=[];d.setDate(d.getDate()-((d.getDay()+6)%7)-7*19);const t=today();
+  for(let k=0;k<140;k++){const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');cells.push(`<i class="${set.has(key)?'on':''} ${key===t?'t':''}" title="${key}"></i>`);if(key===t)break;d.setDate(d.getDate()+1)}
+  $('heat').innerHTML=cells.join('')}
+ const ns=Object.entries(S.notes).filter(([,v])=>v.trim());
+ $('notesAll').innerHTML=ns.length?ns.map(([i,v])=>`<p><b style="color:var(--ink)">Day ${+i+1}: ${esc(DAYS[i].t)}</b><br>${esc(v).replace(/\n/g,'<br>')}</p>`).join(''):'No notes yet. Write some inside each lab.';
+}
+const HASH={path:'dashboard',study:'study',prog:'progress',about:'about'};
+const show=v=>{if(location.hash.slice(1)!==HASH[v])history.replaceState(null,'','#'+HASH[v]);$('vPath').style.display=v==='path'?'block':'none';$('vProg').style.display=v==='prog'?'block':'none';$('vStudy').style.display=v==='study'?'block':'none';$('vAbout').style.display=v==='about'?'block':'none';['Path','Prog','Study','About'].forEach(t=>$('t'+t).classList.toggle('on',v===t.toLowerCase()));if(v==='prog')renderProg();if(v==='study')renderDom();if(v==='about')renderAbout();const el=$({path:'vPath',prog:'vProg',study:'vStudy',about:'vAbout'}[v]);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')};
+$('tPath').onclick=()=>show('path');$('tProg').onclick=()=>show('prog');$('tStudy').onclick=()=>show('study');$('tAbout').onclick=()=>show('about');
+function renderAbout(){const done=Object.keys(S.done).length,c=firstOpen(),xp=+$('xp').textContent,lv=Math.floor(xp/400)+1;$('aRooms').textContent=DAYS.length;
+ $('aNow').innerHTML=[['Rank',$('rank').textContent+' · level '+lv],['Path',done+' of '+DAYS.length+' rooms ('+Math.round(done/DAYS.length*100)+'%)'],['Working on',c>=0?'Day '+(c+1)+': '+DAYS[c].t:'Path complete'],['Goal','Microsoft SC-500 certification']].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
+$('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkMsg').textContent='Backup copied. Paste it into a note or file to keep it safe.';toast('Backup copied')}catch(e){$('bkBox').hidden=false;$('bkIn').value=JSON.stringify(S);$('bkIn').select();$('bkMsg').textContent='Copying was blocked. Select the text above and copy it yourself.'}};
+$('bkShow').onclick=()=>{$('bkBox').hidden=!$('bkBox').hidden;$('bkIn').value='';$('bkIn').focus()};
+$('bkGo').onclick=()=>{try{const r=JSON.parse($('bkIn').value);if(!r||typeof r!=='object'||!r.done)throw 0;S=Object.assign(blank(),r);save();render();renderProg();$('bkBox').hidden=true;$('bkMsg').textContent='Backup restored.'}catch(e){$('bkMsg').textContent='That doesn\'t look like a backup from this app.'}};
+$('resetBtn').onclick=()=>{$('resetQ').hidden=false};$('resetNo').onclick=()=>{$('resetQ').hidden=true};
+$('resetYes').onclick=()=>{S=blank();save();$('resetQ').hidden=true;render();renderProg()};
+// ---------- lab room ----------
+let R=-1,chat=[],ctrl=null;
+
+function openRoom(i){
+ R=i;const d=DAYS[i];chat=[];if(ctrl)ctrl.abort();S.flag=S.flag||{};
+ $('rTitle').textContent='Day '+(i+1)+' · '+d.t;$('rMeta').textContent=P[d.p][0]+' · '+(d.k==='lab'?'Hands-on room':'Learning room');
+ $('rIco').innerHTML=ic(PI[d.p],34);$('rH').textContent=d.t;$('rGoal').textContent=d.g;$('rVer').textContent=d.v;
+ $('rTime').textContent=fmtT(est(d));$('rDiff').textContent=diff(d);$('rPts').textContent=pts(d)+' pts';$('rCourse').textContent=d.c;
+ $('rCost').innerHTML=(d.f.includes('€')?'<div class="cost">€ This lab uses noticeable credit. Use one resource group and delete it the same day.</div>':'')+(d.f.includes('L')?'<div class="cost">This needs a licence trial (Entra ID P2 or Microsoft 365 E5) in your own tenant. If you can\'t get it, watch the lecture and ask the tutor to walk you through it.</div>':'');
+ document.body.classList.add('inroom');$('note').value=S.notes[i]||'';$('flagIn').value=(S.flag[i]&&S.flag[i].a)||'';$('flagMsg').innerHTML='';
+ $('msgs').innerHTML='';addMsg('a',`Hi Ali! Room: "${d.t}" (about ${fmtT(est(d))}). I'm here whenever you get stuck. Ask me anything, or tap a button below.`);
+ renderTasks();$('room').style.display='block';$('room').classList.remove('in');void $('room').offsetWidth;$('room').classList.add('in');$('room').scrollTop=0;$('backBtn').focus();
+}
+const short=s=>{let t=s.split(/[,(:]| → | and /)[0].trim();if(t.length>48)t=t.slice(0,48).replace(/\s+\S*$/,'')+'…';return t};
+function renderTasks(){
+ const d=DAYS[R],st=S.steps[R]||[];const next=d.s.findIndex((x,j)=>!st[j]);const fl=S.flag&&S.flag[R]&&S.flag[R].ok;
+ $('tasks').innerHTML=d.s.map((s,j)=>{const ok=st[j],lk=!ok&&j>next&&next>=0,open=j===next;return `<div class="tk ${ok?'ok':''} ${lk?'lockd':''} ${open?'open':''}"><button class="tkh" data-tog ${lk?'disabled':''}><span class="tn">Task ${j+1}</span><span class="tt">${esc(short(s))}</span>${lk?ic('lock',15):''}<span class="chev">${ic('chev',18)}</span></button><div class="tkb"><p>${fmt(s)}</p><div class="tb">${ok?`<button class="sub done" data-u="${j}">Completed ✓ (undo)</button>`:`<button class="sub" data-ok="${j}">Completed</button><button class="b2" data-h="${j}">Hint</button><button class="b2" data-x="${j}">Explain in detail</button>`}</div></div></div>`}).join('');
+ const nd=d.s.filter((x,j)=>st[j]).length,tot=d.s.length+1,pc=Math.round((nd+(fl?1:0))/tot*100);
+ $('rPct').textContent='Room progress '+pc+'%';$('rBar').style.width=pc+'%';
+ $('flagN').textContent='Task '+(d.s.length+1);const ft=$('flagTask');ft.classList.toggle('ok',!!fl);ft.classList.toggle('lockd',next>=0&&!fl);
+ $('flagB').disabled=next>=0;$('flagB').textContent=fl?'Correct ✓':'Submit';$('flagB').classList.toggle('done',!!fl);
+ const all=next<0&&fl;const fb=$('finBtn');
+ fb.disabled=!all&&!S.done[R];fb.textContent=S.done[R]?'Completed ✓ — next room':all?'Finish room · +'+pts(d)+' pts →':next>=0?'Complete all tasks to finish':'Answer the final question to finish';
+ $('quick').innerHTML=['Explain today\'s concept simply','Quiz me on this','Why does this matter for the exam?','How do I clean up?'].map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('');
+}
+document.querySelector('#room .rb').addEventListener('click',e=>{const t=e.target.closest('[data-tog]');if(t&&!t.disabled)t.parentElement.classList.toggle('open')});
+$('flagB').onclick=async()=>{
+ const a=$('flagIn').value.trim(),d=DAYS[R];if(!a)return;S.flag=S.flag||{};
+ if(!sample){S.flag[R]={ok:1,a};save();renderTasks();$('flagMsg').innerHTML='<div class="fm" style="color:var(--ok)">Saved (tutor offline, accepted without checking).</div>';return}
+ $('flagB').disabled=true;$('flagMsg').innerHTML='<div class="fm ld"><span class="spin"></span>Checking your answer…</div>';
+ try{const r=await sample.json(`You grade a hands-on Azure lab answer like a CTF flag check, but leniently: accept if the learner plausibly did the lab and the answer matches the success criterion in substance (wording, typos and language may differ). Reject if vague ("done", "ok"), off-topic or factually wrong.
+Lab: ${d.t}. Goal: ${d.g}. Success criterion: ${d.v}
+Learner answer: """${a}"""
+Return JSON {"ok":true|false,"feedback":"one or two sentences; if wrong, a hint without giving the answer away"}`,{modelTier:'quick'});
+  const ok=!!(r&&r.ok);if(ok)S.flag[R]={ok:1,a};save();renderTasks();
+  const m=document.createElement('div');m.className='fm';m.style.color=ok?'var(--ok)':'var(--bad)';m.textContent=(ok?'✓ Correct. ':'✗ Not yet. ')+String((r&&r.feedback)||'');$('flagMsg').innerHTML='';$('flagMsg').appendChild(m);
+ }catch(e){$('flagMsg').innerHTML='<div class="fm" style="color:var(--bad)">Couldn\'t check right now. Try again.</div>';renderTasks()}
+};
+$('flagIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('flagB').click()}});
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=S.steps[R]=S.steps[R]||[];const d=DAYS[R];
+ if(b.dataset.ok!=null){st[+b.dataset.ok]=1;save();renderTasks()}
+ else if(b.dataset.u!=null){st[+b.dataset.u]=0;save();renderTasks()}
+ else if(b.dataset.h!=null){ask('Give me a short hint for task '+(+b.dataset.h+1)+': "'+d.s[+b.dataset.h]+'". Don\'t give the full answer.')}
+ else if(b.dataset.x!=null){ask('Explain task '+(+b.dataset.x+1)+' in detail with exact portal clicks or commands: "'+d.s[+b.dataset.x]+'"')}});
+$('finBtn').onclick=()=>{if(!S.done[R]){S.done[R]=1;mark();save();render();toast('Day '+(R+1)+' complete · +'+pts(DAYS[R])+' pts','pts')}if(isExamAfter(R)&&!examPassed(R)){const x=R;closeRoom();return openExam(x)}const n=firstOpen();if(n>=0&&n!==R)openRoom(n);else closeRoom()};
+$('note').addEventListener('input',()=>{S.notes[R]=$('note').value;save()});
+const closeRoom=()=>{$('tutor').classList.remove('show');$('room').style.display='none';document.body.classList.remove('inroom');R=-1;chat=[];resetChat();if(ctrl)ctrl.abort();render()};
+$('backBtn').onclick=closeRoom;
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('exam').style.display==='block')return;if($('tutor').classList.contains('show'))$('tutor').classList.remove('show');else if($('room').style.display==='block')closeRoom()});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.dataset.q)});
+function addMsg(r,t){const m=document.createElement('div');m.className='m '+r;m.textContent=t;$('msgs').appendChild(m);$('msgs').scrollTop=1e9;return m}
+const md=t=>esc(t).replace(/```[\w-]*\n?([\s\S]*?)(```|$)/g,(m,c)=>'<pre><button class="cp" type="button">Copy</button>'+c.replace(/\n$/,'')+'</pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.*)$/gm,'<b>$1</b>').replace(/^(\s*)[-*] /gm,'$1• ');
+$('msgs').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const t=b.parentElement.textContent.replace(/^Copy(ied)?/,'');try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){b.textContent='Select to copy'}});
+function resetChat(){$('msgs').innerHTML='';addMsg('a','Hi Ali! Ask me anything about Azure security or SC-500. Open a room and I will also know which lab and step you are on.')}
+resetChat();
+let sample=null;
+async function ask(q){
+ q=q.trim();if(!q)return;$('tutor').classList.add('show');addMsg('u',q);const out=addMsg('a','Thinking…');
+ if(!sample){out.textContent='The tutor isn\'t available in this view. Open the page on claude.ai while signed in and allow it to ask Claude.';return}
+ let sys;
+ if(R>=0&&$('room').style.display==='block'){const d=DAYS[R],st=S.steps[R]||[],cur=d.s.findIndex((x,j)=>!st[j]);
+ sys=`You are a patient Azure security tutor inside a TryHackMe-style learning path. The learner is Ali, an M.Sc. cybersecurity student preparing for Microsoft SC-500 using an Azure for Students subscription (100 $ credit) plus his own Entra tenant with free trials. Be concise, practical, step by step, with exact Azure portal paths, az CLI or KQL where useful. Always mention cost or cleanup if relevant. If unsure whether a portal label changed, say so.
+Current day ${R+1}: ${d.t} (${P[d.p][0]}${d.c?', course '+d.c:''}).
+Goal: ${d.g}
+Tasks: ${d.s.map((s,j)=>(j+1)+'. '+s+(st[j]?' [done]':'')).join(' ')}
+He is on task ${cur<0?'(all done)':cur+1}. Success check: ${d.v}`}
+ else{const c=firstOpen(),dn=Object.keys(S.done).length,miss=S.wrong.slice(-5).map(w=>w.q).join(' | ');
+ sys=`You are a patient Azure security tutor inside a TryHackMe-style learning path for Microsoft SC-500. The learner is Ali, an M.Sc. cybersecurity student with an Azure for Students subscription (100 $ credit) and his own Entra tenant with free trials. Be concise and practical, with exact portal paths, az CLI or KQL where useful. Mention cost or cleanup when relevant. If unsure whether a portal label changed, say so.
+Progress: ${dn} of ${DAYS.length} rooms done.${c>=0?' Next room: Day '+(c+1)+', '+DAYS[c].t+' ('+P[DAYS[c].p][0]+').':' Path complete.'}${miss?' Recent exam questions he got wrong: '+miss:''}`}
+ chat.push({role:'user',content:q});
+ const msgs=[{role:'user',content:sys+'\n\nAcknowledge briefly.'},{role:'assistant',content:'Understood. Ready to help with this lab.'},...chat.slice(-12)];
+ if(ctrl)ctrl.abort();ctrl=new AbortController();$('sendB').disabled=true;
+ try{const r=await sample(msgs,{signal:ctrl.signal,cache:false,onText:({text})=>{out.innerHTML=md(text);$('msgs').scrollTop=1e9}});out.innerHTML=md(r.text);chat.push({role:'assistant',content:r.text})}
+ catch(e){if(e&&e.name==='AbortError')return;out.textContent=e&&e.code==='rate_limited'?'Too many questions right now — wait a minute and try again.':e&&e.code==='not_granted'?'Claude access wasn\'t allowed for this page.':'Couldn\'t reach the tutor. Try again.';chat.pop()}
+ finally{$('sendB').disabled=false}
+}
+$('sendF').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value;$('q').value='';ask(q)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('sendF').requestSubmit()}});
+// ---------- checkpoint exams ----------
+let EX=null;
+const exB=()=>$('exBody');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+async function openExam(x){
+ document.body.classList.add('inexam');$('exam').classList.remove('in');void $('exam').offsetWidth;$('exam').classList.add('in');$('exBack').textContent='← Path';$('exTitle').textContent='Checkpoint: Days '+(examStart(x)+1)+'–'+(x+1);$('exam').style.display='block';$('exBack').focus();
+ const retry=S.wrong.slice(0,5).map(q=>Object.assign({},q,{re:1}));const nNew=Math.max(5,10-retry.length);
+ exB().innerHTML=`<div class="qcard"><h3 class="ld"><span class="spin"></span>Preparing your exam…</h3><div class="skel"><i style="width:70%"></i><i></i><i></i><i></i><i style="width:55%"></i></div><p style="color:var(--mut)">${nNew} new questions on Days ${examStart(x)+1}–${x+1}${retry.length?' + '+retry.length+' questions you got wrong before':''}. Pass mark: 70%.</p></div>`;
+ if(!sample){exB().innerHTML=`<div class="qcard"><h3>The exam needs Claude to write questions</h3><p>Open this page on claude.ai while signed in and allow it to ask Claude, then try again.</p><div class="tb"><button class="b1" id="exRetry">Try again</button><button class="b2" id="exSkip">Skip this exam for now</button></div></div>`;$('exRetry').onclick=()=>openExam(x);$('exSkip').onclick=()=>{S.exams[x]={passed:true,best:0,tries:0,skipped:true};save();closeExam()};return}
+ const ds=[];for(let i=examStart(x);i<=x;i++)ds.push(`Day ${i+1} – ${DAYS[i].t} (${P[DAYS[i].p][0]}${DAYS[i].c?', '+DAYS[i].c:''}): goal ${DAYS[i].g} Tasks: ${DAYS[i].s.join('; ')}`);
+ const prompt=`Write ${nNew} multiple-choice exam questions in the style of Microsoft certification exams (SC-500 / AZ-104 / AZ-900 level as fits the topic) covering these learning days:
+${ds.join('\n')}
+Mix scenario questions ("Your company needs…, what should you do?") with concept questions. Each has exactly 4 plausible options and one correct answer. Spread the correct answer position. Explanation: 1–3 sentences on why the answer is right and why the main distractor is wrong.
+${retry.length?'Do not repeat these questions: '+retry.map(r=>r.q).join(' | '):''}
+Return ONLY a JSON array: [{"q":"question","o":["A","B","C","D"],"a":index0to3,"e":"explanation","d":dayNumber}]`;
+ try{
+  let arr;try{arr=await sample.json(prompt,{modelTier:'default'})}catch(e){const r=await sample(prompt,{modelTier:'default'});arr=JSON.parse(r.text.slice(r.text.indexOf('['),r.text.lastIndexOf(']')+1))}
+  arr=(Array.isArray(arr)?arr:arr.questions||[]).filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o.length===4&&q.a>=0&&q.a<4).slice(0,nNew);
+  if(!arr.length)throw new Error('empty');
+  EX={x,qs:shuffle([...retry,...arr.map(q=>({q:String(q.q),o:q.o.map(String),a:+q.a,e:String(q.e||''),d:+q.d||x+1}))]),i:0,ans:[]};showQ();
+ }catch(e){exB().innerHTML=`<div class="qcard"><h3>Couldn't create the exam</h3><p>${e&&e.code==='rate_limited'?'Too many requests right now, wait a minute.':'Something went wrong while writing questions.'}</p><button class="b1" id="exRetry">Try again</button></div>`;$('exRetry').onclick=()=>openExam(x)}
+}
+function showQ(){
+ const {qs,i,ans}=EX,q=qs[i];
+ exB().innerHTML=`<div class="dots">${qs.map((z,j)=>`<i class="${j<ans.length?(ans[j]?'c':'w'):j===i?'n':''}"></i>`).join('')}</div>
+ ${EX.end?'<span class="timer" id="timer"></span>':''}<div class="qcard">${q.re?'<div class="again">Missed before, try again</div>':''}<div style="color:var(--mut);font-size:13px;font-weight:800">Question ${i+1} of ${qs.length}${q.d?' · Day '+esc(q.d):''}</div><h3 style="margin-top:6px">${esc(q.q)}</h3><p style="color:var(--mut);font-size:13px;margin:6px 0 0">Keys 1–4 or A–D answer, Enter goes on.</p>
+ ${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${'ABCD'[k]}. ${esc(o)}</button>`).join('')}<div id="exAfter"></div></div>`;
+}
+$('exam').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||!EX||EX.ans.length>EX.i)return;
+ const q=EX.qs[EX.i],k=+b.dataset.k,ok=k===q.a;EX.ans.push(ok);
+ document.querySelectorAll('#exam .opt').forEach((o,j)=>{o.disabled=true;if(j===q.a)o.classList.add('right');else if(j===k)o.classList.add('wrong')});
+ // spaced repetition: wrong → keep/add; retried and right → remove
+ S.wrong=S.wrong.filter(w=>w.q!==q.q);if(!ok)S.wrong.push({q:q.q,o:q.o,a:q.a,e:q.e,d:q.d,dom:q.dom||''});save();
+ const last=EX.i===EX.qs.length-1;
+ $('exAfter').innerHTML=`<div class="exp"><b>${ok?'Correct ✓':'Not quite — this will come back in the next exam.'}</b><br>${esc(q.e)}</div><div class="tb" style="margin-top:12px"><button class="b1" id="exNext">${last?'See result':'Next question →'}</button></div>`;
+ $('exNext').focus();$('exNext').onclick=()=>{if(last)return result();EX.i++;showQ()};
+});
+function result(){
+ clearInterval(TMR);EX.fin=1;mark();
+ if(EX.mock){const {ans,mock}=EX,sc=Math.round(ans.filter(Boolean).length/ans.length*100);S.mocks=S.mocks||[];S.mocks.push({t:mock.t,s:sc,at:Date.now()});save();
+  exB().innerHTML=`<div class="qcard" style="text-align:center"><div class="big" style="color:${sc>=70?'var(--ok)':'var(--bad)'}">${sc}%</div><h3>${sc>=70?'Passing level (the real exam needs 700/1000).':'Below passing level — keep going.'}</h3><p style="color:var(--mut)">${ans.filter(a=>!a).length} wrong. They are in your review pile and come back in later exams. Practise the weak area with flashcards.</p>${(()=>{const by={};EX.qs.forEach((q,j)=>{const k=q.dom||'other';(by[k]=by[k]||[0,0])[1]++;if(ans[j])by[k][0]++});const ks=Object.keys(by).filter(k=>DOM.some(d=>d.id===k));return ks.length>1?'<div style="margin:14px 0">'+ks.map(k=>{const [c,t]=by[k],p=Math.round(c/t*100);return `<div class="dbar"><span>${esc(DOM.find(d=>d.id===k).t)}</span><span class="pb"><i style="width:${p}%;background:${p>=70?'var(--ok)':'var(--bad)'}"></i></span><span>${c}/${t}</span></div>`}).join('')+'</div>':''})()}<div class="tb" style="justify-content:center"><button class="b1" id="mkAgain">New exam</button><button class="b2" id="mkDone">Back to study</button></div></div>`;
+  $('mkAgain').onclick=()=>startMock(mock.id,EX.qs.length);$('mkDone').onclick=()=>{closeExam();show('study');stView('mock')};return}
+ const {x,ans}=EX,sc=Math.round(ans.filter(Boolean).length/ans.length*100),pass=sc>=70,prev=S.exams[x]||{best:0,tries:0};
+ S.exams[x]={passed:prev.passed||pass,best:Math.max(prev.best||0,sc),tries:(prev.tries||0)+1};save();render();if(pass&&!prev.passed)toast('Checkpoint passed · +50 pts','pts');
+ exB().innerHTML=`<div class="qcard" style="text-align:center"><div class="big" style="color:${pass?'var(--ok)':'var(--bad)'}">${sc}%</div><h3>${pass?'Passed! The next day is unlocked.':'Not yet — you need 70%.'}</h3><p style="color:var(--mut)">${ans.filter(a=>!a).length} wrong answer(s) saved. They come back in your next exam until you get them right. ${S.wrong.length} question(s) in your review pile.</p>
+ <div class="tb" style="justify-content:center">${pass?'<button class="b1" id="exGo">Continue the path →</button>':'<button class="b1" id="exAgain">Retake exam</button>'}<button class="b2" id="exTutor">Review mistakes with the tutor</button></div></div>`;
+ if(pass)$('exGo').onclick=()=>{closeExam();const n=firstOpen();if(n>=0)openRoom(n)};else $('exAgain').onclick=()=>openExam(x);
+ $('exTutor').onclick=()=>{const miss=EX.qs.filter((q,j)=>!ans[j]);closeExam();openRoom(x);ask(miss.length?'I got these exam questions wrong. Teach me the concepts behind them, briefly: '+miss.map(q=>q.q+' (correct: '+q.o[q.a]+')').join(' | '):'I got everything right. Give me 3 harder follow-up questions on these days.')};
+}
+const closeExam=()=>{clearInterval(TMR);$('exam').style.display='none';document.body.classList.remove('inexam');EX=null;render()};
+$('exBack').onclick=()=>{if(EX&&EX.ans.length&&!EX.fin&&$('exBack').dataset.sure!=='1'){$('exBack').dataset.sure='1';$('exBack').textContent='Leave? Answers are lost. Click again';setTimeout(()=>{$('exBack').dataset.sure='';$('exBack').textContent='← Path'},4000);return}$('exBack').dataset.sure='';closeExam()};
+document.addEventListener('keydown',e=>{if($('exam').style.display!=='block')return;if(e.key==='Escape'){$('exBack').click();return}
+ if(!EX||EX.fin||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const k='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());
+ if(e.key.length===1&&k>=0&&EX.ans.length===EX.i){const o=document.querySelectorAll('#exam .opt')[k];if(o)o.click()}});
+// ---------- study room ----------
+const DOM=[
+ {id:'id',t:'Identity, access & governance',k:['Entra ID users, groups, roles','Conditional Access & MFA','PIM and access reviews','App registrations, managed identities','Azure RBAC, Policy, resource locks','Purview labels & DLP']},
+ {id:'data',t:'Storage, databases & networking',k:['Storage auth: keys, SAS, Entra','Key Vault keys, secrets, certs','SQL auditing, TDE, masking, RLS','NSG, ASG, AVNM, Firewall','Private endpoints & DNS, DDoS','VPN, Bastion, WAF']},
+ {id:'comp',t:'Compute & app platform',k:['VM disk encryption, CMK','JIT access, Bastion','Backup vault security, MUA','ACR, AKS, Container Apps','App Service & Functions hardening','Defender for Servers/Containers']},
+ {id:'ai',t:'AI workloads & agents',k:['Microsoft Foundry security','AI Gateway in API Management','Guardrails, prompt shields','Entra Agent ID, CA for agents','Defender for AI services','DSPM for AI']},
+ {id:'ops',t:'Posture & security operations',k:['Defender for Cloud: secure score, standards','Regulatory compliance','Sentinel connectors, analytics rules','Playbooks & automation','KQL','Security Copilot']}
+];
+const CARDS=[
+['id','What are the three Zero Trust principles?','Verify explicitly, use least-privilege access, assume breach.'],
+['id','Entra role vs Azure RBAC role?','Entra roles control the directory (users, apps, tenant settings). Azure RBAC roles control Azure resources at management group, subscription, resource group or resource scope.'],
+['id','Which licence is needed for PIM and risk-based Conditional Access?','Microsoft Entra ID P2 (or a suite that includes it). Basic Conditional Access needs P1.'],
+['id','What does PIM "eligible" mean?','The user can activate the role when needed, for a limited time, optionally with MFA, justification or approval. It is not active by default.'],
+['id','System-assigned vs user-assigned managed identity?','System-assigned is tied to one resource and deleted with it. User-assigned is a standalone resource you can attach to many resources.'],
+['id','Application object vs service principal?','The app object is the global definition in the home tenant. A service principal is the local instance in each tenant where the app is used, and holds its permissions.'],
+['id','Delegated vs application permissions in Graph?','Delegated act on behalf of a signed-in user. Application permissions act as the app itself with no user and always need admin consent.'],
+['id','Conditional Access "report-only" mode is for…','Evaluating a policy\'s impact in sign-in logs without enforcing it.'],
+['id','Two resource lock types?','CanNotDelete (read and modify allowed, no delete) and ReadOnly (no changes or deletes).'],
+['id','Azure Policy effect that blocks non-compliant creation?','Deny. Audit only reports; DeployIfNotExists and Modify remediate.'],
+['id','What do access reviews do?','Periodically ask owners or users to confirm group memberships, app access or role assignments, and remove what is no longer needed.'],
+['id','Sensitivity label vs DLP policy?','A label classifies and can encrypt or mark content. DLP detects sensitive data in use and in transit and blocks or warns about risky sharing.'],
+['data','Shared Key vs SAS vs Entra ID for storage?','Shared Key gives full account access. SAS gives scoped, time-limited access. Entra ID gives identity-based RBAC access and is the recommended option.'],
+['data','Why prefer a user delegation SAS?','It is signed with Entra credentials instead of the account key, so it is tied to an identity and limited by its permissions.'],
+['data','How do you revoke many service SAS tokens at once?','Link them to a stored access policy on the container, then change or delete the policy (or rotate the account key).'],
+['data','Key Vault access models?','Azure RBAC (recommended) or legacy vault access policies.'],
+['data','Soft delete vs purge protection in Key Vault?','Soft delete keeps deleted objects recoverable for a retention period. Purge protection blocks permanent deletion until that period ends and cannot be turned off.'],
+['data','Which Key Vault role lets an app read secret values?','Key Vault Secrets User.'],
+['data','TDE vs Always Encrypted?','TDE encrypts data at rest transparently. Always Encrypted keeps columns encrypted even from the database engine and admins; the client decrypts.'],
+['data','Dynamic data masking vs row-level security?','Masking hides parts of column values in results. RLS filters which rows a user can see.'],
+['data','NSG vs Azure Firewall?','An NSG is a distributed layer 3–4 allow/deny filter on subnets or NICs. Azure Firewall is a central, stateful managed firewall with FQDN, application and threat-intelligence rules.'],
+['data','What does an ASG let you do?','Group VMs by role and use those groups as source or destination in NSG rules instead of IP addresses.'],
+['data','Service endpoint vs private endpoint?','A service endpoint keeps the service\'s public IP but restricts access to your subnet. A private endpoint gives the service a private IP inside your VNet.'],
+['data','Why do private endpoints need Private DNS zones?','So the service FQDN resolves to the private IP (privatelink.* zone) from linked VNets.'],
+['data','AVNM security admin rules vs NSG rules?','Security admin rules are evaluated before NSG rules and can enforce Always allow or Deny across many VNets centrally.'],
+['data','Azure Firewall DNAT rule is used for…','Translating inbound traffic to the firewall public IP and port to a private destination.'],
+['data','What forces spoke traffic through the firewall?','A route table (UDR) with 0.0.0.0/0 next hop Virtual appliance = firewall private IP.'],
+['comp','What does just-in-time VM access do?','Keeps management ports closed and opens them only on request, for a set time and source IP. Needs Defender for Servers Plan 2.'],
+['comp','Azure Bastion benefit?','RDP and SSH to VMs over TLS from the portal, with no public IP on the VM.'],
+['comp','What is a Disk Encryption Set?','A resource linking managed disks to a customer-managed key in Key Vault for server-side encryption.'],
+['comp','Multi-user authorization for backup?','A Resource Guard, ideally owned by another team, must approve critical operations like disabling soft delete.'],
+['comp','How does an App Service read Key Vault secrets without code?','A Key Vault reference in app settings: @Microsoft.KeyVault(SecretUri=…), using the app\'s managed identity.'],
+['comp','Why disable the ACR admin user?','It is a shared, full-access account. Use Entra identities or managed identities with AcrPull/AcrPush instead.'],
+['comp','Defender for Containers covers…','Kubernetes runtime threat detection, vulnerability assessment of images and posture hardening for AKS and registries.'],
+['comp','Easy Auth on App Service/Functions?','Built-in authentication that requires sign-in (for example Entra ID) before requests reach your code.'],
+['ai','What does an AI Gateway in API Management add?','Central control for model endpoints: token rate limits, load balancing, authentication via managed identity, logging and semantic caching.'],
+['ai','What are prompt shields?','Content-safety filters that detect jailbreak attempts and indirect prompt injection in user input and documents.'],
+['ai','Defender for AI services detects…','Threats against AI apps such as jailbreaks, data leakage, credential theft and abuse of model endpoints.'],
+['ai','Microsoft Entra Agent ID is…','A dedicated identity type for AI agents, so they can be governed with Conditional Access, lifecycle and audit like users and apps.'],
+['ai','DSPM for AI (Purview) does what?','Shows how people use AI apps with sensitive data and gives one-click policies to protect it.'],
+['ai','How should a Foundry project authenticate to other Azure resources?','With managed identity and RBAC instead of keys, ideally with keys disabled.'],
+['ops','What is secure score in Defender for Cloud?','A measure of posture based on how many security recommendations you have fixed, weighted by control.'],
+['ops','Defender CSPM vs foundational CSPM?','Foundational is free (recommendations, secure score). Defender CSPM adds attack path analysis, cloud security explorer, agentless scanning and governance.'],
+['ops','Default security standard in Defender for Cloud?','Microsoft cloud security benchmark (MCSB).'],
+['ops','Sentinel analytics rule types?','Scheduled (KQL), near-real-time, Microsoft security (from other Defender products), anomaly, fusion and threat intelligence.'],
+['ops','Automation rule vs playbook?','An automation rule is lightweight triage logic (assign, tag, close, run a playbook). A playbook is a Logic App workflow for complex response.'],
+['ops','How is Syslog collected into Sentinel now?','With Azure Monitor Agent and a Data Collection Rule (DCR).'],
+['ops','CEF ingestion needs…','A Linux log forwarder with AMA and the CEF via AMA connector. Data lands in CommonSecurityLog.'],
+['ops','Windows failed logon event ID?','4625 (4624 is a successful logon).'],
+['ops','KQL: count failed sign-ins per user?','SigninLogs | where ResultType != 0 | summarize count() by UserPrincipalName'],
+['ops','What is an SCU in Security Copilot?','A Security Compute Unit: provisioned capacity that is billed per hour.'],
+['ops','Promptbook in Security Copilot?','A saved sequence of prompts that runs a repeatable investigation, for example incident triage.']
+];
+const CK=CARDS.map(c=>c[1]);
+let fcDom='all',fcCur=null;
+function stView(v){['dom','fc','mock'].forEach(x=>$('st'+({dom:'Dom',fc:'Fc',mock:'Mock'})[x]).hidden=x!==v);document.querySelectorAll('#stSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='fc')renderFc();if(v==='mock')renderMock()}
+$('stSeg').onclick=e=>{const b=e.target.closest('button');if(b)stView(b.dataset.v)};
+function renderDom(){S.fc=S.fc||{};$('domList').innerHTML=DOM.map(d=>{const cs=allCards().filter(c=>c[0]===d.id),due=cs.filter(isDue).length;return `<div class="dom"><h3>${esc(d.t)}</h3><ul>${d.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><span class="meta">${cs.length} cards · ${due} due</span><div class="tb"><button class="b1" data-fc="${d.id}">Flashcards</button><button class="b2" data-mk="${d.id}">Practice exam</button><button class="b2" data-gen="${d.id}">+ 10 cards</button></div></div>`}).join('')}
+$('domList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fc){fcDom=b.dataset.fc;stView('fc')}else if(b.dataset.mk)startMock(b.dataset.mk,15);else if(b.dataset.gen)genCards(b.dataset.gen,b)};
+const allCards=()=>CARDS.concat((S.extra||[]).map(c=>[c.d,c.f,c.b]));
+const isDue=c=>{const r=(S.fc||{})[c[1]];return !r||r.due<=Date.now()};
+function renderFc(){
+ $('fcFilter').innerHTML=[['all','All']].concat(DOM.map(d=>[d.id,d.t])).map(([k,t])=>`<button data-d="${k}" class="${fcDom===k?'on':''}">${esc(t)}</button>`).join('');
+ const pool=allCards().filter(c=>fcDom==='all'||c[0]===fcDom),due=pool.filter(isDue);
+ if(!due.length){const nx=Math.min(...pool.map(c=>(S.fc[c[1]]||{}).due||0));$('fcArea').innerHTML=`<div class="qcard" style="text-align:center;max-width:640px;margin:16px auto"><h3>All caught up ✓</h3><p style="color:var(--mut)">${pool.length} cards in this deck. Next review ${nx?new Date(nx).toLocaleString():'soon'}.</p><button class="b2" id="fcAll">Review all anyway</button></div>`;$('fcAll').onclick=()=>{pool.forEach(c=>{if(S.fc[c[1]])S.fc[c[1]].due=0});renderFc()};return}
+ due.sort((a,b)=>((S.fc[a[1]]||{}).due||0)-((S.fc[b[1]]||{}).due||0));fcCur=due[0];
+ const dn=DOM.find(d=>d.id===fcCur[0]);
+ $('fcArea').innerHTML=`<div class="fc" id="fcCard" tabindex="0" role="button" aria-label="Flip card"><div class="fci"><div class="fs ff"><small>${esc(dn?dn.t:'')}</small>${esc(fcCur[1])}<span style="font-size:13px;opacity:.7;margin-top:16px">Tap to flip</span></div><div class="fs fb"><small>ANSWER</small>${esc(fcCur[2])}</div></div></div>
+ <div class="rate" id="fcRate" hidden>${[['r1',1,'Again'],['r2',2,'Hard'],['r3',3,'Good'],['r4',4,'Easy']].map(([c,r,t])=>`<button class="${c}" data-r="${r}">${t}<small>${r===1?'< 1 min':fmtIv(nextIv(S.fc[fcCur[1]]||{iv:0},r))} · ${r}</small></button>`).join('')}</div>
+ <p class="fcinfo">${due.length} due in this deck · Space flips, 1–4 rates · <button class="b2" id="fcAsk" style="min-height:34px;font-size:13px">Explain more</button></p>`;
+ const flip=()=>{$('fcCard').classList.toggle('flip');$('fcRate').hidden=false;$('fcRate').querySelector('.r3').focus({preventScroll:true})};$('fcCard').onclick=flip;$('fcCard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+ $('fcAsk').onclick=()=>explainCard(fcCur);
+}
+const nextIv=(o,r)=>r===1?0:r===2?Math.max(1,o.iv*1.2):r===3?Math.max(1,o.iv*2.5||1):Math.max(4,o.iv*4||4);
+const fmtIv=d=>d<1.5?'1 day':d<30?Math.round(d)+' days':d<365?Math.round(d/30)+' mo':Math.round(d/365)+' yr';
+$('fcFilter').onclick=e=>{const b=e.target.closest('button');if(b){fcDom=b.dataset.d;renderFc()}};
+$('fcArea').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||!fcCur)return;const r=+b.dataset.r,o=S.fc[fcCur[1]]||{iv:0};
+ // simple spaced repetition: interval in days
+ const iv=nextIv(o,r);
+ S.fc[fcCur[1]]={iv,due:Date.now()+(r===1?60e3:iv*864e5)};S.rv=(S.rv||0)+1;mark();save();renderFc();render()});
+document.addEventListener('keydown',e=>{if($('vStudy').style.display!=='block'||$('stFc').hidden||$('room').style.display==='block'||$('exam').style.display==='block')return;const ae=document.activeElement;if($('fcCard')&&ae!==$('fcCard')&&!/INPUT|TEXTAREA/.test(ae.tagName)&&(e.key===' '||(e.key==='Enter'&&ae===document.body))){e.preventDefault();$('fcCard').click();return}
+ if($('fcRate')&&!$('fcRate').hidden&&e.key.length===1&&'1234'.includes(e.key)){const b=document.querySelector(`#fcRate [data-r="${e.key}"]`);if(b)b.click()}});
+async function genCards(id,btn){
+ if(!sample){btn.textContent='Tutor offline';return}const d=DOM.find(x=>x.id===id);btn.disabled=true;btn.innerHTML='<span class="spin"></span>Writing…';
+ try{const have=allCards().filter(c=>c[0]===id).map(c=>c[1]);
+  const arr=await sample.json(`Write 10 new exam flashcards for Microsoft SC-500, skill area "${d.t}" (${d.k.join(', ')}). Focus on facts that are often tested: differences between similar features, required licences, correct role names, limits and defaults. Avoid these existing fronts: ${have.join(' | ')}. Return ONLY JSON [{"f":"front question","b":"back answer, max 40 words"}]`,{modelTier:'default'});
+  S.extra=S.extra||[];(Array.isArray(arr)?arr:[]).filter(c=>c&&c.f&&c.b).forEach(c=>S.extra.push({d:id,f:String(c.f),b:String(c.b)}));save();renderDom();toast('New flashcards added');
+ }catch(e){btn.textContent='Try again';btn.disabled=false}}
+function explainCard(c){if(!sample){$('fcAsk').textContent='Tutor offline';return}ask('Explain this SC-500 flashcard in more depth with an example and an exam trap to watch for. Q: '+c[1]+' A: '+c[2])}
+function renderMock(){
+ const opts=[['all','Full mock exam',40,'All five areas, exam style, 60 min'],['all','Quick mixed test',15,'All areas, 22 min']].concat(DOM.map(d=>[d.id,d.t,15,'15 questions, 22 min']));
+ $('mockList').innerHTML=opts.map(([id,t,n,s],i)=>`<div class="dom"><h3>${esc(t)}</h3><span class="meta">${esc(s)}</span>${S.wrong.length&&i===1?`<span class="meta" style="color:var(--bad)">Includes your ${Math.min(5,S.wrong.length)} oldest mistakes</span>`:''}<div class="tb"><button class="b1" data-id="${id}" data-n="${n}">Start</button></div></div>`).join('');
+ const h=(S.mocks||[]).slice(-8).reverse();$('mockHist').innerHTML=h.length?'<h3>Recent attempts</h3>'+h.map(m=>`<div class="prow"><span>${esc(m.t)}</span><span class="pb"><i style="width:${m.s}%;background:${m.s>=70?'var(--ok)':'var(--bad)'}"></i></span><span>${m.s}%</span></div>`).join(''):'';
+}
+$('mockList').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startMock(b.dataset.id,+b.dataset.n)};
+let TMR=null;
+async function startMock(id,n){
+ const d=DOM.find(x=>x.id===id),title=d?d.t:(n>=40?'Full mock exam':'Quick mixed test');
+ document.body.classList.add('inexam');$('exBack').textContent='← Path';$('exTitle').textContent=title;$('exam').style.display='block';$('exBack').focus();
+ const retry=S.wrong.filter(w=>!d||w.dom===id).slice(0,5).map(q=>Object.assign({},q,{re:1}));const nNew=n-retry.length;
+ exB().innerHTML=`<div class="qcard"><h3 class="ld"><span class="spin"></span>Preparing ${n} questions…</h3><div class="skel"><i style="width:70%"></i><i></i><i></i><i></i><i style="width:55%"></i></div><p style="color:var(--mut)">This takes a little while for long exams.</p></div>`;
+ if(!sample){exB().innerHTML='<div class="qcard"><h3>Practice exams need Claude</h3><p>Open the page on claude.ai while signed in and allow it to ask Claude.</p></div>';return}
+ const areas=d?`${d.t}: ${d.k.join(', ')}`:DOM.map(x=>x.t+': '+x.k.join(', ')).join('\n');
+ const mk=k=>`Write ${k} realistic Microsoft SC-500 (Implementing end-to-end security controls for cloud and AI workloads) exam questions on:
+${areas}
+Mostly scenario-based ("Your company… You need to… What should you use?"), some "which TWO" are NOT allowed: each has exactly 4 options and one correct answer. Vary difficulty, spread the correct position, test commonly confused features, licences and role names. Explanation 1–3 sentences.
+${retry.length?'Do not repeat: '+retry.map(r=>r.q).join(' | '):''}
+Return ONLY JSON [{"q":"…","o":["…","…","…","…"],"a":0-3,"e":"…","dom":"${d?id:'one of '+DOM.map(x=>x.id).join('|')}"}]`;
+ try{
+  const parts=[];let left=nNew;while(left>0){parts.push(Math.min(15,left));left-=15}
+  const res=await Promise.all(parts.map(k=>sample.json(mk(k),{modelTier:'default'}).catch(()=>[])));
+  const qs=res.flat().filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o.length===4&&q.a>=0&&q.a<4).map(q=>({q:String(q.q),o:q.o.map(String),a:+q.a,e:String(q.e||''),d:'',dom:d?id:String(q.dom||'')}));
+  if(!qs.length)throw 0;
+  EX={x:null,mock:{t:title,id},qs:shuffle([...retry,...qs]),i:0,ans:[],end:Date.now()+n*90e3};showQ();
+  clearInterval(TMR);TMR=setInterval(()=>{if(!EX||!EX.end){clearInterval(TMR);return}const s=Math.max(0,Math.round((EX.end-Date.now())/1e3));const t=$('timer');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(TMR);while(EX.ans.length<EX.qs.length)EX.ans.push(false);result()}},1000);
+ }catch(e){exB().innerHTML='<div class="qcard"><h3>Couldn\'t create the exam</h3><p>Try again in a minute.</p></div>'}
+}
+
+new MutationObserver(()=>{$('scrim').hidden=!$('tutor').classList.contains('show')}).observe($('tutor'),{attributes:true,attributeFilter:['class']});
+$('scrim').onclick=()=>$('tutor').classList.remove('show');
+$('fab').onclick=()=>{$('tutor').classList.add('show');$('q').focus()};$('tClose').onclick=()=>{$('tutor').classList.remove('show');$('fab').focus()};
+// ---------- boot ----------
+render();
+const fromHash=()=>{const h=location.hash.slice(1),v=Object.keys(HASH).find(k=>HASH[k]===h);if(v)show(v)};fromHash();addEventListener('hashchange',fromHash);
+claude.use('sample').then(s=>{sample=s;if(!s)$('tutorNote').textContent='Tutor unavailable in this view.'});
+Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{if(!d||!u)return;try{const id=await u.id();db=d;docRef=db.doc('data/users/'+id+'/state/progress');$('syncTxt').textContent='Progress is saved in this browser and synced to your Claude account.';const snap=await docRef.get();if(snap.exists){const r=JSON.parse(snap.data().s||'{}');
+ // merge: keep union of done, prefer remote notes when local empty
+ S.done=Object.assign({},r.done||{},S.done);S.steps=Object.assign({},r.steps||{},S.steps);S.notes=Object.assign({},r.notes||{},S.notes);S.dates=[...new Set([...(r.dates||[]),...S.dates])];S.flag=Object.assign({},r.flag||{},S.flag||{});S.fc=Object.assign({},r.fc||{},S.fc||{});if(!(S.extra||[]).length&&r.extra)S.extra=r.extra;if(!(S.mocks||[]).length&&r.mocks)S.mocks=r.mocks;S.exams=Object.assign({},r.exams||{},S.exams);if(!S.wrong.length&&r.wrong)S.wrong=r.wrong;S.rv=Math.max(S.rv||0,r.rv||0);if(!S.sess&&r.sess)S.sess=r.sess;render()}save()}catch(e){}});
+}
+</script>
+</body>
+</html>
