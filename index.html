@@ -702,6 +702,17 @@ html[data-theme=light] .cert.big b{font-size:15px}
 @media(max-width:700px){html[data-theme=light] .tabs{background:#ffffffeb!important;backdrop-filter:blur(10px);border-top-color:var(--line)!important}html[data-theme=light] header .tabs button{color:var(--mut)}html[data-theme=light] header .tabs button.on{color:var(--ink)}}
 html[data-theme=light] .skip{color:#fff;background:#3f7a0a}
 </style>
+<style>
+/* ===== responsive fixes: header and session planner ===== */
+.tabs button{white-space:nowrap;flex:none}
+@media(min-width:701px) and (max-width:1180px){.logo{margin-right:12px}.tabs button{padding:4px 10px}.hd .stat{padding:4px 9px}}
+@media(min-width:701px) and (max-width:1080px){.pnm,.pchip>.ic{display:none}.pchip{padding:4px}}
+@media(min-width:701px) and (max-width:980px){.logo span{display:none}}
+@media(min-width:701px) and (max-width:860px){.tabs{gap:0}.tabs button{padding:4px 7px;font-size:13px}}
+.dash>div:first-child{container-type:inline-size}
+@container (max-width:900px){.sess{grid-template-columns:minmax(0,1fr) auto;gap:20px 24px}.sess>div:first-child{grid-column:1/-1}.sess>div:nth-child(3){align-self:center}.sess>div:nth-child(2) .k{text-align:left!important}.sess .tm{justify-content:flex-start}}
+@container (max-width:600px){.sess{grid-template-columns:1fr}.sess>div:nth-child(2) .k{text-align:left!important}.sess .dys{justify-content:flex-start}.sess .tm{justify-content:flex-start}}
+</style>
 <script>
 {
 const IC={sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
