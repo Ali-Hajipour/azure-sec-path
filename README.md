@@ -19,6 +19,8 @@ A guided, gamified learning path from Azure fundamentals to the Microsoft **SC-5
 - **Fixed-answer final questions**: every room ends with a question whose answer you find in your own Azure tenant (an ID, a setting, a command output). It is checked instantly in the browser, no AI needed, with a *Where do I find it?* hint.
 - **Checkpoint exams** every five rooms. You need 70% to continue, and questions you get wrong come back later.
 - **Study room** with the five skill areas, spaced-repetition flashcards and timed practice exams.
+- **Terms**: a searchable glossary of 102 SC-500 terms with exam tips, filters by skill area, a "learned" tracker and a 10-term quiz.
+- **Exam simulator**: works offline with a bank of 89 questions written for this app (not real exam questions). Full (50 questions, 100 min) and half simulations, plus a 10-question drill for each skill area with answers shown as you go. Single-answer, "choose two" and yes/no statement questions, mark for review, a review screen, a score out of 1000 with a 700 pass mark, a breakdown by skill area and explanations for every answer.
 - **AI tutor** that knows which lab and step you are on.
 - **Progress page**: activity calendar, progress by phase, your notes, and backup/restore.
 - **Badges**: 18 badges, each with its own emblem (shape, colours and picture), and bronze, silver or gold rims for badge series. Your latest badges sit in a card at the top of the Progress page, and "Show all badges" opens a badge cabinet where locked badges show greyed out with progress towards each one.
